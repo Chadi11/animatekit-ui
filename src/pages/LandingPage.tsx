@@ -119,7 +119,7 @@ const LandingPage = () => {
           </span>
         </div>
         <div className="flex items-center gap-2">
-          <a href="https://github.com/Chadi11" target="_blank" rel="noopener noreferrer" className={`p-2 rounded-lg ${iconHover} transition-colors`}>
+          <a href="https://github.com/Chadi11/animatekit-ui" target="_blank" rel="noopener noreferrer" className={`p-2 rounded-lg ${iconHover} transition-colors`}>
             <GitHubIcon />
           </a>
           <a href="https://x.com/home" target="_blank" rel="noopener noreferrer" className={`p-2 rounded-lg ${iconHover} transition-colors`}>
