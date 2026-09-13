@@ -169,7 +169,7 @@ const LandingPage = () => {
             Get Started
           </button>
           <a
-            href="https://github.com/Chadi11"
+            href="https://github.com/Chadi11/animatekit-ui"
             target="_blank"
             rel="noopener noreferrer"
             className={`inline-flex items-center gap-2 px-6 py-3 rounded-xl border ${darkMode ? "border-gray-700 hover:bg-gray-800" : "border-gray-200 hover:bg-gray-50"} font-semibold text-sm transition-colors`}
