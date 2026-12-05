@@ -11,6 +11,13 @@ import ArrowShiftButton from "@/components/animations/ArrowShiftButton";
 import ArrowRevealButton from "@/components/animations/ArrowRevealButton";
 import DockButton from "@/components/animations/DockButton";
 import CircleMorphButton from "@/components/animations/CircleMorphButton";
+import MorphingNavigation from "@/components/animations/MorphingNavigation";
+import TopMorphingNavigation from "@/components/animations/TopMorphingNavigation";
+import BottomMorphingNavigation from "@/components/animations/BottomMorphingNavigation";
+import DiagonalFullScreenNavigation from "@/components/animations/DiagonalFullScreenNavigation";
+import PushDownDrawerNavigation from "@/components/animations/PushDownDrawerNavigation";
+import PageDropNavigation from "@/components/animations/PageDropNavigation";
+import MinimalTopMorphNavigation from "@/components/animations/MinimalTopMorphNavigation";
 import botanicalBackdropImg from "@/assets/images/botanical_glass_backdrop_1796471739017.jpg";
 
 const ProComponentsPage = () => {
@@ -29,6 +36,62 @@ const ProComponentsPage = () => {
       return (
         <div className="w-full overflow-hidden rounded-xl border border-border bg-[#82CC44]">
           <MegaMenuNavbar />
+        </div>
+      );
+    }
+
+    if (id === "morphing-navigation") {
+      return (
+        <div className="w-full overflow-hidden rounded-xl border border-border bg-[#151412]">
+          <MorphingNavigation />
+        </div>
+      );
+    }
+
+    if (id === "top-morphing-navigation") {
+      return (
+        <div className="w-full overflow-hidden rounded-xl border border-border bg-[#151412]">
+          <TopMorphingNavigation />
+        </div>
+      );
+    }
+
+    if (id === "bottom-morphing-navigation") {
+      return (
+        <div className="w-full overflow-hidden rounded-xl border border-border bg-[#151412]">
+          <BottomMorphingNavigation />
+        </div>
+      );
+    }
+
+    if (id === "diagonal-full-screen") {
+      return (
+        <div className="w-full overflow-hidden rounded-xl border border-border bg-[#141312]">
+          <DiagonalFullScreenNavigation />
+        </div>
+      );
+    }
+
+    if (id === "push-down-drawer") {
+      return (
+        <div className="w-full overflow-hidden rounded-xl border border-border bg-[#0C0C0E]">
+          <PushDownDrawerNavigation />
+        </div>
+      );
+    }
+
+    if (id === "page-drop-navigation") {
+      return (
+        <div className="w-full overflow-hidden rounded-xl border border-border bg-[#EAEDF2]">
+          <PageDropNavigation />
+        </div>
+      );
+    }
+
+    if (id === "minimal-top-morph") {
+      return (
+        <div className="w-full overflow-hidden rounded-xl border border-border bg-[#FAFAFA]">
+          <MinimalTopMorphNavigation />
         </div>
       );
     }
@@ -180,7 +243,7 @@ const ProComponentsPage = () => {
               <div className="space-y-2">
                 <div className="flex items-center gap-2 text-xs text-[#B5B5BD]">
                   <span className="font-mono text-[#E8B938] tabular-nums">
-                    0{idx + 1}
+                    {String(idx + 1).padStart(2, "0")}
                   </span>
                   <span aria-hidden="true">·</span>
                   <span>{item.category}</span>

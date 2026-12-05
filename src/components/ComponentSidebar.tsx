@@ -157,6 +157,13 @@ const categories: Category[] = [
     icon: PanelTop,
     items: [
       { name: "Mega Menu Navbar", path: "/navigations/mega-menu-navbar" },
+      { name: "Morphing Navigation", path: "/navigations/morphing-navigation" },
+      { name: "Top Morphing Navigation", path: "/navigations/top-morphing-navigation" },
+      { name: "Bottom Morphing Navigation", path: "/navigations/bottom-morphing-navigation" },
+      { name: "Diagonal Full Screen", path: "/navigations/diagonal-full-screen" },
+      { name: "Push-Down Drawer", path: "/navigations/push-down-drawer" },
+      { name: "Page Drop Navigation", path: "/navigations/page-drop-navigation" },
+      { name: "Minimal Top Morph", path: "/navigations/minimal-top-morph" },
     ],
   },
 ];

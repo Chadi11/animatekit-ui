@@ -375,7 +375,7 @@ export const MegaMenuNavbar = ({
     <section
       ref={containerRef}
       style={{ backgroundColor: heroColor }}
-      className={\`relative w-full overflow-hidden rounded-2xl \${isMobile ? "min-h-[844px]" : "min-h-[600px] md:min-h-[640px]"} flex flex-col \${className}\`}
+      className={\`relative w-full overflow-hidden rounded-2xl \${isMobile ? "min-h-[640px]" : "min-h-[600px] md:min-h-[640px]"} flex flex-col \${className}\`}
     >
       <header className="relative z-30 w-full max-w-[1220px] mx-auto px-3.5 sm:px-6 pt-3.5 sm:pt-5">
         {isMobile ? (
@@ -875,7 +875,7 @@ const MegaMenuNavbarPage = () => {
         {view === "preview" ? (
           <PreviewFrame onReload={() => setKey((k) => k + 1)}>
             {viewportMode === "mobile" ? (
-              <div className="w-full max-w-[390px] min-h-[844px] mx-auto rounded-[36px] border-[6px] border-neutral-800 shadow-2xl overflow-hidden bg-white flex flex-col">
+              <div className="w-full max-w-[390px] mx-auto rounded-[28px] border-[6px] border-neutral-800 shadow-2xl overflow-hidden bg-white">
                 <MegaMenuNavbar
                   key={`${key}-mobile`}
                   brandName={brandName}
@@ -897,7 +897,7 @@ const MegaMenuNavbarPage = () => {
                   categories={categories}
                   showcaseCards={showcaseCards}
                   forceMobile
-                  className="rounded-none flex-1"
+                  className="rounded-none"
                 />
               </div>
             ) : (
@@ -1457,7 +1457,7 @@ const MegaMenuNavbarPage = () => {
               forceMobile={viewportMode === "mobile"}
               className={
                 viewportMode === "mobile"
-                  ? "w-full max-w-[390px] min-h-[844px] mx-auto rounded-[36px] border-[6px] border-neutral-800 shadow-2xl shrink-0"
+                  ? "w-full max-w-[390px] mx-auto rounded-[28px] border-[6px] border-neutral-800 shadow-2xl overflow-hidden shrink-0"
                   : "w-full rounded-none min-h-screen"
               }
             />

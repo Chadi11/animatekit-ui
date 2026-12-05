@@ -479,7 +479,7 @@ const MegaMenuNavbar = ({
         fontFamily: "'Plus Jakarta Sans', system-ui, -apple-system, sans-serif",
       }}
       className={`relative w-full overflow-hidden rounded-2xl transition-colors duration-300 ${
-        isMobile ? "min-h-[844px]" : "min-h-[600px] md:min-h-[640px]"
+        isMobile ? "min-h-[640px]" : "min-h-[600px] md:min-h-[640px]"
       } flex flex-col ${className}`}
     >
       {/* Top Navigation Layer */}

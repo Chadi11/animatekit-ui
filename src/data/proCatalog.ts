@@ -124,6 +124,90 @@ export const PRO_COMPONENTS: ProComponentMeta[] = [
       "Geometric coral-salmon button whose white chevron circle smoothly scales down on hover while the label glides over to make room for a fresh circle blooming smoothly on the left edge.",
     highlights: ["Shrink-and-bloom circle swap", "Mirror-symmetric glide", "Zero layout shift"],
   },
+  {
+    id: "morphing-navigation",
+    name: "Morphing Navigation",
+    category: "Navigations",
+    path: "/navigations/morphing-navigation",
+    tier: "pro",
+    unlockedForFree: true,
+    tagline: "Borderless photographic header where clicking links morphs in new studio imagery",
+    description:
+      "Full-bleed architectural hero navigation triggered exclusively via the right Menu circle, morphing open a discipline drawer where every clicked link re-morphs in fresh gallery photographs live.",
+    highlights: ["Circle-only menu trigger", "Per-link image morph", "Navbar Only / Full Hero export"],
+  },
+  {
+    id: "top-morphing-navigation",
+    name: "Top Morphing Navigation",
+    category: "Navigations",
+    path: "/navigations/top-morphing-navigation",
+    tier: "pro",
+    unlockedForFree: true,
+    tagline: "Top-center floating pill that grows downward with a bounce around a fixed wordmark",
+    description:
+      "Compact floating navigation capsule anchored over an architectural studio hero with symmetrical corner spacing and a bare three-line trigger that grows the menu downward on a spring bounce.",
+    highlights: ["Fixed-center text lockup", "Spring-bounce growth", "Navbar Only / Full Hero export"],
+  },
+  {
+    id: "bottom-morphing-navigation",
+    name: "Bottom Morphing Navigation",
+    category: "Navigations",
+    path: "/navigations/bottom-morphing-navigation",
+    tier: "pro",
+    unlockedForFree: true,
+    tagline: "Bottom-anchored floating capsule growing upward into a studio menu with a circle X close",
+    description:
+      "Thumb-friendly navigation bar pinned along the bottom edge that expands smoothly upward into an editorial drawer while converting the trigger circle in place into an X dismiss button.",
+    highlights: ["Upward drawer morph", "In-place circle X close", "Navbar Only / Full Hero export"],
+  },
+  {
+    id: "diagonal-full-screen",
+    name: "Diagonal Full Screen",
+    category: "Navigations",
+    path: "/navigations/diagonal-full-screen",
+    tier: "pro",
+    unlockedForFree: true,
+    tagline: "Two-plane diagonal website glide with logo image-to-text morph and live photo card swap",
+    description:
+      "Coordinated full-viewport diagonal transition where hovering Menu slides the hero away diagonally, morphs the corner logo mark into text, staggers stacked links, sweeps underlines, and swaps the featured photo live.",
+    highlights: ["Diagonal hero + menu glide", "Logo mark-to-text morph", "Staggered link photo swap"],
+  },
+  {
+    id: "push-down-drawer",
+    name: "Push-Down Drawer",
+    category: "Navigations",
+    path: "/navigations/push-down-drawer",
+    tier: "pro",
+    unlockedForFree: true,
+    tagline: "Top reveal sliding the entire website downward to expose 3 staggered columns & orange hover squares",
+    description:
+      "Signature top-drawer architecture pushing the whole website downward smoothly to reveal two primary link columns, a utility column with language toggle and socials, and expanding orange squares that nudge hovered links right.",
+    highlights: ["Full-website push-down", "Expanding orange square hover", "3-column + En/Es utility"],
+  },
+  {
+    id: "page-drop-navigation",
+    name: "Page Drop Navigation",
+    category: "Navigations",
+    path: "/navigations/page-drop-navigation",
+    tier: "pro",
+    unlockedForFree: true,
+    tagline: "Studio light theme where the whole website shrinks to the bottom above 4 cascading cards",
+    description:
+      "Architectural portfolio navigation where opening shrinks the full page smoothly into a bottom miniature dock while four vertical colored destination cards cascade sequentially above it.",
+    highlights: ["Bottom miniature page dock", "4 vertical staggered cards", "Studio light aesthetic"],
+  },
+  {
+    id: "minimal-top-morph",
+    name: "Minimal Top Morph",
+    category: "Navigations",
+    path: "/navigations/minimal-top-morph",
+    tier: "pro",
+    unlockedForFree: true,
+    tagline: "Fixed compact top pill with Light/Dark toggle inside an expanding frosted glass dropdown",
+    description:
+      "Crisp editorial header centering a compact obsidian pill with Light/Dark switcher inside an expanding frosted glass sheet that reveals staggered links with solid black hover squares.",
+    highlights: ["Fixed pill + glass wrapper", "Solid black square hover", "Live Light/Dark theme switch"],
+  },
 ];
 
 export const PRO_COMPONENT_PATHS = new Set(PRO_COMPONENTS.map((item) => item.path));

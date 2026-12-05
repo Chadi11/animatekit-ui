@@ -91,6 +91,13 @@ const Marquee3DPage = lazy(() => import("./pages/Marquee3DPage"));
 const CursorAttractorFieldPage = lazy(() => import("./pages/CursorAttractorFieldPage"));
 const AudienceDeckShowcasePage = lazy(() => import("./pages/AudienceDeckShowcasePage"));
 const MegaMenuNavbarPage = lazy(() => import("./pages/MegaMenuNavbarPage"));
+const MorphingNavigationPage = lazy(() => import("./pages/MorphingNavigationPage"));
+const TopMorphingNavigationPage = lazy(() => import("./pages/TopMorphingNavigationPage"));
+const BottomMorphingNavigationPage = lazy(() => import("./pages/BottomMorphingNavigationPage"));
+const DiagonalFullScreenNavigationPage = lazy(() => import("./pages/DiagonalFullScreenNavigationPage"));
+const PushDownDrawerNavigationPage = lazy(() => import("./pages/PushDownDrawerNavigationPage"));
+const PageDropNavigationPage = lazy(() => import("./pages/PageDropNavigationPage"));
+const MinimalTopMorphNavigationPage = lazy(() => import("./pages/MinimalTopMorphNavigationPage"));
 const LiquidArrowButtonPage = lazy(() => import("./pages/LiquidArrowButtonPage"));
 const BouncyButtonPage = lazy(() => import("./pages/BouncyButtonPage"));
 const ArrowShiftButtonPage = lazy(() => import("./pages/ArrowShiftButtonPage"));
@@ -215,6 +222,13 @@ const App = () => (
             <Route path="/interactive/audience-deck-showcase" element={<Navigate to="/sections/audience-deck-showcase" replace />} />
             <Route path="/sections/audience-deck-showcase" element={<AudienceDeckShowcasePage />} />
             <Route path="/navigations/mega-menu-navbar" element={<MegaMenuNavbarPage />} />
+            <Route path="/navigations/morphing-navigation" element={<MorphingNavigationPage />} />
+            <Route path="/navigations/top-morphing-navigation" element={<TopMorphingNavigationPage />} />
+            <Route path="/navigations/bottom-morphing-navigation" element={<BottomMorphingNavigationPage />} />
+            <Route path="/navigations/diagonal-full-screen" element={<DiagonalFullScreenNavigationPage />} />
+            <Route path="/navigations/push-down-drawer" element={<PushDownDrawerNavigationPage />} />
+            <Route path="/navigations/page-drop-navigation" element={<PageDropNavigationPage />} />
+            <Route path="/navigations/minimal-top-morph" element={<MinimalTopMorphNavigationPage />} />
             <Route path="/pro" element={<ProComponentsPage />} />
             <Route path="*" element={<NotFound />} />
           </Route>
