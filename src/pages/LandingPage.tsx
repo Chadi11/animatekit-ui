@@ -1,12 +1,16 @@
 import { useState, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
-import { Loader, MousePointerClick, Type } from "lucide-react";
+import { Loader, MousePointerClick, Type, Crown } from "lucide-react";
 import MotionTrailImage from "@/components/animations/MotionTrailImage";
 import HoverRevealList from "@/components/animations/HoverRevealList";
 import Preloader8 from "@/components/animations/Preloader8";
 import Preloader2 from "@/components/animations/Preloader2";
 import VenomLines from "@/components/animations/VenomLines";
 import RippleEffect2 from "@/components/animations/RippleEffect2";
+import AudienceDeckShowcase from "@/components/animations/AudienceDeckShowcase";
+import MegaMenuNavbar from "@/components/animations/MegaMenuNavbar";
+import LiquidArrowButton from "@/components/animations/LiquidArrowButton";
+import ProBadge from "@/components/ProBadge";
 
 /* ── Inline SVG Icons ── */
 const GitHubIcon = () => (
@@ -119,6 +123,14 @@ const LandingPage = () => {
           </span>
         </div>
         <div className="flex items-center gap-2">
+          <button
+            onClick={() => navigate("/pro")}
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border ${darkMode ? "border-[#E8B938]/40 bg-[#E8B938]/10 hover:bg-[#E8B938]/20 text-[#F9E076]" : "border-[#E8B938]/50 bg-[#FDF7E3] hover:bg-[#FAF0CE] text-[#3B2B05]"} text-xs font-semibold transition-colors whitespace-nowrap shrink-0`}
+          >
+            <Crown className="w-3.5 h-3.5 text-[#D4971F]" />
+            <span>Pro</span>
+            <ProBadge size="xs" />
+          </button>
           <a href="https://github.com/Chadi11/animatekit-ui" target="_blank" rel="noopener noreferrer" className={`p-2 rounded-lg ${iconHover} transition-colors`}>
             <GitHubIcon />
           </a>
@@ -137,11 +149,11 @@ const LandingPage = () => {
       {/* ── "New" Badge ── */}
       <div className="flex justify-center pt-6 md:pt-8">
         <button
-          onClick={() => navigate("/backgrounds/ripple-effect-2")}
+          onClick={() => navigate("/pro")}
           className={`inline-flex items-center gap-2 px-4 py-1.5 rounded-full border ${darkMode ? "border-gray-700 hover:bg-gray-800" : "border-gray-200 hover:bg-gray-50"} transition-colors text-sm`}
         >
-          <span className="px-2 py-0.5 rounded-full bg-orange-500 text-white text-xs font-bold">New</span>
-          <span className={subtleText}>Ripple Effect 2</span>
+          <ProBadge size="xs" />
+          <span className={subtleText}>New Pro Collection — Unlocked Free Right Now</span>
           <ArrowRightIcon />
         </button>
       </div>
@@ -155,9 +167,9 @@ const LandingPage = () => {
         </h1>
         <p className={`text-lg ${mutedText} max-w-2xl mx-auto mb-8 leading-relaxed`}>
           A free, open-source React UI kit with{" "}
-          <strong className={subtleText}>82+ Tailwind CSS animated components</strong>.
+          <strong className={subtleText}>85+ Tailwind CSS animated components</strong>.
           Browse, customize, and copy-paste interactive animations — buttons, text effects,
-          preloaders, cards, and more. No dependencies, no lock-in.
+          preloaders, sections, and navigations. No dependencies, no lock-in.
         </p>
 
         {/* CTAs */}
@@ -167,6 +179,14 @@ const LandingPage = () => {
             className="px-6 py-3 rounded-xl bg-orange-500 text-white font-semibold text-sm hover:bg-orange-600 transition-colors shadow-lg shadow-orange-500/20"
           >
             Get Started
+          </button>
+          <button
+            onClick={() => navigate("/pro")}
+            className={`inline-flex items-center gap-2 px-5 py-3 rounded-xl border ${darkMode ? "border-[#E8B938]/40 bg-[#E8B938]/10 hover:bg-[#E8B938]/20 text-white" : "border-[#E8B938]/60 bg-[#FDF7E3] hover:bg-[#FAF0CE] text-[#2A1E04]"} font-semibold text-sm transition-colors`}
+          >
+            <Crown className="w-4 h-4 text-[#D4971F]" />
+            <span>Browse Pro</span>
+            <ProBadge size="xs" />
           </button>
           <a
             href="https://github.com/Chadi11/animatekit-ui"
@@ -197,9 +217,9 @@ const LandingPage = () => {
             </p>
           </div>
           <div className={`rounded-2xl border p-6 ${cardBg}`}>
-            <p className="text-3xl font-extrabold mb-1">82+ Components</p>
+            <p className="text-3xl font-extrabold mb-1">85+ Components</p>
             <p className={`text-sm ${mutedText}`}>
-              Interactive animated UI elements — buttons, text effects, preloaders, cards, and more coming soon.
+              Interactive animated UI elements — buttons, text effects, preloaders, sections, and navigations.
             </p>
           </div>
         </div>
@@ -244,6 +264,94 @@ const LandingPage = () => {
         </div>
       </section>
 
+
+      {/* ── Featured Navigations Component ── */}
+      <section className="max-w-7xl mx-auto px-6 pb-16">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-widest text-orange-500 mb-1">Pro Category · Navigations</p>
+            <div className="flex items-center gap-2.5 flex-wrap">
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
+                Mega Menu Navbar
+              </h2>
+              <ProBadge size="sm" />
+            </div>
+            <p className={`text-sm ${mutedText} mt-1 max-w-2xl`}>
+              Hover the navigation links to reveal editorial portrait mega-menus, hover the three-line circle for a 3-card studio showcase, or shrink to mobile for the compact drawer bar.
+            </p>
+          </div>
+          <button
+            onClick={() => navigate("/navigations/mega-menu-navbar")}
+            className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl border ${darkMode ? "border-gray-700 hover:bg-gray-800" : "border-gray-200 hover:bg-gray-50"} text-sm font-semibold transition-colors whitespace-nowrap shrink-0 self-start sm:self-auto`}
+          >
+            Inspect Code & Props <ArrowRightIcon />
+          </button>
+        </div>
+        <div className={`rounded-2xl border overflow-hidden ${darkMode ? "border-gray-700" : "border-gray-200"} shadow-sm`}>
+          <MegaMenuNavbar />
+        </div>
+      </section>
+
+      {/* ── Featured Sections Component ── */}
+      <section className="max-w-7xl mx-auto px-6 pb-16">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-widest text-orange-500 mb-1">Pro Category · Sections</p>
+            <div className="flex items-center gap-2.5 flex-wrap">
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
+                Audience Deck Showcase
+              </h2>
+              <ProBadge size="sm" />
+            </div>
+            <p className={`text-sm ${mutedText} mt-1 max-w-2xl`}>
+              Click the front notched card or bottom tabs to cycle the 5-card deck through the top and bottom edges, and click any surrounding card to spin it 360° in place.
+            </p>
+          </div>
+          <button
+            onClick={() => navigate("/sections/audience-deck-showcase")}
+            className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl border ${darkMode ? "border-gray-700 hover:bg-gray-800" : "border-gray-200 hover:bg-gray-50"} text-sm font-semibold transition-colors whitespace-nowrap shrink-0 self-start sm:self-auto`}
+          >
+            Inspect Code & Props <ArrowRightIcon />
+          </button>
+        </div>
+        <div className={`rounded-2xl border overflow-hidden ${darkMode ? "border-gray-700" : "border-gray-200"} shadow-sm`}>
+          <AudienceDeckShowcase />
+        </div>
+      </section>
+
+      {/* ── Featured Liquid Arrow Button Pro Component ── */}
+      <section className="max-w-7xl mx-auto px-6 pb-16">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-widest text-orange-500 mb-1">Pro Component · Buttons</p>
+            <div className="flex items-center gap-2.5 flex-wrap">
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
+                Liquid Arrow Button
+              </h2>
+              <ProBadge size="sm" />
+            </div>
+            <p className={`text-sm ${mutedText} mt-1 max-w-2xl`}>
+              Hover the pill or circle to watch the arrow orb flow through the stationary button like liquid water, surfacing droplet-first on the opposite edge and snapping cleanly into place.
+            </p>
+          </div>
+          <button
+            onClick={() => navigate("/buttons/liquid-arrow")}
+            className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl border ${darkMode ? "border-gray-700 hover:bg-gray-800" : "border-gray-200 hover:bg-gray-50"} text-sm font-semibold transition-colors whitespace-nowrap shrink-0 self-start sm:self-auto`}
+          >
+            Inspect Code & Props <ArrowRightIcon />
+          </button>
+        </div>
+        <div
+          className={`rounded-2xl border overflow-hidden ${darkMode ? "border-gray-700" : "border-gray-200"} shadow-sm min-h-[240px] flex items-center justify-center p-8`}
+          style={{
+            backgroundColor: "#EBEBEB",
+            backgroundImage: "radial-gradient(circle, rgba(20, 20, 22, 0.16) 1px, transparent 1px)",
+            backgroundSize: "18px 18px",
+          }}
+        >
+          <LiquidArrowButton />
+        </div>
+      </section>
 
       {/* ── 6 Preview Boxes ── */}
       <section className="max-w-6xl mx-auto px-6 pb-16">

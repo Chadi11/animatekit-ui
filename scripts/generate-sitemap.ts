@@ -12,11 +12,13 @@ const outputPath = path.resolve(__dirname, "../public/sitemap.xml");
 
 const appContent = fs.readFileSync(appTsxPath, "utf-8");
 
+const appLines = appContent.split("\n").filter((line) => !line.includes("<Navigate"));
 const routeRegex = /path="([^"]+)"/g;
 const routes: string[] = [];
 let match: RegExpExecArray | null;
+const cleanAppContent = appLines.join("\n");
 
-while ((match = routeRegex.exec(appContent)) !== null) {
+while ((match = routeRegex.exec(cleanAppContent)) !== null) {
   const routePath = match[1];
   if (routePath.includes(":") || routePath === "*") continue;
   routes.push(routePath);

@@ -1,0 +1,139 @@
+import { useEffect } from "react";
+import { useNavigate } from "react-router-dom";
+import { ArrowRight, Crown, Check } from "lucide-react";
+import ProBadge from "@/components/ProBadge";
+import { PRO_ACCESS_STATUS, PRO_COMPONENTS } from "@/data/proCatalog";
+import MegaMenuNavbar from "@/components/animations/MegaMenuNavbar";
+import AudienceDeckShowcase from "@/components/animations/AudienceDeckShowcase";
+import LiquidArrowButton from "@/components/animations/LiquidArrowButton";
+
+const ProComponentsPage = () => {
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const prevTitle = document.title;
+    document.title = "Pro Components — Flagship React & Tailwind UI Showcase | AnimateKit";
+    return () => {
+      document.title = prevTitle;
+    };
+  }, []);
+
+  const renderPreview = (id: string) => {
+    if (id === "mega-menu-navbar") {
+      return (
+        <div className="w-full overflow-hidden rounded-xl border border-border bg-[#82CC44]">
+          <MegaMenuNavbar />
+        </div>
+      );
+    }
+
+    if (id === "audience-deck-showcase") {
+      return (
+        <div className="w-full overflow-hidden rounded-xl border border-border">
+          <AudienceDeckShowcase />
+        </div>
+      );
+    }
+
+    return (
+      <div
+        className="w-full min-h-[260px] rounded-xl border border-black/10 flex flex-col items-center justify-center p-8"
+        style={{
+          backgroundColor: "#EBEBEB",
+          backgroundImage: "radial-gradient(circle, rgba(20, 20, 22, 0.16) 1px, transparent 1px)",
+          backgroundSize: "18px 18px",
+        }}
+      >
+        <LiquidArrowButton />
+      </div>
+    );
+  };
+
+  return (
+    <div className="flex-1 overflow-y-auto">
+      {/* Header */}
+      <div className="px-4 sm:px-6 md:px-8 pt-6 md:pt-8 pb-6 border-b border-border">
+        <div className="flex items-center gap-2 text-[#E8B938] text-[11px] font-mono uppercase tracking-widest mb-1.5">
+          <Crown className="h-3.5 w-3.5" />
+          <span>Pro Collection</span>
+        </div>
+        <div className="flex items-center gap-3 flex-wrap">
+          <h1 className="text-2xl sm:text-3xl font-bold text-foreground tracking-tight">
+            Pro Components
+          </h1>
+          <ProBadge size="md" />
+        </div>
+        <p className="text-sm text-[#B5B5BD] mt-2 max-w-2xl leading-relaxed">
+          High-craft navigation systems, interactive feature sections, and signature micro-interactions built with zero external animation dependencies.
+        </p>
+
+        {/* Open Early Access Notice */}
+        <div className="mt-5 rounded-xl border border-[#E8B938]/35 bg-[#E8B938]/[0.06] px-4 py-3.5 max-w-3xl">
+          <p className="text-xs font-semibold text-[#F9E076]">
+            {PRO_ACCESS_STATUS.bannerHeadline}
+          </p>
+          <p className="text-xs text-[#B5B5BD] mt-1 leading-relaxed">
+            {PRO_ACCESS_STATUS.bannerCopy}
+          </p>
+        </div>
+      </div>
+
+      {/* Pro Components Gallery */}
+      <div className="px-4 sm:px-6 md:px-8 py-8 space-y-10">
+        {PRO_COMPONENTS.map((item, idx) => (
+          <section
+            key={item.id}
+            className="rounded-2xl border border-border bg-card overflow-hidden"
+          >
+            <div className="p-5 sm:p-6 border-b border-border flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+              <div className="space-y-2">
+                <div className="flex items-center gap-2 text-xs text-[#B5B5BD]">
+                  <span className="font-mono text-[#E8B938] tabular-nums">
+                    0{idx + 1}
+                  </span>
+                  <span aria-hidden="true">·</span>
+                  <span>{item.category}</span>
+                </div>
+                <div className="flex items-center gap-2.5 flex-wrap">
+                  <h2 className="text-xl font-bold text-white tracking-tight">
+                    {item.name}
+                  </h2>
+                  <ProBadge size="sm" />
+                </div>
+                <p className="text-sm text-[#B5B5BD] max-w-2xl leading-relaxed">
+                  {item.description}
+                </p>
+                <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 pt-1">
+                  {item.highlights.map((h) => (
+                    <span
+                      key={h}
+                      className="inline-flex items-center gap-1.5 text-xs text-zinc-300"
+                    >
+                      <Check className="h-3.5 w-3.5 text-[#E8B938]" />
+                      {h}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => navigate(item.path)}
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#F9E076] via-[#E8B938] to-[#D4971F] text-[#1A1302] font-semibold text-xs hover:brightness-105 transition-all whitespace-nowrap shrink-0 self-start lg:self-center shadow-md shadow-[#E8B938]/15"
+              >
+                Inspect &amp; Copy Code
+                <ArrowRight className="h-3.5 w-3.5" />
+              </button>
+            </div>
+
+            <div className="p-4 sm:p-6 bg-background/40">
+              {renderPreview(item.id)}
+            </div>
+          </section>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+export default ProComponentsPage;

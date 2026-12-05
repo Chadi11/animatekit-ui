@@ -1,9 +1,10 @@
 import { NavLink } from "@/components/NavLink";
+import ProBadge from "@/components/ProBadge";
+import { isProPath, PRO_COMPONENTS } from "@/data/proCatalog";
 
-import { Type, Layers, Square, Loader, LoaderCircle, MousePointerClick, GalleryHorizontal, ChevronDown, Menu } from "lucide-react";
-import { useState } from "react";
+import { Type, Layers, Square, Loader, LoaderCircle, MousePointerClick, GalleryHorizontal, PanelTop, LayoutTemplate, Crown, ChevronDown, Menu } from "lucide-react";
+import { useState, useEffect } from "react";
 import { useLocation } from "react-router-dom";
-import { useEffect } from "react";
 import { cn } from "@/lib/utils";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 
@@ -119,6 +120,7 @@ const categories: Category[] = [
       { name: "Slice Reveal", path: "/buttons/slice-reveal" },
       { name: "Bounce Pop", path: "/buttons/bounce-pop" },
       { name: "Orbital Spinner", path: "/buttons/orbital-spinner" },
+      { name: "Liquid Arrow Button", path: "/buttons/liquid-arrow" },
     ],
   },
   {
@@ -136,6 +138,20 @@ const categories: Category[] = [
       { name: "Liquid Reveal", path: "/interactive/liquid-reveal" },
       { name: "Marquee 3D", path: "/interactive/marquee-3d" },
       { name: "Cursor Attractor Field", path: "/interactive/cursor-attractor-field" },
+    ],
+  },
+  {
+    name: "Sections",
+    icon: LayoutTemplate,
+    items: [
+      { name: "Audience Deck Showcase", path: "/sections/audience-deck-showcase" },
+    ],
+  },
+  {
+    name: "Navigations",
+    icon: PanelTop,
+    items: [
+      { name: "Mega Menu Navbar", path: "/navigations/mega-menu-navbar" },
     ],
   },
 ];
@@ -165,6 +181,27 @@ const SidebarContent = ({ onNavigate }: { onNavigate?: () => void }) => {
 
       {/* Navigation */}
       <nav className="flex-1 overflow-y-auto py-3 px-2">
+        {/* Highlighted Pro Directory Entry */}
+        <div className="mb-2.5 pb-2.5 border-b border-sidebar-border">
+          <NavLink
+            to="/pro"
+            onClick={onNavigate}
+            className="flex items-center justify-between gap-2 px-3 py-2 rounded-lg text-xs font-semibold text-foreground bg-[#E8B938]/[0.08] border border-[#E8B938]/25 hover:bg-[#E8B938]/[0.15] transition-colors"
+            activeClassName="bg-[#E8B938]/[0.18] border-[#E8B938]/60 text-[#F9E076]"
+          >
+            <span className="flex items-center gap-2 min-w-0">
+              <Crown className="h-3.5 w-3.5 text-[#E8B938] shrink-0" />
+              <span className="truncate">Pro Components</span>
+            </span>
+            <span className="flex items-center gap-1.5 shrink-0">
+              <span className="text-[10px] font-mono text-muted-foreground tabular-nums">
+                {PRO_COMPONENTS.length}
+              </span>
+              <ProBadge size="xs" />
+            </span>
+          </NavLink>
+        </div>
+
         {categories.map((cat) => {
           const isOpen = openCategories.includes(cat.name);
           return (
@@ -185,17 +222,21 @@ const SidebarContent = ({ onNavigate }: { onNavigate?: () => void }) => {
 
               {isOpen && (
                 <div className="ml-3 mt-0.5 space-y-0.5 border-l border-sidebar-border pl-3">
-                  {cat.items.map((item) => (
-                    <NavLink
-                      key={item.path}
-                      to={item.path}
-                      onClick={onNavigate}
-                      className="block px-2 py-1.5 rounded text-xs text-sidebar-foreground hover:text-foreground hover:bg-sidebar-accent transition-colors"
-                      activeClassName="text-primary bg-sidebar-accent font-medium"
-                    >
-                      {item.name}
-                    </NavLink>
-                  ))}
+                  {cat.items.map((item) => {
+                    const pro = isProPath(item.path);
+                    return (
+                      <NavLink
+                        key={item.path}
+                        to={item.path}
+                        onClick={onNavigate}
+                        className="flex items-center justify-between gap-1.5 px-2 py-1.5 rounded text-xs text-sidebar-foreground hover:text-foreground hover:bg-sidebar-accent transition-colors"
+                        activeClassName="text-primary bg-sidebar-accent font-medium"
+                      >
+                        <span className="truncate">{item.name}</span>
+                        {pro && <ProBadge size="xs" />}
+                      </NavLink>
+                    );
+                  })}
                 </div>
               )}
             </div>

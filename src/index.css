@@ -80,6 +80,14 @@
   background: hsl(220 13% 28%);
 }
 
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
 /* Circular Text spin */
 @keyframes spin {
   from { transform: rotate(0deg); }

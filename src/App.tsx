@@ -1,92 +1,98 @@
+import { Suspense, lazy } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route, Outlet } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Outlet, Navigate } from "react-router-dom";
 import ComponentSidebar, { MobileNavBar } from "@/components/ComponentSidebar";
 import LandingPage from "./pages/LandingPage";
-import DecryptedTextPage from "./pages/DecryptedTextPage";
-import BlurTextPage from "./pages/BlurTextPage";
-import BlurText2Page from "./pages/BlurText2Page";
-import CircularTextPage from "./pages/CircularTextPage";
-import CircularText2Page from "./pages/CircularText2Page";
-import ShinyTextPage from "./pages/ShinyTextPage";
-import CurvedLoopPage from "./pages/CurvedLoopPage";
-import CurvedLoop2Page from "./pages/CurvedLoop2Page";
-import FuzzyTextPage from "./pages/FuzzyTextPage";
-import ScrollTextPage from "./pages/ScrollTextPage";
-import GradientTextPage from "./pages/GradientTextPage";
-import CountingNumberPage from "./pages/CountingNumberPage";
-import MorphingText2Page from "./pages/MorphingText2Page";
-import Preloader8Page from "./pages/Preloader8Page";
-import ImageFollowCardPage from "./pages/ImageFollowCardPage";
-import AnimatedCircularProgressPage from "./pages/AnimatedCircularProgressPage";
-import ScrollText2Page from "./pages/ScrollText2Page";
-import RotatingTextPage from "./pages/RotatingTextPage";
-import RotatingText2Page from "./pages/RotatingText2Page";
-import RollingTextPage from "./pages/RollingTextPage";
-import HighlightTextPage from "./pages/HighlightTextPage";
-import HighlightTextDrawPage from "./pages/HighlightTextDrawPage";
-import UnderlineDrawPage from "./pages/UnderlineDrawPage";
-import CircleDrawPage from "./pages/CircleDrawPage";
-import VideoTextPage from "./pages/VideoTextPage";
-import VideoText2Page from "./pages/VideoText2Page";
-import TypingTextPage from "./pages/TypingTextPage";
-import TypingText2Page from "./pages/TypingText2Page";
-import SparklesTextPage from "./pages/SparklesTextPage";
-import SparklesText2Page from "./pages/SparklesText2Page";
-import SparklesText3Page from "./pages/SparklesText3Page";
-import RippleEffectPage from "./pages/RippleEffectPage";
-import RippleEffect2Page from "./pages/RippleEffect2Page";
-import AuroraBackgroundPage from "./pages/AuroraBackgroundPage";
-import ParticlesFloatPage from "./pages/ParticlesFloatPage";
-import VenomLinesPage from "./pages/VenomLinesPage";
-import LiquidVenomPage from "./pages/LiquidVenomPage";
-import AuroraFlowPage from "./pages/AuroraFlowPage";
-import GlareCardPage from "./pages/GlareCardPage";
-import FlashSweepCardPage from "./pages/FlashSweepCardPage";
-import TooltipCardPage from "./pages/TooltipCardPage";
-import CardStackPage from "./pages/CardStackPage";
-import Preloader1Page from "./pages/Preloader1Page";
-import Preloader2Page from "./pages/Preloader2Page";
-import Preloader3Page from "./pages/Preloader3Page";
-import Preloader4Page from "./pages/Preloader4Page";
-import Preloader5Page from "./pages/Preloader5Page";
-import Preloader6Page from "./pages/Preloader6Page";
-import Preloader7Page from "./pages/Preloader7Page";
-import Loader1Page from "./pages/Loader1Page";
-import Loader2Page from "./pages/Loader2Page";
-import Loader3Page from "./pages/Loader3Page";
-import Loader3DPage from "./pages/Loader3DPage";
-import Loader4Page from "./pages/Loader4Page";
-import Loader5Page from "./pages/Loader5Page";
-import SpotlightCardPage from "./pages/SpotlightCardPage";
-import BreathingGlowButtonPage from "./pages/BreathingGlowButtonPage";
-import LaserTraceButtonPage from "./pages/LaserTraceButtonPage";
-import MagneticFillButtonPage from "./pages/MagneticFillButtonPage";
-import RainbowOrbitButtonPage from "./pages/RainbowOrbitButtonPage";
-import NeonFlickerButtonPage from "./pages/NeonFlickerButtonPage";
-import ParticleBurstButtonPage from "./pages/ParticleBurstButtonPage";
-import ShockwaveRippleButtonPage from "./pages/ShockwaveRippleButtonPage";
-import TypewriterBorderButtonPage from "./pages/TypewriterBorderButtonPage";
-import TextFlipButtonPage from "./pages/TextFlipButtonPage";
-import RippleFlipButtonPage from "./pages/RippleFlipButtonPage";
-import MagneticButtonPage from "./pages/MagneticButtonPage";
-import ParticleBurstButton2Page from "./pages/ParticleBurstButton2Page";
-import FlipButtonPage from "./pages/FlipButtonPage";
-import NeonWaveButtonPage from "./pages/NeonWaveButtonPage";
-import RippleWaveButtonPage from "./pages/RippleWaveButtonPage";
-import SliceRevealButtonPage from "./pages/SliceRevealButtonPage";
-import BouncePopButtonPage from "./pages/BouncePopButtonPage";
-import OrbitalSpinnerButtonPage from "./pages/OrbitalSpinnerButtonPage";
-import MotionTrailImagePage from "./pages/MotionTrailImagePage";
-import HoverRevealListPage from "./pages/HoverRevealListPage";
-import ScrollSnapListPage from "./pages/ScrollSnapListPage";
-import TiltHoverCardPage from "./pages/TiltHoverCardPage";
-import MagneticBentoPage from "./pages/MagneticBentoPage";
-import LiquidRevealPage from "./pages/LiquidRevealPage";
-import Marquee3DPage from "./pages/Marquee3DPage";
-import CursorAttractorFieldPage from "./pages/CursorAttractorFieldPage";
+
+const DecryptedTextPage = lazy(() => import("./pages/DecryptedTextPage"));
+const BlurTextPage = lazy(() => import("./pages/BlurTextPage"));
+const BlurText2Page = lazy(() => import("./pages/BlurText2Page"));
+const CircularTextPage = lazy(() => import("./pages/CircularTextPage"));
+const CircularText2Page = lazy(() => import("./pages/CircularText2Page"));
+const ShinyTextPage = lazy(() => import("./pages/ShinyTextPage"));
+const CurvedLoopPage = lazy(() => import("./pages/CurvedLoopPage"));
+const CurvedLoop2Page = lazy(() => import("./pages/CurvedLoop2Page"));
+const FuzzyTextPage = lazy(() => import("./pages/FuzzyTextPage"));
+const ScrollTextPage = lazy(() => import("./pages/ScrollTextPage"));
+const GradientTextPage = lazy(() => import("./pages/GradientTextPage"));
+const CountingNumberPage = lazy(() => import("./pages/CountingNumberPage"));
+const MorphingText2Page = lazy(() => import("./pages/MorphingText2Page"));
+const Preloader8Page = lazy(() => import("./pages/Preloader8Page"));
+const ImageFollowCardPage = lazy(() => import("./pages/ImageFollowCardPage"));
+const AnimatedCircularProgressPage = lazy(() => import("./pages/AnimatedCircularProgressPage"));
+const ScrollText2Page = lazy(() => import("./pages/ScrollText2Page"));
+const RotatingTextPage = lazy(() => import("./pages/RotatingTextPage"));
+const RotatingText2Page = lazy(() => import("./pages/RotatingText2Page"));
+const RollingTextPage = lazy(() => import("./pages/RollingTextPage"));
+const HighlightTextPage = lazy(() => import("./pages/HighlightTextPage"));
+const HighlightTextDrawPage = lazy(() => import("./pages/HighlightTextDrawPage"));
+const UnderlineDrawPage = lazy(() => import("./pages/UnderlineDrawPage"));
+const CircleDrawPage = lazy(() => import("./pages/CircleDrawPage"));
+const VideoTextPage = lazy(() => import("./pages/VideoTextPage"));
+const VideoText2Page = lazy(() => import("./pages/VideoText2Page"));
+const TypingTextPage = lazy(() => import("./pages/TypingTextPage"));
+const TypingText2Page = lazy(() => import("./pages/TypingText2Page"));
+const SparklesTextPage = lazy(() => import("./pages/SparklesTextPage"));
+const SparklesText2Page = lazy(() => import("./pages/SparklesText2Page"));
+const SparklesText3Page = lazy(() => import("./pages/SparklesText3Page"));
+const RippleEffectPage = lazy(() => import("./pages/RippleEffectPage"));
+const RippleEffect2Page = lazy(() => import("./pages/RippleEffect2Page"));
+const AuroraBackgroundPage = lazy(() => import("./pages/AuroraBackgroundPage"));
+const ParticlesFloatPage = lazy(() => import("./pages/ParticlesFloatPage"));
+const VenomLinesPage = lazy(() => import("./pages/VenomLinesPage"));
+const LiquidVenomPage = lazy(() => import("./pages/LiquidVenomPage"));
+const AuroraFlowPage = lazy(() => import("./pages/AuroraFlowPage"));
+const GlareCardPage = lazy(() => import("./pages/GlareCardPage"));
+const FlashSweepCardPage = lazy(() => import("./pages/FlashSweepCardPage"));
+const TooltipCardPage = lazy(() => import("./pages/TooltipCardPage"));
+const CardStackPage = lazy(() => import("./pages/CardStackPage"));
+const Preloader1Page = lazy(() => import("./pages/Preloader1Page"));
+const Preloader2Page = lazy(() => import("./pages/Preloader2Page"));
+const Preloader3Page = lazy(() => import("./pages/Preloader3Page"));
+const Preloader4Page = lazy(() => import("./pages/Preloader4Page"));
+const Preloader5Page = lazy(() => import("./pages/Preloader5Page"));
+const Preloader6Page = lazy(() => import("./pages/Preloader6Page"));
+const Preloader7Page = lazy(() => import("./pages/Preloader7Page"));
+const Loader1Page = lazy(() => import("./pages/Loader1Page"));
+const Loader2Page = lazy(() => import("./pages/Loader2Page"));
+const Loader3Page = lazy(() => import("./pages/Loader3Page"));
+const Loader3DPage = lazy(() => import("./pages/Loader3DPage"));
+const Loader4Page = lazy(() => import("./pages/Loader4Page"));
+const Loader5Page = lazy(() => import("./pages/Loader5Page"));
+const SpotlightCardPage = lazy(() => import("./pages/SpotlightCardPage"));
+const BreathingGlowButtonPage = lazy(() => import("./pages/BreathingGlowButtonPage"));
+const LaserTraceButtonPage = lazy(() => import("./pages/LaserTraceButtonPage"));
+const MagneticFillButtonPage = lazy(() => import("./pages/MagneticFillButtonPage"));
+const RainbowOrbitButtonPage = lazy(() => import("./pages/RainbowOrbitButtonPage"));
+const NeonFlickerButtonPage = lazy(() => import("./pages/NeonFlickerButtonPage"));
+const ParticleBurstButtonPage = lazy(() => import("./pages/ParticleBurstButtonPage"));
+const ShockwaveRippleButtonPage = lazy(() => import("./pages/ShockwaveRippleButtonPage"));
+const TypewriterBorderButtonPage = lazy(() => import("./pages/TypewriterBorderButtonPage"));
+const TextFlipButtonPage = lazy(() => import("./pages/TextFlipButtonPage"));
+const RippleFlipButtonPage = lazy(() => import("./pages/RippleFlipButtonPage"));
+const MagneticButtonPage = lazy(() => import("./pages/MagneticButtonPage"));
+const ParticleBurstButton2Page = lazy(() => import("./pages/ParticleBurstButton2Page"));
+const FlipButtonPage = lazy(() => import("./pages/FlipButtonPage"));
+const NeonWaveButtonPage = lazy(() => import("./pages/NeonWaveButtonPage"));
+const RippleWaveButtonPage = lazy(() => import("./pages/RippleWaveButtonPage"));
+const SliceRevealButtonPage = lazy(() => import("./pages/SliceRevealButtonPage"));
+const BouncePopButtonPage = lazy(() => import("./pages/BouncePopButtonPage"));
+const OrbitalSpinnerButtonPage = lazy(() => import("./pages/OrbitalSpinnerButtonPage"));
+const MotionTrailImagePage = lazy(() => import("./pages/MotionTrailImagePage"));
+const HoverRevealListPage = lazy(() => import("./pages/HoverRevealListPage"));
+const ScrollSnapListPage = lazy(() => import("./pages/ScrollSnapListPage"));
+const TiltHoverCardPage = lazy(() => import("./pages/TiltHoverCardPage"));
+const MagneticBentoPage = lazy(() => import("./pages/MagneticBentoPage"));
+const LiquidRevealPage = lazy(() => import("./pages/LiquidRevealPage"));
+const Marquee3DPage = lazy(() => import("./pages/Marquee3DPage"));
+const CursorAttractorFieldPage = lazy(() => import("./pages/CursorAttractorFieldPage"));
+const AudienceDeckShowcasePage = lazy(() => import("./pages/AudienceDeckShowcasePage"));
+const MegaMenuNavbarPage = lazy(() => import("./pages/MegaMenuNavbarPage"));
+const LiquidArrowButtonPage = lazy(() => import("./pages/LiquidArrowButtonPage"));
+const ProComponentsPage = lazy(() => import("./pages/ProComponentsPage"));
 
 import NotFound from "./pages/NotFound";
 
@@ -97,7 +103,9 @@ const SidebarLayout = () => (
     <ComponentSidebar />
     <div className="flex-1 min-w-0 flex flex-col">
       <MobileNavBar />
-      <Outlet />
+      <Suspense fallback={<div className="flex-1 min-h-[60vh] flex items-center justify-center text-sm text-muted-foreground">Loading component...</div>}>
+        <Outlet />
+      </Suspense>
     </div>
   </div>
 );
@@ -182,6 +190,7 @@ const App = () => (
             <Route path="/buttons/slice-reveal" element={<SliceRevealButtonPage />} />
             <Route path="/buttons/bounce-pop" element={<BouncePopButtonPage />} />
             <Route path="/buttons/orbital-spinner" element={<OrbitalSpinnerButtonPage />} />
+            <Route path="/buttons/liquid-arrow" element={<LiquidArrowButtonPage />} />
             <Route path="/interactive/motion-trail-image" element={<MotionTrailImagePage />} />
             <Route path="/interactive/hover-reveal-list" element={<HoverRevealListPage />} />
             <Route path="/interactive/scroll-snap-list" element={<ScrollSnapListPage />} />
@@ -193,6 +202,10 @@ const App = () => (
             <Route path="/interactive/liquid-reveal" element={<LiquidRevealPage />} />
             <Route path="/interactive/marquee-3d" element={<Marquee3DPage />} />
             <Route path="/interactive/cursor-attractor-field" element={<CursorAttractorFieldPage />} />
+            <Route path="/interactive/audience-deck-showcase" element={<Navigate to="/sections/audience-deck-showcase" replace />} />
+            <Route path="/sections/audience-deck-showcase" element={<AudienceDeckShowcasePage />} />
+            <Route path="/navigations/mega-menu-navbar" element={<MegaMenuNavbarPage />} />
+            <Route path="/pro" element={<ProComponentsPage />} />
             <Route path="*" element={<NotFound />} />
           </Route>
         </Routes>
