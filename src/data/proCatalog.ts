@@ -64,6 +64,42 @@ export const PRO_COMPONENTS: ProComponentMeta[] = [
       "High-craft interactive CTA where a touching arrow circle merges into the stationary pill like liquid water on hover, emerges first as a leading droplet on the opposite side, and snaps cleanly into place.",
     highlights: ["SVG metaball liquid bridge", "Staggered droplet follow-through", "Zero-gap pill attachment"],
   },
+  {
+    id: "bouncy-button",
+    name: "Bouncy Button",
+    category: "Buttons",
+    path: "/buttons/bouncy-button",
+    tier: "pro",
+    unlockedForFree: true,
+    tagline: "Two-block CTA where the label tilts and the arrow hops sides on a live spring",
+    description:
+      "Geometric two-piece button pairing a bold uppercase label block with a square arrow tile that trades sides and tilts playfully using damped harmonic spring physics.",
+    highlights: ["Damped spring physics", "Playful label tilt", "Zero-dependency motion"],
+  },
+  {
+    id: "arrow-shift-button",
+    name: "Arrow Shift Button",
+    category: "Buttons",
+    path: "/buttons/arrow-shift",
+    tier: "pro",
+    unlockedForFree: true,
+    tagline: "Frosted-glass capsule where the arrow clips out right and enters smoothly left",
+    description:
+      "Translucent backdrop-blurred CTA where hovering slides the right arrow cleanly past the curved edge while a twin arrow enters from the opposite rim, nudging the label over.",
+    highlights: ["Frosted backdrop blur", "Edge-clipped arrow wrap", "Reversible GPU glide"],
+  },
+  {
+    id: "arrow-reveal-button",
+    name: "Arrow Reveal Button",
+    category: "Buttons",
+    path: "/buttons/arrow-reveal",
+    tier: "pro",
+    unlockedForFree: true,
+    tagline: "Volume-conserving pill that tapers as a round arrow buds out and tucks back in",
+    description:
+      "Minimalist dark pill button that contracts its height and padding proportionally while budding a circular arrow out of its right edge via an SVG gooey meniscus.",
+    highlights: ["Proportional pill contraction", "Gooey bud pinch-off", "Smooth tuck-back leave"],
+  },
 ];
 
 export const PRO_COMPONENT_PATHS = new Set(PRO_COMPONENTS.map((item) => item.path));

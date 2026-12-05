@@ -121,6 +121,9 @@ const categories: Category[] = [
       { name: "Bounce Pop", path: "/buttons/bounce-pop" },
       { name: "Orbital Spinner", path: "/buttons/orbital-spinner" },
       { name: "Liquid Arrow Button", path: "/buttons/liquid-arrow" },
+      { name: "Bouncy Button", path: "/buttons/bouncy-button" },
+      { name: "Arrow Shift Button", path: "/buttons/arrow-shift" },
+      { name: "Arrow Reveal Button", path: "/buttons/arrow-reveal" },
     ],
   },
   {

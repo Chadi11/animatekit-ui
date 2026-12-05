@@ -6,6 +6,10 @@ import { PRO_ACCESS_STATUS, PRO_COMPONENTS } from "@/data/proCatalog";
 import MegaMenuNavbar from "@/components/animations/MegaMenuNavbar";
 import AudienceDeckShowcase from "@/components/animations/AudienceDeckShowcase";
 import LiquidArrowButton from "@/components/animations/LiquidArrowButton";
+import BouncyButton from "@/components/animations/BouncyButton";
+import ArrowShiftButton from "@/components/animations/ArrowShiftButton";
+import ArrowRevealButton from "@/components/animations/ArrowRevealButton";
+import botanicalBackdropImg from "@/assets/images/botanical_glass_backdrop_1796471739017.jpg";
 
 const ProComponentsPage = () => {
   const navigate = useNavigate();
@@ -31,6 +35,61 @@ const ProComponentsPage = () => {
       return (
         <div className="w-full overflow-hidden rounded-xl border border-border">
           <AudienceDeckShowcase />
+        </div>
+      );
+    }
+
+    if (id === "bouncy-button") {
+      return (
+        <div
+          className="w-full min-h-[260px] rounded-xl border border-black/10 flex flex-col items-center justify-center p-8"
+          style={{
+            backgroundColor: "#EBEBEB",
+            backgroundImage: "radial-gradient(circle, rgba(20, 20, 22, 0.16) 1px, transparent 1px)",
+            backgroundSize: "18px 18px",
+          }}
+        >
+          <BouncyButton />
+        </div>
+      );
+    }
+
+    if (id === "arrow-shift-button") {
+      return (
+        <div
+          className="relative w-full min-h-[260px] rounded-xl border border-white/10 overflow-hidden flex flex-col items-center justify-center p-8"
+          style={{
+            background: "radial-gradient(circle at 35% 30%, #243825 0%, #141a14 55%, #0c0c0f 100%)",
+          }}
+        >
+          <img
+            src={botanicalBackdropImg}
+            alt="Moody botanical glass preview backdrop"
+            referrerPolicy="no-referrer"
+            className="absolute inset-0 w-full h-full object-cover opacity-90 pointer-events-none select-none"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-black/20 pointer-events-none"
+          />
+          <div className="relative z-10">
+            <ArrowShiftButton />
+          </div>
+        </div>
+      );
+    }
+
+    if (id === "arrow-reveal-button") {
+      return (
+        <div
+          className="w-full min-h-[260px] rounded-xl border border-black/10 flex flex-col items-center justify-center p-8"
+          style={{
+            backgroundColor: "#F5F5F7",
+            backgroundImage: "radial-gradient(circle, rgba(20, 20, 22, 0.14) 1px, transparent 1px)",
+            backgroundSize: "18px 18px",
+          }}
+        >
+          <ArrowRevealButton />
         </div>
       );
     }

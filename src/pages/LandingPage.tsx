@@ -10,6 +10,10 @@ import RippleEffect2 from "@/components/animations/RippleEffect2";
 import AudienceDeckShowcase from "@/components/animations/AudienceDeckShowcase";
 import MegaMenuNavbar from "@/components/animations/MegaMenuNavbar";
 import LiquidArrowButton from "@/components/animations/LiquidArrowButton";
+import BouncyButton from "@/components/animations/BouncyButton";
+import ArrowShiftButton from "@/components/animations/ArrowShiftButton";
+import ArrowRevealButton from "@/components/animations/ArrowRevealButton";
+import botanicalBackdropImg from "@/assets/images/botanical_glass_backdrop_1796471739017.jpg";
 import ProBadge from "@/components/ProBadge";
 
 /* ── Inline SVG Icons ── */
@@ -167,7 +171,7 @@ const LandingPage = () => {
         </h1>
         <p className={`text-lg ${mutedText} max-w-2xl mx-auto mb-8 leading-relaxed`}>
           A free, open-source React UI kit with{" "}
-          <strong className={subtleText}>85+ Tailwind CSS animated components</strong>.
+          <strong className={subtleText}>88+ Tailwind CSS animated components</strong>.
           Browse, customize, and copy-paste interactive animations — buttons, text effects,
           preloaders, sections, and navigations. No dependencies, no lock-in.
         </p>
@@ -217,7 +221,7 @@ const LandingPage = () => {
             </p>
           </div>
           <div className={`rounded-2xl border p-6 ${cardBg}`}>
-            <p className="text-3xl font-extrabold mb-1">85+ Components</p>
+            <p className="text-3xl font-extrabold mb-1">88+ Components</p>
             <p className={`text-sm ${mutedText}`}>
               Interactive animated UI elements — buttons, text effects, preloaders, sections, and navigations.
             </p>
@@ -350,6 +354,126 @@ const LandingPage = () => {
           }}
         >
           <LiquidArrowButton />
+        </div>
+      </section>
+
+      {/* ── Featured Pro Interactive Buttons Trio ── */}
+      <section className="max-w-7xl mx-auto px-6 pb-16">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-widest text-orange-500 mb-1">Pro Collection · Signature CTAs</p>
+            <div className="flex items-center gap-2.5 flex-wrap">
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
+                Interactive Pro Buttons
+              </h2>
+              <ProBadge size="sm" />
+            </div>
+            <p className={`text-sm ${mutedText} mt-1 max-w-2xl`}>
+              Hover each button to test spring block swaps, frosted-glass edge traversal, and gooey pinch-off arrow reveals.
+            </p>
+          </div>
+          <button
+            onClick={() => navigate("/pro")}
+            className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl border ${darkMode ? "border-gray-700 hover:bg-gray-800" : "border-gray-200 hover:bg-gray-50"} text-sm font-semibold transition-colors whitespace-nowrap shrink-0 self-start sm:self-auto`}
+          >
+            View All Pro Components <ArrowRightIcon />
+          </button>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className={`rounded-2xl border overflow-hidden ${darkMode ? "border-gray-700 bg-gray-900" : "border-gray-200 bg-white"} shadow-sm flex flex-col`}>
+            <div
+              className="h-56 flex items-center justify-center p-6"
+              style={{
+                backgroundColor: "#EBEBEB",
+                backgroundImage: "radial-gradient(circle, rgba(20, 20, 22, 0.16) 1px, transparent 1px)",
+                backgroundSize: "18px 18px",
+              }}
+            >
+              <BouncyButton />
+            </div>
+            <div className="p-5 flex items-center justify-between gap-3">
+              <div>
+                <div className="flex items-center gap-2">
+                  <p className="font-bold text-sm">Bouncy Button</p>
+                  <ProBadge size="xs" />
+                </div>
+                <p className={`text-xs ${mutedText} mt-0.5`}>Tilting label + spring swap</p>
+              </div>
+              <button
+                onClick={() => navigate("/buttons/bouncy-button")}
+                className="text-xs font-semibold text-orange-500 hover:underline whitespace-nowrap"
+              >
+                Inspect →
+              </button>
+            </div>
+          </div>
+
+          <div className={`rounded-2xl border overflow-hidden ${darkMode ? "border-gray-700 bg-gray-900" : "border-gray-200 bg-white"} shadow-sm flex flex-col`}>
+            <div
+              className="relative h-56 overflow-hidden flex items-center justify-center p-6"
+              style={{
+                background: "radial-gradient(circle at 35% 30%, #243825 0%, #141a14 55%, #0c0c0f 100%)",
+              }}
+            >
+              <img
+                src={botanicalBackdropImg}
+                alt="Moody botanical glass preview backdrop"
+                referrerPolicy="no-referrer"
+                className="absolute inset-0 w-full h-full object-cover opacity-90 pointer-events-none select-none"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-black/20 pointer-events-none"
+              />
+              <div className="relative z-10">
+                <ArrowShiftButton />
+              </div>
+            </div>
+            <div className="p-5 flex items-center justify-between gap-3">
+              <div>
+                <div className="flex items-center gap-2">
+                  <p className="font-bold text-sm">Arrow Shift Button</p>
+                  <ProBadge size="xs" />
+                </div>
+                <p className={`text-xs ${mutedText} mt-0.5`}>Frosted edge-clipped wrap</p>
+              </div>
+              <button
+                onClick={() => navigate("/buttons/arrow-shift")}
+                className="text-xs font-semibold text-orange-500 hover:underline whitespace-nowrap"
+              >
+                Inspect →
+              </button>
+            </div>
+          </div>
+
+          <div className={`rounded-2xl border overflow-hidden ${darkMode ? "border-gray-700 bg-gray-900" : "border-gray-200 bg-white"} shadow-sm flex flex-col`}>
+            <div
+              className="h-56 flex items-center justify-center p-6"
+              style={{
+                backgroundColor: "#F5F5F7",
+                backgroundImage: "radial-gradient(circle, rgba(20, 20, 22, 0.14) 1px, transparent 1px)",
+                backgroundSize: "18px 18px",
+              }}
+            >
+              <ArrowRevealButton />
+            </div>
+            <div className="p-5 flex items-center justify-between gap-3">
+              <div>
+                <div className="flex items-center gap-2">
+                  <p className="font-bold text-sm">Arrow Reveal Button</p>
+                  <ProBadge size="xs" />
+                </div>
+                <p className={`text-xs ${mutedText} mt-0.5`}>Gooey bud &amp; pill shrink</p>
+              </div>
+              <button
+                onClick={() => navigate("/buttons/arrow-reveal")}
+                className="text-xs font-semibold text-orange-500 hover:underline whitespace-nowrap"
+              >
+                Inspect →
+              </button>
+            </div>
+          </div>
         </div>
       </section>
 

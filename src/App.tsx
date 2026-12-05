@@ -92,6 +92,9 @@ const CursorAttractorFieldPage = lazy(() => import("./pages/CursorAttractorField
 const AudienceDeckShowcasePage = lazy(() => import("./pages/AudienceDeckShowcasePage"));
 const MegaMenuNavbarPage = lazy(() => import("./pages/MegaMenuNavbarPage"));
 const LiquidArrowButtonPage = lazy(() => import("./pages/LiquidArrowButtonPage"));
+const BouncyButtonPage = lazy(() => import("./pages/BouncyButtonPage"));
+const ArrowShiftButtonPage = lazy(() => import("./pages/ArrowShiftButtonPage"));
+const ArrowRevealButtonPage = lazy(() => import("./pages/ArrowRevealButtonPage"));
 const ProComponentsPage = lazy(() => import("./pages/ProComponentsPage"));
 
 import NotFound from "./pages/NotFound";
@@ -191,6 +194,9 @@ const App = () => (
             <Route path="/buttons/bounce-pop" element={<BouncePopButtonPage />} />
             <Route path="/buttons/orbital-spinner" element={<OrbitalSpinnerButtonPage />} />
             <Route path="/buttons/liquid-arrow" element={<LiquidArrowButtonPage />} />
+            <Route path="/buttons/bouncy-button" element={<BouncyButtonPage />} />
+            <Route path="/buttons/arrow-shift" element={<ArrowShiftButtonPage />} />
+            <Route path="/buttons/arrow-reveal" element={<ArrowRevealButtonPage />} />
             <Route path="/interactive/motion-trail-image" element={<MotionTrailImagePage />} />
             <Route path="/interactive/hover-reveal-list" element={<HoverRevealListPage />} />
             <Route path="/interactive/scroll-snap-list" element={<ScrollSnapListPage />} />
