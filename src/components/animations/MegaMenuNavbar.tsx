@@ -225,10 +225,10 @@ const ThreeLinesGlyph = () => (
 
 const HeroCreativeStudioScene = () => (
   <svg
-    viewBox="0 0 720 270"
+    viewBox="78 30 568 232"
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
-    className="w-full max-w-[660px] mx-auto block"
+    className="w-full max-w-[440px] sm:max-w-[660px] mx-auto block"
     role="img"
     aria-label="Transparent Creative Studio UI timeline and cinema camera vector illustration"
   >
@@ -332,7 +332,7 @@ const MegaMenuNavbar = ({
   heroTitleLine2 = "in minutes",
   heroSubtitle = "One creative OS for modern teams",
   heroTitleSize = 84,
-  navbarHeight = 68,
+  navbarHeight = 56,
   ctaLabel = "Book a demo",
   mobileCtaLabel = "Get demo",
   pricingLabel = "Pricing",
@@ -468,7 +468,8 @@ const MegaMenuNavbar = ({
   const minTitleSize = Math.max(36, Math.round(heroTitleSize * 0.54));
   const brandTextSize = Math.round(17 + ((navbarHeight - 54) / 28) * 4);
   const navItemTextSize = Math.round(14 + ((navbarHeight - 54) / 28) * 1.5);
-  const triggerDiameter = Math.max(36, Math.min(46, Math.round(navbarHeight * 0.64)));
+  const triggerDiameter = Math.max(34, Math.min(46, Math.round(navbarHeight * 0.66)));
+  const mobileBarHeight = Math.max(50, Math.min(68, navbarHeight));
 
   return (
     <section
@@ -478,15 +479,18 @@ const MegaMenuNavbar = ({
         fontFamily: "'Plus Jakarta Sans', system-ui, -apple-system, sans-serif",
       }}
       className={`relative w-full overflow-hidden rounded-2xl transition-colors duration-300 ${
-        isMobile ? "min-h-[590px]" : "min-h-[600px] md:min-h-[640px]"
+        isMobile ? "min-h-[844px]" : "min-h-[600px] md:min-h-[640px]"
       } flex flex-col ${className}`}
     >
       {/* Top Navigation Layer */}
-      <header className="relative z-30 w-full max-w-[1220px] mx-auto px-3.5 sm:px-6 pt-4 sm:pt-5">
+      <header className="relative z-30 w-full max-w-[1220px] mx-auto px-3.5 sm:px-6 pt-3.5 sm:pt-5">
         {isMobile ? (
           /* Mobile Header: Logo + Brand Name + CTA Button + Three-Line Hero-Colored Button */
           <div className="relative">
-            <div className="bg-white rounded-[14px] px-3.5 py-2.5 flex items-center justify-between gap-2 shadow-[0_8px_28px_rgba(0,0,0,0.08)]">
+            <div
+              style={{ minHeight: `${mobileBarHeight}px` }}
+              className="bg-white rounded-[14px] px-3.5 py-2 flex items-center justify-between gap-2 shadow-[0_8px_28px_rgba(0,0,0,0.08)]"
+            >
               <button
                 type="button"
                 onClick={() => handleAction(brandName, "#home")}
@@ -888,16 +892,20 @@ const MegaMenuNavbar = ({
         )}
       </header>
 
-      {/* Hero Typography + Transparent Background Studio UI & Camera Scene (Tight Spacing) */}
-      <div className="relative z-10 flex-1 flex flex-col items-center justify-end pt-6 sm:pt-8 pb-4 sm:pb-6 px-4 text-center">
+      {/* Hero Typography + Transparent Background Studio UI & Camera Scene (Balanced Spacing) */}
+      <div
+        className={`relative z-10 flex-1 flex flex-col items-center justify-center text-center ${
+          isMobile ? "pt-6 pb-10 px-4" : "pt-6 sm:pt-8 pb-6 sm:pb-8 px-4"
+        }`}
+      >
         <div className="max-w-[880px] mx-auto">
           <h1
             style={{
               fontSize: isMobile
-                ? `${Math.max(40, Math.round(heroTitleSize * 0.56))}px`
+                ? `${Math.max(38, Math.round(heroTitleSize * 0.54))}px`
                 : `clamp(${minTitleSize}px, 6.6vw, ${heroTitleSize}px)`,
             }}
-            className="font-bold leading-[0.94] tracking-[-0.04em] text-[#1C2119] [text-wrap:balance]"
+            className="font-bold leading-[0.95] tracking-[-0.04em] text-[#1C2119] [text-wrap:balance]"
           >
             {heroTitleLine1}
             {heroTitleLine2 && (
@@ -907,18 +915,24 @@ const MegaMenuNavbar = ({
               </>
             )}
           </h1>
-          <p className="mt-3 sm:mt-4 text-[18px] sm:text-[22px] font-medium text-[#1C2119] tracking-[-0.01em]">
+          <p
+            className={`${
+              isMobile ? "mt-5 text-[17px]" : "mt-4 sm:mt-5 text-[18px] sm:text-[22px]"
+            } font-medium text-[#1C2119] tracking-[-0.01em]`}
+          >
             {heroSubtitle}
           </p>
         </div>
 
-        <div className="w-full mt-2 sm:mt-3">
+        <div className={`w-full ${isMobile ? "mt-5 flex items-center justify-center" : "mt-4 sm:mt-5"}`}>
           {heroImageUrl ? (
             <img
               src={heroImageUrl}
               alt={`${brandName} hero showcase`}
               referrerPolicy="no-referrer"
-              className="w-auto max-w-full max-h-[250px] sm:max-h-[285px] mx-auto object-contain block"
+              className={`w-auto max-w-full ${
+                isMobile ? "max-h-[280px]" : "max-h-[250px] sm:max-h-[295px]"
+              } mx-auto object-contain block`}
             />
           ) : (
             <HeroCreativeStudioScene />

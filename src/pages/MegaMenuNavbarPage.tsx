@@ -190,10 +190,10 @@ const ThreeLinesGlyph = () => (
 
 const HeroCreativeStudioScene = () => (
   <svg
-    viewBox="0 0 720 270"
+    viewBox="78 30 568 232"
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
-    className="w-full max-w-[660px] mx-auto block"
+    className="w-full max-w-[440px] sm:max-w-[660px] mx-auto block"
     role="img"
     aria-label="Transparent Creative Studio UI timeline and cinema camera vector illustration"
   >
@@ -368,18 +368,19 @@ export const MegaMenuNavbar = ({
   const minTitleSize = Math.max(36, Math.round(heroTitleSize * 0.54));
   const brandTextSize = Math.round(17 + ((navbarHeight - 54) / 28) * 4);
   const navItemTextSize = Math.round(14 + ((navbarHeight - 54) / 28) * 1.5);
-  const triggerDiameter = Math.max(36, Math.min(46, Math.round(navbarHeight * 0.64)));
+  const triggerDiameter = Math.max(34, Math.min(46, Math.round(navbarHeight * 0.66)));
+  const mobileBarHeight = Math.max(50, Math.min(68, navbarHeight));
 
   return (
     <section
       ref={containerRef}
       style={{ backgroundColor: heroColor }}
-      className={\`relative w-full overflow-hidden rounded-2xl min-h-[600px] md:min-h-[640px] flex flex-col \${className}\`}
+      className={\`relative w-full overflow-hidden rounded-2xl \${isMobile ? "min-h-[844px]" : "min-h-[600px] md:min-h-[640px]"} flex flex-col \${className}\`}
     >
-      <header className="relative z-30 w-full max-w-[1220px] mx-auto px-4 sm:px-6 pt-4 sm:pt-5">
+      <header className="relative z-30 w-full max-w-[1220px] mx-auto px-3.5 sm:px-6 pt-3.5 sm:pt-5">
         {isMobile ? (
           <div className="relative">
-            <div className="bg-white rounded-[14px] px-3.5 py-2.5 flex items-center justify-between gap-2 shadow-[0_8px_28px_rgba(0,0,0,0.08)]">
+            <div style={{ minHeight: \`\${mobileBarHeight}px\` }} className="bg-white rounded-[14px] px-3.5 py-2 flex items-center justify-between gap-2 shadow-[0_8px_28px_rgba(0,0,0,0.08)]">
               <a href="#home" className="flex items-center gap-2 min-w-0">
                 {logoUrl ? (
                   <img src={logoUrl} alt={\`\${brandName} logo\`} referrerPolicy="no-referrer" className="w-7 h-7 object-contain rounded shrink-0" />
@@ -622,20 +623,20 @@ export const MegaMenuNavbar = ({
         )}
       </header>
 
-      <div className="relative z-10 flex-1 flex flex-col items-center justify-end pt-6 sm:pt-8 pb-4 sm:pb-6 px-4 text-center">
+      <div className={\`relative z-10 flex-1 flex flex-col items-center justify-center text-center \${isMobile ? "pt-6 pb-10 px-4" : "pt-6 sm:pt-8 pb-6 sm:pb-8 px-4"}\`}>
         <div className="max-w-[880px] mx-auto">
           <h1
-            style={{ fontSize: isMobile ? \`\${Math.max(40, Math.round(heroTitleSize * 0.56))}px\` : \`clamp(\${minTitleSize}px, 6.6vw, \${heroTitleSize}px)\` }}
-            className="font-bold leading-[0.94] tracking-[-0.04em] text-[#1C2119] [text-wrap:balance]"
+            style={{ fontSize: isMobile ? \`\${Math.max(38, Math.round(heroTitleSize * 0.54))}px\` : \`clamp(\${minTitleSize}px, 6.6vw, \${heroTitleSize}px)\` }}
+            className="font-bold leading-[0.95] tracking-[-0.04em] text-[#1C2119] [text-wrap:balance]"
           >
             {heroTitleLine1}
             {heroTitleLine2 && (<><br />{heroTitleLine2}</>)}
           </h1>
-          <p className="mt-3 sm:mt-4 text-[18px] sm:text-[22px] font-medium text-[#1C2119]">{heroSubtitle}</p>
+          <p className={\`\${isMobile ? "mt-5 text-[17px]" : "mt-4 sm:mt-5 text-[18px] sm:text-[22px]"} font-medium text-[#1C2119]\`}>{heroSubtitle}</p>
         </div>
-        <div className="w-full mt-2 sm:mt-3">
+        <div className={\`w-full \${isMobile ? "mt-5 flex items-center justify-center" : "mt-4 sm:mt-5"}\`}>
           {heroImageUrl ? (
-            <img src={heroImageUrl} alt={\`\${brandName} hero showcase\`} referrerPolicy="no-referrer" className="w-auto max-w-full max-h-[250px] sm:max-h-[285px] mx-auto object-contain block" />
+            <img src={heroImageUrl} alt={\`\${brandName} hero showcase\`} referrerPolicy="no-referrer" className={\`w-auto max-w-full \${isMobile ? "max-h-[280px]" : "max-h-[250px] sm:max-h-[295px]"} mx-auto object-contain block\`} />
           ) : (
             <HeroCreativeStudioScene />
           )}
@@ -654,7 +655,7 @@ const propsData = [
   { name: "ctaIconUrl", type: "string", default: '""', description: "Optional circular badge image URL or uploaded file displayed beside the desktop CTA label." },
   { name: "heroImageUrl", type: "string", default: '""', description: "Optional background-free hero image URL or upload overriding the default transparent studio UI vector scene." },
   { name: "heroTitleSize", type: "number", default: "84", description: "Desktop hero display title font size in pixels (52–104)." },
-  { name: "navbarHeight", type: "number", default: "68", description: "Desktop split navbar bar height and CTA card height in pixels (54–82)." },
+  { name: "navbarHeight", type: "number", default: "56", description: "Split navbar bar height and CTA card height in pixels (54–82)." },
   { name: "heroColor", type: "string", default: '"#82CC44"', description: "Hero canvas color synced automatically to the circular three-line button and mobile inner scroll thumb." },
   { name: "pillColor", type: "string", default: '"#F2F0E3"', description: "Active capsule fill color for hovered navigation triggers and open showcase button." },
   { name: "ctaHoverColor", type: "string", default: '"#2589F5"', description: "Center-out circular hover burst fill color for the detached CTA button card." },
@@ -735,7 +736,7 @@ const MegaMenuNavbarPage = () => {
   const [heroTitleLine2, setHeroTitleLine2] = useState("in minutes");
   const [heroSubtitle, setHeroSubtitle] = useState("One creative OS for modern teams");
   const [heroTitleSize, setHeroTitleSize] = useState(84);
-  const [navbarHeight, setNavbarHeight] = useState(68);
+  const [navbarHeight, setNavbarHeight] = useState(56);
   const [ctaLabel, setCtaLabel] = useState("Book a demo");
   const [mobileCtaLabel, setMobileCtaLabel] = useState("Get demo");
   const [pricingLabel, setPricingLabel] = useState("Pricing");
@@ -785,7 +786,7 @@ const MegaMenuNavbarPage = () => {
     setHeroTitleLine2("in minutes");
     setHeroSubtitle("One creative OS for modern teams");
     setHeroTitleSize(84);
-    setNavbarHeight(68);
+    setNavbarHeight(56);
     setCtaLabel("Book a demo");
     setMobileCtaLabel("Get demo");
     setPricingLabel("Pricing");
@@ -874,7 +875,7 @@ const MegaMenuNavbarPage = () => {
         {view === "preview" ? (
           <PreviewFrame onReload={() => setKey((k) => k + 1)}>
             {viewportMode === "mobile" ? (
-              <div className="w-full max-w-[390px] mx-auto rounded-[28px] border-[6px] border-neutral-800 shadow-2xl overflow-hidden bg-white">
+              <div className="w-full max-w-[390px] min-h-[844px] mx-auto rounded-[36px] border-[6px] border-neutral-800 shadow-2xl overflow-hidden bg-white flex flex-col">
                 <MegaMenuNavbar
                   key={`${key}-mobile`}
                   brandName={brandName}
@@ -896,7 +897,7 @@ const MegaMenuNavbarPage = () => {
                   categories={categories}
                   showcaseCards={showcaseCards}
                   forceMobile
-                  className="rounded-none"
+                  className="rounded-none flex-1"
                 />
               </div>
             ) : (
@@ -1427,7 +1428,13 @@ const MegaMenuNavbarPage = () => {
               <Minimize2 className="h-3.5 w-3.5" /> Exit Full Screen
             </Button>
           </div>
-          <div className="flex-1 flex items-stretch justify-center min-h-screen w-full">
+          <div
+            className={
+              viewportMode === "mobile"
+                ? "flex-1 flex items-center justify-center min-h-screen w-full p-4 sm:p-6 overflow-y-auto"
+                : "flex-1 flex items-stretch justify-center min-h-screen w-full"
+            }
+          >
             <MegaMenuNavbar
               brandName={brandName}
               logoUrl={logoUrl}
@@ -1450,7 +1457,7 @@ const MegaMenuNavbarPage = () => {
               forceMobile={viewportMode === "mobile"}
               className={
                 viewportMode === "mobile"
-                  ? "max-w-[390px] mx-auto shadow-2xl my-6"
+                  ? "w-full max-w-[390px] min-h-[844px] mx-auto rounded-[36px] border-[6px] border-neutral-800 shadow-2xl shrink-0"
                   : "w-full rounded-none min-h-screen"
               }
             />

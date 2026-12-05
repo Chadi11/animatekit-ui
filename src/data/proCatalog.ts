@@ -100,6 +100,30 @@ export const PRO_COMPONENTS: ProComponentMeta[] = [
       "Minimalist dark pill button that contracts its height and padding proportionally while budding a circular arrow out of its right edge via an SVG gooey meniscus.",
     highlights: ["Proportional pill contraction", "Gooey bud pinch-off", "Smooth tuck-back leave"],
   },
+  {
+    id: "dock-button",
+    name: "Dock Button",
+    category: "Buttons",
+    path: "/buttons/dock-button",
+    tier: "pro",
+    unlockedForFree: true,
+    tagline: "Liquid cream capsule where the arrow circle glides inside and docks cleanly",
+    description:
+      "Warm espresso-inspired CTA where a touching outer circle slides smoothly inside the extending pill on hover, while the circular mask shoots the arrow out right and brings it back in from behind.",
+    highlights: ["Liquid rim extension", "Masked internal arrow replay", "Clean docked padding"],
+  },
+  {
+    id: "circle-morph-button",
+    name: "Circle Morph Button",
+    category: "Buttons",
+    path: "/buttons/circle-morph",
+    tier: "pro",
+    unlockedForFree: true,
+    tagline: "Coral CTA where the trailing circle shrinks away as a twin circle blooms left",
+    description:
+      "Geometric coral-salmon button whose white chevron circle smoothly scales down on hover while the label glides over to make room for a fresh circle blooming smoothly on the left edge.",
+    highlights: ["Shrink-and-bloom circle swap", "Mirror-symmetric glide", "Zero layout shift"],
+  },
 ];
 
 export const PRO_COMPONENT_PATHS = new Set(PRO_COMPONENTS.map((item) => item.path));

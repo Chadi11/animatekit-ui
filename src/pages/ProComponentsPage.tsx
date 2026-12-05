@@ -9,6 +9,8 @@ import LiquidArrowButton from "@/components/animations/LiquidArrowButton";
 import BouncyButton from "@/components/animations/BouncyButton";
 import ArrowShiftButton from "@/components/animations/ArrowShiftButton";
 import ArrowRevealButton from "@/components/animations/ArrowRevealButton";
+import DockButton from "@/components/animations/DockButton";
+import CircleMorphButton from "@/components/animations/CircleMorphButton";
 import botanicalBackdropImg from "@/assets/images/botanical_glass_backdrop_1796471739017.jpg";
 
 const ProComponentsPage = () => {
@@ -90,6 +92,36 @@ const ProComponentsPage = () => {
           }}
         >
           <ArrowRevealButton />
+        </div>
+      );
+    }
+
+    if (id === "dock-button") {
+      return (
+        <div
+          className="w-full min-h-[260px] rounded-xl border border-white/10 flex flex-col items-center justify-center p-8"
+          style={{
+            backgroundColor: "#2D1709",
+            backgroundImage:
+              "radial-gradient(circle at 50% 45%, rgba(92, 50, 24, 0.55) 0%, rgba(45, 23, 9, 0.95) 68%, #1E0E05 100%)",
+          }}
+        >
+          <DockButton />
+        </div>
+      );
+    }
+
+    if (id === "circle-morph-button") {
+      return (
+        <div
+          className="w-full min-h-[260px] rounded-xl border border-black/10 flex flex-col items-center justify-center p-8"
+          style={{
+            backgroundColor: "#F5F5F7",
+            backgroundImage: "radial-gradient(circle, rgba(20, 20, 22, 0.14) 1px, transparent 1px)",
+            backgroundSize: "18px 18px",
+          }}
+        >
+          <CircleMorphButton />
         </div>
       );
     }

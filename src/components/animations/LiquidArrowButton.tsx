@@ -46,6 +46,7 @@ const LiquidArrowButton = ({
   const rafRef = useRef<number | null>(null);
   const lastTimeRef = useRef<number | null>(null);
   const durationRef = useRef(durationMs);
+  const lastPointerTypeRef = useRef<string>("mouse");
 
   durationRef.current = durationMs;
 
@@ -148,6 +149,17 @@ const LiquidArrowButton = ({
   const orbScaleX = 1 + 0.14 * midPulse;
   const orbScaleY = 1 - 0.08 * midPulse;
 
+  // Keep edges crisp and touching at rest; engage SVG metaball filter smoothly only while moving
+  const useGoo = !reducedMotion && progress > 0.008 && progress < 0.992;
+  const edgeRamp = Math.min(1, Math.min(progress, 1 - progress) / 0.16);
+  const activeBlur = Math.max(0.5, cfg.blur * edgeRamp);
+
+  const pad = Math.ceil(cfg.blur * 4);
+  const svgX = -H - pad;
+  const svgY = -pad;
+  const svgW = pillWidth + H * 2 + pad * 2;
+  const svgH = H + pad * 2;
+
   const rightArrowOpacity = progress < 0.28 ? Math.max(0, 1 - progress / 0.25) : 0;
   const rightArrowScale = 1 - Math.min(1, progress / 0.28) * 0.35;
   const rightArrowShift = -Math.min(1, progress / 0.28) * 14;
@@ -161,38 +173,32 @@ const LiquidArrowButton = ({
       className={cn("relative inline-flex items-center justify-center select-none", className)}
       style={{ paddingLeft: H, paddingRight: H }}
     >
-      {/* Hidden SVG Gooey Metaball Filter */}
-      <svg className="absolute w-0 h-0 pointer-events-none" aria-hidden="true">
-        <defs>
-          <filter id={filterId} x="-35%" y="-65%" width="170%" height="230%">
-            <feGaussianBlur in="SourceGraphic" stdDeviation={cfg.blur} result="blur" />
-            <feColorMatrix
-              in="blur"
-              mode="matrix"
-              values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -10.8"
-              result="goo"
-            />
-          </filter>
-        </defs>
-      </svg>
-
       <button
         type="button"
-        onClick={(e) => {
-          if ((e.nativeEvent as PointerEvent).pointerType === "touch") {
+        onPointerDown={(e) => {
+          lastPointerTypeRef.current = e.pointerType || "mouse";
+        }}
+        onPointerEnter={(e) => {
+          lastPointerTypeRef.current = e.pointerType || "mouse";
+          if (e.pointerType !== "touch") setHovered(true);
+        }}
+        onPointerLeave={(e) => {
+          if (e.pointerType !== "touch") setHovered(false);
+        }}
+        onFocus={() => {
+          if (lastPointerTypeRef.current !== "touch") setHovered(true);
+        }}
+        onBlur={() => setHovered(false)}
+        onClick={() => {
+          if (lastPointerTypeRef.current === "touch") {
             setHovered((prev) => !prev);
           }
           onClick?.();
         }}
-        onMouseEnter={() => setHovered(true)}
-        onMouseLeave={() => setHovered(false)}
-        onFocus={() => setHovered(true)}
-        onBlur={() => setHovered(false)}
-        className="relative inline-flex items-center cursor-pointer border-0 bg-transparent p-0 outline-none focus-visible:ring-2 focus-visible:ring-black/30 rounded-full"
+        className="relative inline-flex items-center cursor-pointer border-0 bg-transparent p-0 outline-none focus-visible:ring-2 focus-visible:ring-black/30 rounded-full touch-manipulation"
         style={{
           width: pillWidth,
           height: H,
-          filter: "drop-shadow(0 8px 20px rgba(17, 17, 19, 0.08))",
         }}
         aria-label={label}
       >
@@ -206,66 +212,63 @@ const LiquidArrowButton = ({
           }}
         />
 
-        {/* Layer 1: SVG Gooey Metaball Shape Layer (pure solid shapes, no text inside filter) */}
-        <div
+        {/* Layer 1: Unified Native SVG Liquid Shape Layer (prevents DOM tile compositing flashes) */}
+        <svg
           aria-hidden="true"
-          className="relative"
+          width={svgW}
+          height={svgH}
+          viewBox={`${svgX} ${svgY} ${svgW} ${svgH}`}
+          className="pointer-events-none block"
           style={{
-            width: pillWidth,
-            height: H,
-            filter: `url(#${filterId})`,
+            position: "absolute",
+            left: svgX,
+            top: svgY,
+            overflow: "visible",
+            filter: "drop-shadow(0 8px 18px rgba(17, 17, 19, 0.08))",
           }}
         >
-          {/* Stationary Pill Body */}
-          <div
-            className="absolute inset-0 rounded-full"
-            style={{ backgroundColor: buttonColor }}
-          />
+          <defs>
+            <filter
+              id={filterId}
+              filterUnits="userSpaceOnUse"
+              x={svgX}
+              y={svgY}
+              width={svgW}
+              height={svgH}
+              colorInterpolationFilters="sRGB"
+            >
+              <feGaussianBlur in="SourceGraphic" stdDeviation={activeBlur} result="blur" />
+              <feColorMatrix
+                in="blur"
+                mode="matrix"
+                values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -11"
+                result="goo"
+              />
+            </filter>
+          </defs>
 
-          {/* Leading Emerging Droplet */}
-          <div
-            className="absolute rounded-full will-change-transform"
-            style={{
-              width: dropletSize,
-              height: dropletSize,
-              top: R - dropletRadius,
-              left: 0,
-              backgroundColor: buttonColor,
-              transform: `translate3d(${xLead - dropletRadius}px, 0, 0)`,
-            }}
-          />
-
-          {/* Main Liquid Orb */}
-          <div
-            className="absolute rounded-full will-change-transform"
-            style={{
-              width: H,
-              height: H,
-              top: 0,
-              left: 0,
-              backgroundColor: buttonColor,
-              transform: `translate3d(${xMain - R}px, 0, 0) scale(${orbScaleX}, ${orbScaleY})`,
-            }}
-          />
-
-          {/* Trailing Liquid Droplet */}
-          <div
-            className="absolute rounded-full will-change-transform"
-            style={{
-              width: dropletSize,
-              height: dropletSize,
-              top: R - dropletRadius,
-              left: 0,
-              backgroundColor: buttonColor,
-              transform: `translate3d(${xTrail - dropletRadius}px, 0, 0)`,
-            }}
-          />
-        </div>
+          <g filter={useGoo ? `url(#${filterId})` : undefined}>
+            <rect x={0} y={0} width={pillWidth} height={H} rx={R} ry={R} fill={buttonColor} />
+            {progress > 0.008 && progress < 0.992 && (
+              <circle cx={xLead} cy={R} r={dropletRadius} fill={buttonColor} />
+            )}
+            <ellipse
+              cx={xMain}
+              cy={R}
+              rx={R * orbScaleX}
+              ry={R * orbScaleY}
+              fill={buttonColor}
+            />
+            {progress > 0.008 && progress < 0.992 && (
+              <circle cx={xTrail} cy={R} r={dropletRadius} fill={buttonColor} />
+            )}
+          </g>
+        </svg>
 
         {/* Layer 2: Crisp Unblurred Typography & Diagonal Arrow Overlay */}
         <div
           ref={pillRef}
-          className="absolute inset-y-0 left-0 w-max inline-flex items-center justify-center whitespace-nowrap font-medium tracking-[-0.015em] pointer-events-none"
+          className="relative w-max h-full inline-flex items-center justify-center whitespace-nowrap font-medium tracking-[-0.015em] pointer-events-none"
           style={{
             paddingLeft: cfg.paddingX,
             paddingRight: cfg.paddingX,
