@@ -1,11 +1,50 @@
-import { Suspense, lazy } from "react";
+import { Component, Suspense, lazy as reactLazy, type ComponentType, type ReactNode } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route, Outlet, Navigate } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Outlet, Navigate, useLocation } from "react-router-dom";
 import ComponentSidebar, { MobileNavBar } from "@/components/ComponentSidebar";
 import LandingPage from "./pages/LandingPage";
+
+const CHUNK_RELOAD_KEY = "animatekit_chunk_reload_at";
+
+function lazy<T extends ComponentType<object>>(
+  factory: () => Promise<{ default: T }>
+) {
+  return reactLazy(async () => {
+    try {
+      const mod = await factory();
+      if (typeof window !== "undefined") {
+        sessionStorage.removeItem(CHUNK_RELOAD_KEY);
+      }
+      return mod;
+    } catch (err) {
+      const message = err instanceof Error ? err.message : String(err);
+      const isChunkError =
+        message.includes("Importing a module script failed") ||
+        message.includes("Failed to fetch dynamically imported module") ||
+        message.includes("error loading dynamically imported module") ||
+        message.includes("Outdated Optimize Dep");
+
+      if (isChunkError && typeof window !== "undefined") {
+        try {
+          const retryMod = await factory();
+          sessionStorage.removeItem(CHUNK_RELOAD_KEY);
+          return retryMod;
+        } catch {
+          const lastReload = Number(sessionStorage.getItem(CHUNK_RELOAD_KEY) || "0");
+          if (Date.now() - lastReload > 10_000) {
+            sessionStorage.setItem(CHUNK_RELOAD_KEY, String(Date.now()));
+            window.location.reload();
+            return new Promise<{ default: T }>(() => {});
+          }
+        }
+      }
+      throw err;
+    }
+  });
+}
 
 const DecryptedTextPage = lazy(() => import("./pages/DecryptedTextPage"));
 const BlurTextPage = lazy(() => import("./pages/BlurTextPage"));
@@ -89,6 +128,10 @@ const MagneticBentoPage = lazy(() => import("./pages/MagneticBentoPage"));
 const LiquidRevealPage = lazy(() => import("./pages/LiquidRevealPage"));
 const Marquee3DPage = lazy(() => import("./pages/Marquee3DPage"));
 const CursorAttractorFieldPage = lazy(() => import("./pages/CursorAttractorFieldPage"));
+const KineticPortraitDockPage = lazy(() => import("./pages/KineticPortraitDockPage"));
+const SwipePeekDeckPage = lazy(() => import("./pages/SwipePeekDeckPage"));
+const ClipPathScrollRevealPage = lazy(() => import("./pages/ClipPathScrollRevealPage"));
+const StackedClipRevealPage = lazy(() => import("./pages/StackedClipRevealPage"));
 const AudienceDeckShowcasePage = lazy(() => import("./pages/AudienceDeckShowcasePage"));
 const MegaMenuNavbarPage = lazy(() => import("./pages/MegaMenuNavbarPage"));
 const MorphingNavigationPage = lazy(() => import("./pages/MorphingNavigationPage"));
@@ -125,17 +168,63 @@ import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
 
-const SidebarLayout = () => (
-  <div className="flex min-h-screen w-full bg-background">
-    <ComponentSidebar />
-    <div className="flex-1 min-w-0 flex flex-col">
-      <MobileNavBar />
-      <Suspense fallback={<div className="flex-1 min-h-[60vh] flex items-center justify-center text-sm text-muted-foreground">Loading component...</div>}>
-        <Outlet />
-      </Suspense>
+class RouteErrorBoundary extends Component<
+  { children: ReactNode; resetKey?: string },
+  { hasError: boolean; message: string }
+> {
+  state = { hasError: false, message: "" };
+
+  static getDerivedStateFromError(error: Error) {
+    return {
+      hasError: true,
+      message: error?.message || "Failed to load component view.",
+    };
+  }
+
+  componentDidUpdate(prevProps: { resetKey?: string }) {
+    if (this.state.hasError && prevProps.resetKey !== this.props.resetKey) {
+      this.setState({ hasError: false, message: "" });
+    }
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div className="flex-1 min-h-[60vh] flex flex-col items-center justify-center px-6 text-center gap-4">
+          <div className="space-y-1.5 max-w-md">
+            <p className="text-sm font-semibold text-foreground">Component module needs a refresh</p>
+            <p className="text-xs text-muted-foreground">{this.state.message}</p>
+          </div>
+          <button
+            type="button"
+            onClick={() => window.location.reload()}
+            className="px-4 py-2 rounded-lg bg-primary text-primary-foreground text-xs font-medium hover:opacity-90 transition-opacity"
+          >
+            Reload App
+          </button>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
+
+const SidebarLayout = () => {
+  const { pathname } = useLocation();
+  return (
+    <div className="flex min-h-screen w-full bg-background">
+      <ComponentSidebar />
+      <div className="flex-1 min-w-0 flex flex-col">
+        <MobileNavBar />
+        <RouteErrorBoundary resetKey={pathname}>
+          <Suspense fallback={<div className="flex-1 min-h-[60vh] flex items-center justify-center text-sm text-muted-foreground">Loading component...</div>}>
+            <Outlet />
+          </Suspense>
+        </RouteErrorBoundary>
+      </div>
     </div>
-  </div>
-);
+  );
+};
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
@@ -239,6 +328,10 @@ const App = () => (
             <Route path="/interactive/liquid-reveal" element={<LiquidRevealPage />} />
             <Route path="/interactive/marquee-3d" element={<Marquee3DPage />} />
             <Route path="/interactive/cursor-attractor-field" element={<CursorAttractorFieldPage />} />
+            <Route path="/interactive/kinetic-portrait-dock" element={<KineticPortraitDockPage />} />
+            <Route path="/interactive/swipe-peek-deck" element={<SwipePeekDeckPage />} />
+            <Route path="/interactive/clip-path-scroll-reveal" element={<ClipPathScrollRevealPage />} />
+            <Route path="/interactive/stacked-clip-reveal" element={<StackedClipRevealPage />} />
             <Route path="/interactive/audience-deck-showcase" element={<Navigate to="/sections/audience-deck-showcase" replace />} />
             <Route path="/sections/audience-deck-showcase" element={<AudienceDeckShowcasePage />} />
             <Route path="/sections/liquid-rise-footer" element={<LiquidRiseFooterPage />} />

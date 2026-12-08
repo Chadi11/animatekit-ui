@@ -37,6 +37,10 @@ import Preloader1 from "@/components/animations/Preloader1";
 import HighlightText from "@/components/animations/HighlightText";
 import CircularText2 from "@/components/animations/CircularText2";
 import MotionTrailImage from "@/components/animations/MotionTrailImage";
+import KineticPortraitDock from "@/components/animations/KineticPortraitDock";
+import SwipePeekDeck from "@/components/animations/SwipePeekDeck";
+import ClipPathScrollReveal from "@/components/animations/ClipPathScrollReveal";
+import StackedClipReveal from "@/components/animations/StackedClipReveal";
 import botanicalBackdropImg from "@/assets/images/botanical_glass_backdrop_1796471739017.jpg";
 
 const ProComponentsPage = () => {
@@ -377,6 +381,38 @@ const ProComponentsPage = () => {
       return (
         <div className="w-full overflow-hidden rounded-xl border border-border">
           <MotionTrailImage />
+        </div>
+      );
+    }
+
+    if (id === "kinetic-portrait-dock") {
+      return (
+        <div className="w-full overflow-hidden rounded-xl border border-border bg-[#121213]">
+          <KineticPortraitDock />
+        </div>
+      );
+    }
+
+    if (id === "swipe-peek-deck") {
+      return (
+        <div className="w-full overflow-hidden rounded-xl border border-border bg-[#38190B]">
+          <SwipePeekDeck />
+        </div>
+      );
+    }
+
+    if (id === "clip-path-scroll-reveal") {
+      return (
+        <div className="w-full overflow-hidden rounded-xl border border-border bg-[#38190B]">
+          <ClipPathScrollReveal />
+        </div>
+      );
+    }
+
+    if (id === "stacked-clip-reveal") {
+      return (
+        <div className="w-full overflow-hidden rounded-xl border border-border bg-[#F4F0EC]">
+          <StackedClipReveal />
         </div>
       );
     }

@@ -443,6 +443,54 @@ export const PRO_COMPONENTS: ProComponentMeta[] = [
       "Interactive pointer-tracked showcase image emitting silky decaying ghost copies along the cursor trajectory with configurable smoothing, trail count, and fade curve.",
     highlights: ["Lagged RAF ghost trail", "Configurable fade decay", "Smooth pointer interpolation"],
   },
+  {
+    id: "kinetic-portrait-dock",
+    name: "Kinetic Portrait Dock",
+    category: "Interactive",
+    path: "/interactive/kinetic-portrait-dock",
+    tier: "pro",
+    unlockedForFree: true,
+    tagline: "Thumbnail dock with neighboring spread push, orange arrow pill & letter-by-letter drop swap",
+    description:
+      "Dark obsidian showcase pairing a horizontal row of rounded-square portraits with centered condensed display typography that drops letter-by-letter while an orange circular diagonal-arrow badge pops onto the zoomed frame.",
+    highlights: ["Neighbor-parting hover zoom", "Orange circular diagonal badge", "Letter-by-letter wordmark swap"],
+  },
+  {
+    id: "swipe-peek-deck",
+    name: "Swipe Peek Deck",
+    category: "Interactive",
+    path: "/interactive/swipe-peek-deck",
+    tier: "pro",
+    unlockedForFree: true,
+    tagline: "Warm #38190B espresso card stack peeking behind on both flanks with smooth drag-behind swipe",
+    description:
+      "Tactile rounded photo card deck where trailing cards visibly peek out symmetrically behind Card 1 on both left and right edges, cycling smoothly behind the stack on pointer drag, click, or arrow navigation.",
+    highlights: ["Left & right edge peek", "Smooth drag-behind rotation", "Warm #38190B espresso backdrop"],
+  },
+  {
+    id: "clip-path-scroll-reveal",
+    name: "Clip Path Scroll Reveal",
+    category: "Interactive",
+    path: "/interactive/clip-path-scroll-reveal",
+    tier: "pro",
+    unlockedForFree: true,
+    tagline: "Scroll-triggered clip-path unmasking sequence with brightness transitions & receding zoom",
+    description:
+      "Sticky-scroll editorial photo sequence on #38190B espresso that unclips each frame step-by-step via clip-path and scrim transitions, expands it full focus at center, and zooms it smoothly smaller into the background with a compact right-side track.",
+    highlights: ["Step-by-step clip-path unmask", "Right-side desktop bar", "Custom photo importer"],
+  },
+  {
+    id: "stacked-clip-reveal",
+    name: "Stacked Clip Reveal",
+    category: "Interactive",
+    path: "/interactive/stacked-clip-reveal",
+    tier: "pro",
+    unlockedForFree: true,
+    tagline: "Pure #F4F0EC stacked gallery with gradual front clip-path wipes & receding depth",
+    description:
+      "Minimalist #F4F0EC scroll gallery with zero overlaid text or loading lines where incoming frames unmask smoothly upward from the bottom edge as earlier images glide back behind them.",
+    highlights: ["Pure #F4F0EC media canvas", "Gradual bottom-up clip wipe", "Reversible depth stack"],
+  },
 ];
 
 export const PRO_COMPONENT_PATHS = new Set(PRO_COMPONENTS.map((item) => item.path));

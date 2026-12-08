@@ -146,6 +146,10 @@ const categories: Category[] = [
       { name: "Liquid Reveal", path: "/interactive/liquid-reveal" },
       { name: "Marquee 3D", path: "/interactive/marquee-3d" },
       { name: "Cursor Attractor Field", path: "/interactive/cursor-attractor-field" },
+      { name: "Kinetic Portrait Dock", path: "/interactive/kinetic-portrait-dock" },
+      { name: "Swipe Peek Deck", path: "/interactive/swipe-peek-deck" },
+      { name: "Clip Path Scroll Reveal", path: "/interactive/clip-path-scroll-reveal" },
+      { name: "Stacked Clip Reveal", path: "/interactive/stacked-clip-reveal" },
     ],
   },
   {
