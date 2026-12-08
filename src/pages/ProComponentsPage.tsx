@@ -18,6 +18,24 @@ import DiagonalFullScreenNavigation from "@/components/animations/DiagonalFullSc
 import PushDownDrawerNavigation from "@/components/animations/PushDownDrawerNavigation";
 import PageDropNavigation from "@/components/animations/PageDropNavigation";
 import MinimalTopMorphNavigation from "@/components/animations/MinimalTopMorphNavigation";
+import ElasticMorphNavbar from "@/components/animations/ElasticMorphNavbar";
+import DetachedStudioNavbar from "@/components/animations/DetachedStudioNavbar";
+import LiquidMetaballNav from "@/components/animations/LiquidMetaballNav";
+import LiquidDomeButton from "@/components/animations/LiquidDomeButton";
+import CircleFloodButton from "@/components/animations/CircleFloodButton";
+import LiquidRiseFooter from "@/components/animations/LiquidRiseFooter";
+import LiquidGlassTestimonials from "@/components/animations/LiquidGlassTestimonials";
+import LiquidToolkitScroller from "@/components/animations/LiquidToolkitScroller";
+import ClipsoMorphPreloader from "@/components/animations/ClipsoMorphPreloader";
+import ScrollMorphFaq from "@/components/animations/ScrollMorphFaq";
+import LiquidWaveTransition from "@/components/animations/LiquidWaveTransition";
+import DarkObsidianWaveTransition from "@/components/animations/DarkObsidianWaveTransition";
+import SlantedChapterReveal from "@/components/animations/SlantedChapterReveal";
+import CenterBubbleBloom from "@/components/animations/CenterBubbleBloom";
+import Preloader1 from "@/components/animations/Preloader1";
+import HighlightText from "@/components/animations/HighlightText";
+import CircularText2 from "@/components/animations/CircularText2";
+import MotionTrailImage from "@/components/animations/MotionTrailImage";
 import botanicalBackdropImg from "@/assets/images/botanical_glass_backdrop_1796471739017.jpg";
 
 const ProComponentsPage = () => {
@@ -92,6 +110,30 @@ const ProComponentsPage = () => {
       return (
         <div className="w-full overflow-hidden rounded-xl border border-border bg-[#FAFAFA]">
           <MinimalTopMorphNavigation />
+        </div>
+      );
+    }
+
+    if (id === "elastic-morph-navbar") {
+      return (
+        <div className="w-full overflow-hidden rounded-xl border border-border bg-[#EFEBE6]">
+          <ElasticMorphNavbar />
+        </div>
+      );
+    }
+
+    if (id === "detached-studio-navbar") {
+      return (
+        <div className="w-full overflow-hidden rounded-xl border border-border bg-[#0D0D0D]">
+          <DetachedStudioNavbar />
+        </div>
+      );
+    }
+
+    if (id === "liquid-metaball-nav") {
+      return (
+        <div className="w-full overflow-hidden rounded-xl border border-border bg-[#F4F0EC]">
+          <LiquidMetaballNav />
         </div>
       );
     }
@@ -185,6 +227,147 @@ const ProComponentsPage = () => {
           }}
         >
           <CircleMorphButton />
+        </div>
+      );
+    }
+
+    if (id === "liquid-dome-button") {
+      return (
+        <div
+          className="w-full min-h-[260px] rounded-xl border border-black/10 flex flex-col items-center justify-center p-8"
+          style={{
+            backgroundColor: "#EFEBE6",
+            backgroundImage: "radial-gradient(circle, rgba(56, 25, 11, 0.12) 1px, transparent 1px)",
+            backgroundSize: "18px 18px",
+          }}
+        >
+          <LiquidDomeButton />
+        </div>
+      );
+    }
+
+    if (id === "circle-flood-button") {
+      return (
+        <div
+          className="w-full min-h-[260px] rounded-xl border border-black/10 flex flex-col items-center justify-center p-8"
+          style={{
+            backgroundColor: "#FAFAFA",
+            backgroundImage: "radial-gradient(circle, rgba(20, 20, 22, 0.1) 1px, transparent 1px)",
+            backgroundSize: "18px 18px",
+          }}
+        >
+          <CircleFloodButton />
+        </div>
+      );
+    }
+
+    if (id === "liquid-rise-footer") {
+      return (
+        <div className="w-full overflow-hidden rounded-xl border border-border bg-white">
+          <LiquidRiseFooter />
+        </div>
+      );
+    }
+
+    if (id === "liquid-glass-testimonials") {
+      return (
+        <div className="w-full overflow-hidden rounded-xl border border-border bg-white">
+          <LiquidGlassTestimonials />
+        </div>
+      );
+    }
+
+    if (id === "liquid-toolkit-scroller") {
+      return (
+        <div className="w-full overflow-hidden rounded-xl border border-border bg-white">
+          <LiquidToolkitScroller />
+        </div>
+      );
+    }
+
+    if (id === "split-portal-reveal") {
+      return (
+        <div className="w-full overflow-hidden rounded-xl border border-border bg-[#F3F1ED]">
+          <ClipsoMorphPreloader contained />
+        </div>
+      );
+    }
+
+    if (id === "scroll-morph-faq") {
+      return (
+        <div className="w-full overflow-hidden rounded-xl border border-border bg-white">
+          <ScrollMorphFaq />
+        </div>
+      );
+    }
+
+    if (id === "liquid-bubble-bloom") {
+      return (
+        <div className="w-full overflow-hidden rounded-xl border border-border bg-white">
+          <LiquidWaveTransition />
+        </div>
+      );
+    }
+
+    if (id === "dark-obsidian-wave") {
+      return (
+        <div className="w-full overflow-hidden rounded-xl border border-border bg-white">
+          <DarkObsidianWaveTransition />
+        </div>
+      );
+    }
+
+    if (id === "slanted-chapter-reveal") {
+      return (
+        <div className="w-full overflow-hidden rounded-xl border border-border bg-white">
+          <SlantedChapterReveal />
+        </div>
+      );
+    }
+
+    if (id === "center-bubble-bloom") {
+      return (
+        <div className="w-full overflow-hidden rounded-xl border border-border bg-white">
+          <CenterBubbleBloom />
+        </div>
+      );
+    }
+
+    if (id === "split-curtain-reveal") {
+      return (
+        <div className="w-full overflow-hidden rounded-xl border border-border">
+          <Preloader1 contained />
+        </div>
+      );
+    }
+
+    if (id === "highlight-text") {
+      return (
+        <div className="w-full overflow-hidden rounded-xl border border-border">
+          <HighlightText text="Highlight Me" textColor="#38190B" showDotGrid />
+        </div>
+      );
+    }
+
+    if (id === "circular-text-2") {
+      return (
+        <div className="w-full min-h-[320px] rounded-xl bg-black border border-white/10 flex items-center justify-center p-6 overflow-hidden">
+          <CircularText2
+            text="WAVE · ORBIT · TEXT · "
+            radius={105}
+            speed={130}
+            fontSize={28}
+            waveIntensity={1.8}
+            color="#f97316"
+          />
+        </div>
+      );
+    }
+
+    if (id === "motion-trail-image") {
+      return (
+        <div className="w-full overflow-hidden rounded-xl border border-border">
+          <MotionTrailImage />
         </div>
       );
     }

@@ -98,12 +98,26 @@ const DiagonalFullScreenNavigationPage = lazy(() => import("./pages/DiagonalFull
 const PushDownDrawerNavigationPage = lazy(() => import("./pages/PushDownDrawerNavigationPage"));
 const PageDropNavigationPage = lazy(() => import("./pages/PageDropNavigationPage"));
 const MinimalTopMorphNavigationPage = lazy(() => import("./pages/MinimalTopMorphNavigationPage"));
+const ElasticMorphNavbarPage = lazy(() => import("./pages/ElasticMorphNavbarPage"));
+const DetachedStudioNavbarPage = lazy(() => import("./pages/DetachedStudioNavbarPage"));
+const LiquidMetaballNavPage = lazy(() => import("./pages/LiquidMetaballNavPage"));
 const LiquidArrowButtonPage = lazy(() => import("./pages/LiquidArrowButtonPage"));
 const BouncyButtonPage = lazy(() => import("./pages/BouncyButtonPage"));
 const ArrowShiftButtonPage = lazy(() => import("./pages/ArrowShiftButtonPage"));
 const ArrowRevealButtonPage = lazy(() => import("./pages/ArrowRevealButtonPage"));
 const DockButtonPage = lazy(() => import("./pages/DockButtonPage"));
 const CircleMorphButtonPage = lazy(() => import("./pages/CircleMorphButtonPage"));
+const LiquidDomeButtonPage = lazy(() => import("./pages/LiquidDomeButtonPage"));
+const CircleFloodButtonPage = lazy(() => import("./pages/CircleFloodButtonPage"));
+const LiquidRiseFooterPage = lazy(() => import("./pages/LiquidRiseFooterPage"));
+const LiquidGlassTestimonialsPage = lazy(() => import("./pages/LiquidGlassTestimonialsPage"));
+const LiquidToolkitScrollerPage = lazy(() => import("./pages/LiquidToolkitScrollerPage"));
+const ClipsoMorphPreloaderPage = lazy(() => import("./pages/ClipsoMorphPreloaderPage"));
+const ScrollMorphFaqPage = lazy(() => import("./pages/ScrollMorphFaqPage"));
+const LiquidWaveTransitionPage = lazy(() => import("./pages/LiquidWaveTransitionPage"));
+const DarkObsidianWaveTransitionPage = lazy(() => import("./pages/DarkObsidianWaveTransitionPage"));
+const SlantedChapterRevealPage = lazy(() => import("./pages/SlantedChapterRevealPage"));
+const CenterBubbleBloomPage = lazy(() => import("./pages/CenterBubbleBloomPage"));
 const ProComponentsPage = lazy(() => import("./pages/ProComponentsPage"));
 
 import NotFound from "./pages/NotFound";
@@ -170,7 +184,8 @@ const App = () => (
             <Route path="/cards/flash-sweep-card" element={<FlashSweepCardPage />} />
             <Route path="/cards/tooltip-card" element={<TooltipCardPage />} />
             <Route path="/cards/card-stack" element={<CardStackPage />} />
-            <Route path="/preloaders/preloader-1" element={<Preloader1Page />} />
+            <Route path="/preloaders/split-curtain-reveal" element={<Preloader1Page />} />
+            <Route path="/preloaders/preloader-1" element={<Navigate to="/preloaders/split-curtain-reveal" replace />} />
             <Route path="/preloaders/preloader-2" element={<Preloader2Page />} />
             <Route path="/preloaders/preloader-3" element={<Preloader3Page />} />
             <Route path="/preloaders/preloader-4" element={<Preloader4Page />} />
@@ -178,6 +193,8 @@ const App = () => (
             <Route path="/preloaders/preloader-6" element={<Preloader6Page />} />
             <Route path="/preloaders/preloader-7" element={<Preloader7Page />} />
             <Route path="/preloaders/preloader-8" element={<Preloader8Page />} />
+            <Route path="/preloaders/split-portal-reveal" element={<ClipsoMorphPreloaderPage />} />
+            <Route path="/preloaders/clipso-morph" element={<Navigate to="/preloaders/split-portal-reveal" replace />} />
             <Route path="/loaders/loader-1" element={<Loader1Page />} />
             <Route path="/loaders/loader-2" element={<Loader2Page />} />
             <Route path="/loaders/loader-3" element={<Loader3Page />} />
@@ -208,6 +225,8 @@ const App = () => (
             <Route path="/buttons/arrow-reveal" element={<ArrowRevealButtonPage />} />
             <Route path="/buttons/dock-button" element={<DockButtonPage />} />
             <Route path="/buttons/circle-morph" element={<CircleMorphButtonPage />} />
+            <Route path="/buttons/liquid-dome" element={<LiquidDomeButtonPage />} />
+            <Route path="/buttons/circle-flood" element={<CircleFloodButtonPage />} />
             <Route path="/interactive/motion-trail-image" element={<MotionTrailImagePage />} />
             <Route path="/interactive/hover-reveal-list" element={<HoverRevealListPage />} />
             <Route path="/interactive/scroll-snap-list" element={<ScrollSnapListPage />} />
@@ -221,6 +240,17 @@ const App = () => (
             <Route path="/interactive/cursor-attractor-field" element={<CursorAttractorFieldPage />} />
             <Route path="/interactive/audience-deck-showcase" element={<Navigate to="/sections/audience-deck-showcase" replace />} />
             <Route path="/sections/audience-deck-showcase" element={<AudienceDeckShowcasePage />} />
+            <Route path="/sections/liquid-rise-footer" element={<LiquidRiseFooterPage />} />
+            <Route path="/sections/liquid-glass-testimonials" element={<LiquidGlassTestimonialsPage />} />
+            <Route path="/sections/liquid-toolkit-scroller" element={<LiquidToolkitScrollerPage />} />
+            <Route path="/sections/scroll-morph-faq" element={<Navigate to="/section-transitions/scroll-morph-faq" replace />} />
+            <Route path="/section-transitions/scroll-morph-faq" element={<ScrollMorphFaqPage />} />
+            <Route path="/section-transitions/liquid-bubble-bloom" element={<LiquidWaveTransitionPage />} />
+            <Route path="/section-transitions/liquid-wave" element={<Navigate to="/section-transitions/liquid-bubble-bloom" replace />} />
+            <Route path="/section-transitions/dark-obsidian-wave" element={<DarkObsidianWaveTransitionPage />} />
+            <Route path="/section-transitions/slanted-chapter-reveal" element={<SlantedChapterRevealPage />} />
+            <Route path="/section-transitions/center-bubble-bloom" element={<CenterBubbleBloomPage />} />
+            <Route path="/sections/elastic-footer" element={<Navigate to="/sections/liquid-rise-footer" replace />} />
             <Route path="/navigations/mega-menu-navbar" element={<MegaMenuNavbarPage />} />
             <Route path="/navigations/morphing-navigation" element={<MorphingNavigationPage />} />
             <Route path="/navigations/top-morphing-navigation" element={<TopMorphingNavigationPage />} />
@@ -229,6 +259,9 @@ const App = () => (
             <Route path="/navigations/push-down-drawer" element={<PushDownDrawerNavigationPage />} />
             <Route path="/navigations/page-drop-navigation" element={<PageDropNavigationPage />} />
             <Route path="/navigations/minimal-top-morph" element={<MinimalTopMorphNavigationPage />} />
+            <Route path="/navigations/elastic-morph-navbar" element={<ElasticMorphNavbarPage />} />
+            <Route path="/navigations/detached-studio-navbar" element={<DetachedStudioNavbarPage />} />
+            <Route path="/navigations/liquid-metaball-nav" element={<LiquidMetaballNavPage />} />
             <Route path="/pro" element={<ProComponentsPage />} />
             <Route path="*" element={<NotFound />} />
           </Route>

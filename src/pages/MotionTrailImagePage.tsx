@@ -1,18 +1,31 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import MotionTrailImage from "@/components/animations/MotionTrailImage";
 import PreviewFrame from "@/components/PreviewFrame";
 import CodeBlock from "@/components/CodeBlock";
 import PropsTable from "@/components/PropsTable";
-import { Label } from "@/components/ui/label";
+import ProBadge from "@/components/ProBadge";
+import ProOverviewSection from "@/components/ProOverviewSection";
 import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import { Eye, Code } from "lucide-react";
+import { Eye, Code, RotateCcw } from "lucide-react";
 
-const generateCode = (followStrength: number, smoothing: number, trailLength: number, fadeSpeed: number, imageWidth: number) =>
+const DEFAULT_TRAIL_IMAGE =
+  "https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=600&h=780&fit=crop";
+
+const generateCode = (
+  imageSrc: string,
+  followStrength: number,
+  smoothing: number,
+  trailLength: number,
+  fadeSpeed: number,
+  imageWidth: number
+) =>
   `import { useState, useEffect, useRef } from "react";
 
-const DEFAULT_IMAGE = "https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=600&h=780&fit=crop";
+const DEFAULT_IMAGE = ${JSON.stringify(imageSrc || DEFAULT_TRAIL_IMAGE)};
 
 interface MotionTrailImageProps {
   imageSrc?: string;
@@ -115,7 +128,7 @@ const MotionTrailImage = ({
           return (
             <div
               key={ri}
-              className="absolute rounded-[14px] overflow-hidden pointer-events-none will-change-transform"
+              className="absolute rounded-[14px] overflow-hidden pointer-events-none will-change-transform bg-zinc-900"
               style={{
                 width: imageWidth,
                 height: imgH,
@@ -123,20 +136,20 @@ const MotionTrailImage = ({
                 transform: \`translate(\${Math.round(pos.x - imageWidth / 2)}px, \${Math.round(pos.y - imgH / 2)}px) scale(\${scale})\`,
               }}
             >
-              <img src={imageSrc} alt="" draggable={false} className="w-full h-full object-cover block" />
+              <img src={imageSrc} alt="" draggable={false} referrerPolicy="no-referrer" className="w-full h-full object-cover block" />
             </div>
           );
         })}
       {snapshot.current[0] && (
         <div
-          className="absolute rounded-[14px] overflow-hidden z-10 pointer-events-none will-change-transform shadow-[0_20px_60px_rgba(0,0,0,0.8)]"
+          className="absolute rounded-[14px] overflow-hidden z-10 pointer-events-none will-change-transform shadow-[0_20px_60px_rgba(0,0,0,0.8)] bg-zinc-900"
           style={{
             width: imageWidth,
             height: imgH,
             transform: \`translate(\${Math.round(snapshot.current[0].x - imageWidth / 2)}px, \${Math.round(snapshot.current[0].y - imgH / 2)}px)\`,
           }}
         >
-          <img src={imageSrc} alt="Motion Trail" draggable={false} className="w-full h-full object-cover block" />
+          <img src={imageSrc} alt="Motion Trail" draggable={false} referrerPolicy="no-referrer" className="w-full h-full object-cover block" />
         </div>
       )}
     </div>
@@ -156,19 +169,71 @@ const propsData = [
 ];
 
 
+const OVERVIEW_COMPATIBILITY = {
+  packages: "Zero external dependencies — powered strictly by requestAnimationFrame linear interpolation and React refs.",
+  tailwind: "Works directly with Tailwind CSS v3.4+ and v4 utility classes.",
+  fontsAndAliases: "Copy as a standalone TSX component with no external font imports or workspace path aliases needed.",
+  frameworks: "Built for React 18/19 + TypeScript. The requestAnimationFrame damped follower loop translates cleanly to Vue 3 or vanilla JS.",
+};
+
+const OVERVIEW_FAQS = [
+  {
+    question: "Can I customize this without editing code?",
+    answer:
+      "Yes. Open the Customize tab below to swap the Image URL, tune Follow Strength (1–100), Smoothing (0.01–0.30), Trail Length (1–12 echoes), Fade Speed (0.05–0.90), and Image Width (150px–500px) before copying your TSX code. External image URLs you paste remain saved directly inside DEFAULT_IMAGE in your copied TSX; for private files, host them on your CDN or place them inside /public/images/ and reference that path.",
+  },
+  {
+    question: "How does the ghost trail maintain 60fps smoothness?",
+    answer:
+      "Each echo interpolates progressively toward the card ahead of it using requestAnimationFrame and GPU translate() transforms, avoiding layout recalculations on mouse move.",
+  },
+  {
+    question: "Do I need extra animation libraries or specific framework versions?",
+    answer:
+      "No extra animation packages are needed—only React 18+ and Tailwind CSS are required.",
+  },
+  {
+    question: "Is Motion Trail Image free?",
+    answer:
+      "No — Motion Trail Image is a Pro component. Access requires a Pro plan: $10/month (billed quarterly), $99/year, or $199 lifetime.",
+  },
+];
+
 const MotionTrailImagePage = () => {
+  const [imageSrc, setImageSrc] = useState(DEFAULT_TRAIL_IMAGE);
   const [followStrength, setFollowStrength] = useState(50);
   const [smoothing, setSmoothing] = useState(0.1);
   const [trailLength, setTrailLength] = useState(8);
   const [fadeSpeed, setFadeSpeed] = useState(0.55);
   const [imageWidth, setImageWidth] = useState(280);
   const [view, setView] = useState<"preview" | "code">("preview");
+  const [lowerTab, setLowerTab] = useState<"overview" | "customize">("overview");
+
+  useEffect(() => {
+    const prevTitle = document.title;
+    document.title = "Motion Trail Image — Cursor Inertia Ghost Trail | AnimateKit";
+    return () => {
+      document.title = prevTitle;
+    };
+  }, []);
+
+  const resetDefaults = () => {
+    setImageSrc(DEFAULT_TRAIL_IMAGE);
+    setFollowStrength(50);
+    setSmoothing(0.1);
+    setTrailLength(8);
+    setFadeSpeed(0.55);
+    setImageWidth(280);
+  };
 
   return (
     <div className="flex-1 overflow-y-auto">
       <div className="px-4 sm:px-6 md:px-8 pt-6 md:pt-8 pb-4">
-        <p className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground mb-1">Interactive</p>
-        <h1 className="text-2xl font-bold text-foreground">Motion Trail Image</h1>
+        <p className="text-[10px] font-mono uppercase tracking-widest text-primary mb-1">Interactive</p>
+        <div className="flex items-center gap-2.5 flex-wrap">
+          <h1 className="text-2xl font-bold text-foreground">Motion Trail Image</h1>
+          <ProBadge size="sm" />
+        </div>
         <p className="text-sm text-muted-foreground mt-1">An image that follows the cursor with trailing ghost copies that fade out.</p>
       </div>
 
@@ -183,6 +248,7 @@ const MotionTrailImagePage = () => {
         {view === "preview" ? (
           <PreviewFrame>
             <MotionTrailImage
+              imageSrc={imageSrc || DEFAULT_TRAIL_IMAGE}
               followStrength={followStrength}
               smoothing={smoothing}
               trailLength={trailLength}
@@ -191,37 +257,93 @@ const MotionTrailImagePage = () => {
             />
           </PreviewFrame>
         ) : (
-          <CodeBlock code={generateCode(followStrength, smoothing, trailLength, fadeSpeed, imageWidth)} language="React / TypeScript" />
+          <CodeBlock code={generateCode(imageSrc, followStrength, smoothing, trailLength, fadeSpeed, imageWidth)} language="React / TypeScript" />
         )}
       </div>
 
-      <div className="px-4 sm:px-6 md:px-8 pb-6">
-        <div className="rounded-xl border border-border bg-card p-6">
-          <h3 className="text-xs font-mono uppercase tracking-widest text-muted-foreground mb-5">Settings</h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="space-y-2">
-              <Label className="text-xs text-muted-foreground">Follow Strength: {followStrength}</Label>
-              <Slider min={1} max={100} step={1} value={[followStrength]} onValueChange={([v]) => setFollowStrength(v)} />
+      {/* Overview | Customize Bar */}
+      <div className="px-4 sm:px-6 md:px-8 pb-5 flex justify-center">
+        <div
+          role="tablist"
+          aria-label="Component overview and settings"
+          className="inline-flex items-center gap-1.5 rounded-2xl border border-border bg-card p-1.5 shadow-lg shadow-black/20"
+        >
+          <button
+            type="button"
+            role="tab"
+            aria-selected={lowerTab === "overview"}
+            onClick={() => setLowerTab("overview")}
+            className={`px-5 py-2 rounded-xl text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
+              lowerTab === "overview" ? "bg-primary text-primary-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"
+            }`}
+          >
+            Overview
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={lowerTab === "customize"}
+            onClick={() => setLowerTab("customize")}
+            className={`px-5 py-2 rounded-xl text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
+              lowerTab === "customize" ? "bg-primary text-primary-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"
+            }`}
+          >
+            Customize
+          </button>
+        </div>
+      </div>
+
+      {lowerTab === "overview" ? (
+        <ProOverviewSection
+          kicker="Cursor Inertia Physics"
+          title="Motion Trail Image — Damped Ghost Trail Follow"
+          description="Follows pointer coordinates with weighted damping while shedding scaled semi-transparent ghost frames behind the lead photograph."
+          compatibility={OVERVIEW_COMPATIBILITY}
+          faqs={OVERVIEW_FAQS}
+        />
+      ) : (
+        <div className="px-4 sm:px-6 md:px-8 pb-6">
+          <div className="rounded-xl border border-border bg-card p-6">
+            <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
+              <h3 className="text-xs font-mono uppercase tracking-widest text-muted-foreground">Settings</h3>
+              <Button variant="outline" size="sm" onClick={resetDefaults} className="h-8 text-xs gap-1.5">
+                <RotateCcw className="h-3 w-3" /> Reset Defaults
+              </Button>
             </div>
-            <div className="space-y-2">
-              <Label className="text-xs text-muted-foreground">Smoothing: {smoothing.toFixed(2)}</Label>
-              <Slider min={0.01} max={0.3} step={0.01} value={[smoothing]} onValueChange={([v]) => setSmoothing(v)} />
-            </div>
-            <div className="space-y-2">
-              <Label className="text-xs text-muted-foreground">Trail Length: {trailLength}</Label>
-              <Slider min={1} max={12} step={1} value={[trailLength]} onValueChange={([v]) => setTrailLength(v)} />
-            </div>
-            <div className="space-y-2">
-              <Label className="text-xs text-muted-foreground">Fade Speed: {fadeSpeed.toFixed(2)}</Label>
-              <Slider min={0.05} max={0.9} step={0.05} value={[fadeSpeed]} onValueChange={([v]) => setFadeSpeed(v)} />
-            </div>
-            <div className="space-y-2">
-              <Label className="text-xs text-muted-foreground">Image Width: {imageWidth}px</Label>
-              <Slider min={150} max={500} step={10} value={[imageWidth]} onValueChange={([v]) => setImageWidth(v)} />
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="space-y-2 md:col-span-2">
+                <Label className="text-xs text-muted-foreground">Image URL</Label>
+                <Input
+                  value={imageSrc}
+                  onChange={(e) => setImageSrc(e.target.value)}
+                  placeholder="https://..."
+                  className="bg-background font-mono text-xs h-8"
+                />
+              </div>
+              <div className="space-y-2">
+                <Label className="text-xs text-muted-foreground">Follow Strength: {followStrength}</Label>
+                <Slider min={1} max={100} step={1} value={[followStrength]} onValueChange={([v]) => setFollowStrength(v)} />
+              </div>
+              <div className="space-y-2">
+                <Label className="text-xs text-muted-foreground">Smoothing: {smoothing.toFixed(2)}</Label>
+                <Slider min={0.01} max={0.3} step={0.01} value={[smoothing]} onValueChange={([v]) => setSmoothing(v)} />
+              </div>
+              <div className="space-y-2">
+                <Label className="text-xs text-muted-foreground">Trail Length: {trailLength}</Label>
+                <Slider min={1} max={12} step={1} value={[trailLength]} onValueChange={([v]) => setTrailLength(v)} />
+              </div>
+              <div className="space-y-2">
+                <Label className="text-xs text-muted-foreground">Fade Speed: {fadeSpeed.toFixed(2)}</Label>
+                <Slider min={0.05} max={0.9} step={0.05} value={[fadeSpeed]} onValueChange={([v]) => setFadeSpeed(v)} />
+              </div>
+              <div className="space-y-2">
+                <Label className="text-xs text-muted-foreground">Image Width: {imageWidth}px</Label>
+                <Slider min={150} max={500} step={10} value={[imageWidth]} onValueChange={([v]) => setImageWidth(v)} />
+              </div>
             </div>
           </div>
         </div>
-      </div>
+      )}
 
       <div className="px-4 sm:px-6 md:px-8 pb-8">
         <PropsTable props={propsData} />

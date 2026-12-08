@@ -103,7 +103,7 @@ const MotionTrailImage = ({
           return (
             <div
               key={ri}
-              className="absolute rounded-[14px] overflow-hidden pointer-events-none will-change-transform"
+              className="absolute rounded-[14px] overflow-hidden pointer-events-none will-change-transform bg-zinc-900"
               style={{
                 width: imageWidth,
                 height: imgH,
@@ -111,20 +111,20 @@ const MotionTrailImage = ({
                 transform: `translate(${Math.round(pos.x - imageWidth / 2)}px, ${Math.round(pos.y - imgH / 2)}px) scale(${scale})`,
               }}
             >
-              <img src={imageSrc} alt="" draggable={false} className="w-full h-full object-cover block" />
+              <img src={imageSrc} alt="" draggable={false} referrerPolicy="no-referrer" className="w-full h-full object-cover block" />
             </div>
           );
         })}
       {snapshot.current[0] && (
         <div
-          className="absolute rounded-[14px] overflow-hidden z-10 pointer-events-none will-change-transform shadow-[0_20px_60px_rgba(0,0,0,0.8)]"
+          className="absolute rounded-[14px] overflow-hidden z-10 pointer-events-none will-change-transform shadow-[0_20px_60px_rgba(0,0,0,0.8)] bg-zinc-900"
           style={{
             width: imageWidth,
             height: imgH,
             transform: `translate(${Math.round(snapshot.current[0].x - imageWidth / 2)}px, ${Math.round(snapshot.current[0].y - imgH / 2)}px)`,
           }}
         >
-          <img src={imageSrc} alt="Motion Trail" draggable={false} className="w-full h-full object-cover block" />
+          <img src={imageSrc} alt="Motion Trail" draggable={false} referrerPolicy="no-referrer" className="w-full h-full object-cover block" />
         </div>
       )}
     </div>

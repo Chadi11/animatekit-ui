@@ -10,7 +10,14 @@ export type ProBillingInterval = "monthly" | "quarterly-3m" | "quadrimester-4m" 
 export interface ProComponentMeta {
   id: string;
   name: string;
-  category: "Navigations" | "Sections" | "Buttons";
+  category:
+    | "Navigations"
+    | "Sections"
+    | "Section Transitions"
+    | "Buttons"
+    | "Preloaders"
+    | "Interactive"
+    | "Text Animations";
   path: string;
   tier: ComponentTier;
   unlockedForFree: boolean;
@@ -207,6 +214,222 @@ export const PRO_COMPONENTS: ProComponentMeta[] = [
     description:
       "Crisp editorial header centering a compact obsidian pill with Light/Dark switcher inside an expanding frosted glass sheet that reveals staggered links with solid black hover squares.",
     highlights: ["Fixed pill + glass wrapper", "Solid black square hover", "Live Light/Dark theme switch"],
+  },
+  {
+    id: "elastic-morph-navbar",
+    name: "Elastic Morph Navbar",
+    category: "Navigations",
+    path: "/navigations/elastic-morph-navbar",
+    tier: "pro",
+    unlockedForFree: true,
+    tagline: "Liquid edge dome pill bar with amber-led menu wipe, 4 hover strokes & ChaDi wordmark morph",
+    description:
+      "Warm editorial portfolio pill navigation combining a bottom-edge liquid dome Menu hover, an amber-leads-espresso elastic expansion, four non-repeating link underlines, and a kinetic ChaDi-to-Developer wordmark morph.",
+    highlights: ["Liquid dome edge hover", "Amber-leads-espresso chase", "ChaDi ↔ Developer letter morph"],
+  },
+  {
+    id: "detached-studio-navbar",
+    name: "Detached Studio Navbar",
+    category: "Navigations",
+    path: "/navigations/detached-studio-navbar",
+    tier: "pro",
+    unlockedForFree: true,
+    tagline: "Dark floating studio bar detaching into a 3-column card with coral square slide hover",
+    description:
+      "Obsidian portfolio header where hovering CHADI or MENU glides the top actions inward into a floating matte charcoal bar above a detached menu card with sliding coral hover squares, clean contact info, and static ChaDi studio illustration.",
+    highlights: ["Detached floating top bar", "Coral square link slide", "CHADI / MENU hover & click"],
+  },
+  {
+    id: "liquid-metaball-nav",
+    name: "Liquid Metaball Nav",
+    category: "Navigations",
+    path: "/navigations/liquid-metaball-nav",
+    tier: "pro",
+    unlockedForFree: true,
+    tagline: "SVG gooey-bridged pod header with Warm Amber CTA & AI video prompt studio hero",
+    description:
+      "Dual-layer SVG metaball navigation bar connecting a right-pivot rotating logo pod, expanding menu links, and a Warm Amber action pill over a #F4F0EC linen AI video prompt workspace.",
+    highlights: ["SVG metaball liquid necks", "Right-pivot logo turn", "AI video prompt bar"],
+  },
+  {
+    id: "liquid-dome-button",
+    name: "Liquid Dome Button",
+    category: "Buttons",
+    path: "/buttons/liquid-dome",
+    tier: "pro",
+    unlockedForFree: true,
+    tagline: "Warm espresso pill with rising bottom-edge liquid dome fill, rolling text & fluffy squash",
+    description:
+      "Signature Elastic Morph hero CTA extracted into a standalone pill button featuring a bottom-left rising liquid dome wipe, dual-layer vertical text roll, and customizable squash-and-rebound physics.",
+    highlights: ["Rising liquid dome wipe", "Dual-layer text roll", "Fluffy squash & rebound"],
+  },
+  {
+    id: "circle-flood-button",
+    name: "Circle Flood Button",
+    category: "Buttons",
+    path: "/buttons/circle-flood",
+    tier: "pro",
+    unlockedForFree: true,
+    tagline: "Crisp obsidian pill whose inset orange circle floods smoothly across the button",
+    description:
+      "Tactile agency CTA pairing a matte black capsule and crisp outline with an inset vermilion circle that expands radially on hover to flood the entire button while keeping the arrow crisp.",
+    highlights: ["Radial circle flood wipe", "Adaptive ResizeObserver fill", "Crisp 1px dark rim"],
+  },
+  {
+    id: "liquid-rise-footer",
+    name: "Liquid Rise Footer",
+    category: "Sections",
+    path: "/sections/liquid-rise-footer",
+    tier: "pro",
+    unlockedForFree: true,
+    tagline: "Vermilion studio footer with ribbon backdrop and scroll-triggered fluffy PRO UI rise",
+    description:
+      "Editorial orange footer section with a continuous SVG ribbon loop, asymmetric studio navigation and contact columns, Circle Flood CTA, and staggered liquid-elastic PRO UI bottom typography.",
+    highlights: ["Scroll-triggered PRO UI rise", "Fluffy stretch & squash bounce", "Continuous SVG ribbon"],
+  },
+  {
+    id: "liquid-glass-testimonials",
+    name: "Liquid Glass Testimonials",
+    category: "Sections",
+    path: "/sections/liquid-glass-testimonials",
+    tier: "pro",
+    unlockedForFree: true,
+    tagline: "Pinned decrypted TRUSTED FEEDBACK title behind reversible frosted glass cards",
+    description:
+      "Sticky-scroll black testimonial showcase where TRUSTED FEEDBACK decrypts into focus while translucent backdrop-blurred review cards glide upward across it and reverse smoothly on scroll up.",
+    highlights: ["Decrypted centerpiece title", "Optical glass blur refraction", "Bidirectional sticky runway"],
+  },
+  {
+    id: "liquid-toolkit-scroller",
+    name: "Liquid Toolkit Scroller",
+    category: "Sections",
+    path: "/sections/liquid-toolkit-scroller",
+    tier: "pro",
+    unlockedForFree: true,
+    tagline: "Curved scroll role stack paired with studio photography cards & liquid pop physics",
+    description:
+      "Dark studio scroll showcase locking The creative toolkit for: beside a curved role stack (Agencies through Freelancers and You!) synced with elastic popping studio photography cards.",
+    highlights: ["Parabolic curved role stack", "Liquid pop studio photos", "Click & scroll bidirectional"],
+  },
+  {
+    id: "split-portal-reveal",
+    name: "Split Portal Reveal",
+    category: "Preloaders",
+    path: "/preloaders/split-portal-reveal",
+    tier: "pro",
+    unlockedForFree: true,
+    tagline: "4-stage split portal intro expanding edge-to-edge into a Pro SaaS Hero",
+    description:
+      "Warm editorial SaaS reveal pairing a split brand wordmark and #38190B pill labels around an expanding photo portal (AI Video → Demo SaaS → AI Images → Motion) that blooms full-bleed into Minimal Top Morph and Circle Flood Button.",
+    highlights: ["4-stage corner bloom", "Minimal Top Morph hero", "Circle Flood Button CTA"],
+  },
+  {
+    id: "scroll-morph-faq",
+    name: "Scroll Morph FAQ",
+    category: "Section Transitions",
+    path: "/section-transitions/scroll-morph-faq",
+    tier: "pro",
+    unlockedForFree: true,
+    tagline: "Scroll-driven 4-stage split morph expanding into frosted glass FAQ accordions",
+    description:
+      "Sticky-scroll editorial showcase that scrubs 4-stage split-morph imagery smoothly edge-to-edge on scroll before revealing interactive frosted dark glass FAQ accordion cards.",
+    highlights: ["Scroll-scrubbed corner expand", "Frosted glass accordions", "Responsive stacked mobile"],
+  },
+  {
+    id: "liquid-bubble-bloom",
+    name: "Liquid Bubble Bloom",
+    category: "Section Transitions",
+    path: "/section-transitions/liquid-bubble-bloom",
+    tier: "pro",
+    unlockedForFree: true,
+    tagline: "Pinching liquid orb rising out of a water crest to bloom into letter-by-letter About copy",
+    description:
+      "Creative variant pairing the ChaDi Elastic Morph Hero with a pinching surface droplet that detaches cleanly upward, floats as a buoyant orb, and blooms into an irregular multi-lobed wave revealing progressive letter-by-letter About copy.",
+    highlights: ["Pinching liquid droplet", "Buoyant multi-wave bloom", "Letter-by-letter scroll ink"],
+  },
+  {
+    id: "dark-obsidian-wave",
+    name: "Dark Obsidian Wave",
+    category: "Section Transitions",
+    path: "/section-transitions/dark-obsidian-wave",
+    tier: "pro",
+    unlockedForFree: true,
+    tagline: "Gold-rimmed obsidian crest wiping into ivory and gold letter-by-letter reveals",
+    description:
+      "Nocturnal section transition pairing Minimal Top Morph and Circle Flood Button over studio architecture with a rising gold-outlined obsidian wave and character-by-character statement illumination.",
+    highlights: ["Gold-rimmed wave crest", "Ivory & gold letter sweep", "Composes Pro controls"],
+  },
+  {
+    id: "slanted-chapter-reveal",
+    name: "Slanted Chapter Reveal",
+    category: "Section Transitions",
+    path: "/section-transitions/slanted-chapter-reveal",
+    tier: "pro",
+    unlockedForFree: true,
+    tagline: "Multi-chapter scroll where a slanted story card zooms full-bleed then peels upward",
+    description:
+      "Multi-chapter editorial scroll reveal pairing two lavender chapters with a tilted, rounded white story card that straightens full-bleed across five photographic rows before peeling upward in reverse parity.",
+    highlights: ["Slanted card zoom & exit", "5 photographic story rows", "Bidirectional chapter deck"],
+  },
+  {
+    id: "center-bubble-bloom",
+    name: "Center Bubble Bloom",
+    category: "Section Transitions",
+    path: "/section-transitions/center-bubble-bloom",
+    tier: "pro",
+    unlockedForFree: true,
+    tagline: "Pure center-emerging bubble from Top Morphing hero blooming out with organic waves",
+    description:
+      "Opens directly on the Top Morphing Navigation architectural hero and expands a pure center bubble—with zero bottom wave—outward in harmonic organic waves to reveal a crisp white centered second section.",
+    highlights: ["Center-origin portal bloom", "Top Morphing hero default", "Zero bottom water wave"],
+  },
+  {
+    id: "split-curtain-reveal",
+    name: "Split Curtain Reveal",
+    category: "Preloaders",
+    path: "/preloaders/split-curtain-reveal",
+    tier: "pro",
+    unlockedForFree: true,
+    tagline: "Multilingual greeting sequence parting in staggered vertical strips",
+    description:
+      "Editorial launch preloader cycling cleanly across five global greetings before parting upwards in staggered vertical strips, complete with Desktop, Mobile, and Full Screen inspection.",
+    highlights: ["5-language greeting cycle", "Staggered strip wipe", "Desktop & Mobile fullscreen"],
+  },
+  {
+    id: "highlight-text",
+    name: "Highlight Text",
+    category: "Text Animations",
+    path: "/text-animations/highlight-text",
+    tier: "pro",
+    unlockedForFree: true,
+    tagline: "Warm #38190B ink highlighter pen sweep over a tactile studio dot grid",
+    description:
+      "Scroll-reactive highlighter marker animation rendering crisp espresso #38190B typography over an architectural dot-grid stage with customizable sweep duration and marker height.",
+    highlights: ["Warm #38190B espresso ink", "Editorial dot-grid backdrop", "Viewport scroll trigger"],
+  },
+  {
+    id: "circular-text-2",
+    name: "Circular Text 2",
+    category: "Text Animations",
+    path: "/text-animations/circular-text-2",
+    tier: "pro",
+    unlockedForFree: true,
+    tagline: "Kinetic scale-and-opacity pulse ring tuned to 105px / 130ms / 28px / 1.8x",
+    description:
+      "Circular typographic orbit over an obsidian black backdrop pulsing with a continuous 1.8x scale wave at 28px character scale and 130ms pacing.",
+    highlights: ["105px calibrated orbit", "1.8x kinetic pulse wave", "Crisp obsidian backdrop"],
+  },
+  {
+    id: "motion-trail-image",
+    name: "Motion Trail Image",
+    category: "Interactive",
+    path: "/interactive/motion-trail-image",
+    tier: "pro",
+    unlockedForFree: true,
+    tagline: "Cursor-following photography card with lagged fading ghost echoes",
+    description:
+      "Interactive pointer-tracked showcase image emitting silky decaying ghost copies along the cursor trajectory with configurable smoothing, trail count, and fade curve.",
+    highlights: ["Lagged RAF ghost trail", "Configurable fade decay", "Smooth pointer interpolation"],
   },
 ];
 

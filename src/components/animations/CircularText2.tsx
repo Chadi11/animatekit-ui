@@ -13,12 +13,12 @@ interface CircularText2Props {
 
 const CircularText2 = ({
   text,
-  radius = 100,
-  speed = 80,
+  radius = 105,
+  speed = 130,
   direction = "clockwise",
   color = "hsl(24, 95%, 53%)",
-  fontSize = 14,
-  waveIntensity = 1.5,
+  fontSize = 28,
+  waveIntensity = 1.8,
   className = "",
 }: CircularText2Props) => {
   const chars = useMemo(() => text.split(""), [text]);

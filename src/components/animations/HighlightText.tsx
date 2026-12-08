@@ -9,18 +9,22 @@ interface HighlightTextProps {
   highlightHeight?: number;
   fontSize?: number;
   repeat?: boolean;
+  showDotGrid?: boolean;
+  backdropColor?: string;
   className?: string;
 }
 
 const HighlightText = ({
   text,
   highlightColor = "#f97316",
-  textColor = "#1e293b",
+  textColor = "#38190B",
   duration = 1,
   delay = 0.2,
   highlightHeight = 40,
   fontSize = 32,
   repeat = false,
+  showDotGrid = true,
+  backdropColor = "#FAF8F5",
   className = "",
 }: HighlightTextProps) => {
   const ref = useRef<HTMLSpanElement>(null);
@@ -44,7 +48,7 @@ const HighlightText = ({
     return () => observer.disconnect();
   }, [repeat]);
 
-  return (
+  const highlightSpan = (
     <span
       ref={ref}
       className={`relative inline font-bold font-['Space_Grotesk',sans-serif] ${className}`}
@@ -62,6 +66,23 @@ const HighlightText = ({
       />
       <span className="relative z-[1]">{text}</span>
     </span>
+  );
+
+  if (!showDotGrid) {
+    return highlightSpan;
+  }
+
+  return (
+    <div
+      className="w-full min-h-[260px] rounded-xl border border-black/10 flex items-center justify-center p-8"
+      style={{
+        backgroundColor: backdropColor,
+        backgroundImage: "radial-gradient(circle, rgba(56, 25, 11, 0.14) 1px, transparent 1px)",
+        backgroundSize: "18px 18px",
+      }}
+    >
+      {highlightSpan}
+    </div>
   );
 };
 

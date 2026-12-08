@@ -48,7 +48,7 @@ const PreviewFrame = ({ children, onReload }: PreviewFrameProps) => {
       {/* Content area */}
       <div
         key={internalKey}
-        className="relative overflow-hidden flex items-center justify-center min-h-[220px] sm:min-h-[320px] p-4 sm:p-8 md:p-12"
+        className="relative isolate overflow-hidden flex items-center justify-center min-h-[220px] sm:min-h-[320px] p-4 sm:p-8 md:p-12"
         style={{ background: "hsl(var(--preview-bg))" }}
       >
         {children}

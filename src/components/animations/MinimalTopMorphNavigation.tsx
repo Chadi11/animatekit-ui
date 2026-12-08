@@ -30,7 +30,9 @@ export interface MinimalTopMorphNavigationProps {
   orbitImages?: string[];
   orbitImageSize?: number;
   includeHero?: boolean;
+  transparentBg?: boolean;
   forceMobile?: boolean;
+  compactMobileCta?: boolean;
   onNavigate?: (label: string, href: string) => void;
   className?: string;
 }
@@ -108,7 +110,9 @@ export const MinimalTopMorphNavigation = ({
   orbitImages = DEFAULT_MINIMAL_ORBIT_IMAGES,
   orbitImageSize = 84,
   includeHero = true,
+  transparentBg = false,
   forceMobile = false,
+  compactMobileCta = false,
   onNavigate,
   className = "",
 }: MinimalTopMorphNavigationProps) => {
@@ -279,22 +283,24 @@ export const MinimalTopMorphNavigation = ({
       ref={containerRef}
       style={{
         fontFamily: "'Plus Jakarta Sans', system-ui, -apple-system, sans-serif",
-        backgroundColor: surfaceBg,
-        color: inkPrimary,
+        backgroundColor: transparentBg ? "transparent" : surfaceBg,
+        color: transparentBg ? "#FFFFFF" : inkPrimary,
         transition: "background-color 300ms ease, color 300ms ease",
       }}
-      className={`relative w-full overflow-hidden rounded-2xl ${
-        includeHero
-          ? isMobile
-            ? "min-h-[640px]"
-            : "min-h-[600px] md:min-h-[640px]"
-          : isMobile
-          ? "min-h-[360px]"
-          : "min-h-[340px]"
+      className={`relative w-full ${transparentBg ? "overflow-visible" : "overflow-hidden rounded-2xl"} ${
+        transparentBg
+          ? ""
+          : includeHero
+            ? isMobile
+              ? "min-h-[640px]"
+              : "min-h-[600px] md:min-h-[640px]"
+            : isMobile
+              ? "min-h-[360px]"
+              : "min-h-[340px]"
       } flex flex-col justify-between ${className}`}
     >
-      {/* Top Studio Header: Corner Brand, Center Fixed Pill w/ Glassy Morph Wrap, Right Profile + CTA */}
-      <header className="relative z-40 w-full px-4 sm:px-7 pt-4 sm:pt-5 flex items-start justify-between">
+      {/* Top Studio Header: Corner Brand, Centered Menu Pill w/ Glassy Morph Wrap, Right Profile (desktop) + CTA */}
+      <header className="relative z-40 w-full px-4 sm:px-7 pt-4 sm:pt-5 flex items-center justify-between">
         {/* Left Corner Logo Image / Geometric Mark */}
         <button
           type="button"
@@ -314,18 +320,20 @@ export const MinimalTopMorphNavigation = ({
           )}
         </button>
 
-        {/* CENTER FIXED-SIZE DARK PILL + STRETCHING GLASSY GRAY MORPH SHEET WRAPPING IT */}
+        {/* FIXED-SIZE CENTERED DARK PILL + STRETCHING GLASSY GRAY MORPH SHEET WRAPPING IT */}
         <div
           onMouseEnter={openMenu}
           onMouseLeave={scheduleClose}
           className="absolute left-1/2 -translate-x-1/2 top-4 sm:top-5 flex flex-col items-center z-40"
         >
-          {/* Fixed-size center pill (always keeps exact size & shape inside the top of the glassy sheet) */}
+          {/* Fixed-size pill (keeps exact compact size inside top of glassy sheet) */}
           <div
             style={{
               boxShadow: "0 8px 24px -6px rgba(0, 0, 0, 0.25)",
             }}
-            className="relative z-20 h-[36px] rounded-full bg-[#141416] text-white px-2.5 flex items-center gap-2.5 border border-white/10"
+            className={`relative z-20 ${
+              isMobile ? "h-[34px] px-2 gap-1.5" : "h-[36px] px-2.5 gap-2.5"
+            } rounded-full bg-[#141416] text-white flex items-center border border-white/10`}
           >
             {/* Menu Toggle Area (3 lines + "Menu") */}
             <button
@@ -347,7 +355,7 @@ export const MinimalTopMorphNavigation = ({
               }}
               aria-expanded={menuOpen}
               aria-label={menuOpen ? "Close menu" : "Open menu"}
-              className="flex items-center gap-2 pl-1 pr-1.5 h-7 rounded-full hover:bg-white/10 transition-colors touch-manipulation"
+              className="flex items-center gap-1.5 sm:gap-2 pl-1 pr-1.5 h-7 rounded-full hover:bg-white/10 transition-colors touch-manipulation"
             >
               <PillHamburgerGlyph open={menuOpen} />
               <span className="text-[11.5px] font-medium tracking-tight text-white/95 whitespace-nowrap">
@@ -400,7 +408,7 @@ export const MinimalTopMorphNavigation = ({
           <div
             aria-hidden={!menuOpen}
             style={{
-              width: menuOpen ? (isMobile ? "214px" : "234px") : "172px",
+              width: menuOpen ? (isMobile ? "220px" : "234px") : isMobile ? "158px" : "172px",
               opacity: menuOpen ? 1 : 0,
               transform: menuOpen ? "translate3d(0, 0, 0) scale(1)" : "translate3d(0, -6px, 0) scale(0.95)",
               maxHeight: menuOpen ? "360px" : "44px",
@@ -479,20 +487,22 @@ export const MinimalTopMorphNavigation = ({
           </div>
         </div>
 
-        {/* Right Corner: Profile Icon Next To CTA Pill Button */}
-        <div className="h-[38px] flex items-center gap-2 shrink-0">
-          <button
-            type="button"
-            onClick={() => onNavigate?.("Account", "#account")}
-            aria-label="Profile account"
-            style={{
-              backgroundColor: isLight ? "rgba(17,17,19,0.06)" : "rgba(255,255,255,0.1)",
-              color: inkPrimary,
-            }}
-            className="w-8 h-8 rounded-full flex items-center justify-center hover:scale-105 transition-transform"
-          >
-            <User className="w-3.5 h-3.5" />
-          </button>
+        {/* Right Corner: Profile Icon (desktop) + CTA Pill Button */}
+        <div className="relative z-30 h-[38px] flex items-center gap-2 shrink-0">
+          {!isMobile && (
+            <button
+              type="button"
+              onClick={() => onNavigate?.("Account", "#account")}
+              aria-label="Profile account"
+              style={{
+                backgroundColor: isLight ? "rgba(17,17,19,0.06)" : "rgba(255,255,255,0.1)",
+                color: inkPrimary,
+              }}
+              className="w-8 h-8 rounded-full flex items-center justify-center hover:scale-105 transition-transform shrink-0"
+            >
+              <User className="w-3.5 h-3.5" />
+            </button>
+          )}
 
           <button
             type="button"
@@ -501,7 +511,10 @@ export const MinimalTopMorphNavigation = ({
               backgroundColor: isLight ? "#141416" : "#FFFFFF",
               color: isLight ? "#FFFFFF" : "#111113",
             }}
-            className="h-8 px-3.5 rounded-full text-[11.5px] font-semibold tracking-tight hover:opacity-90 transition-opacity whitespace-nowrap shrink-0"
+            aria-label={headerCtaLabel}
+            className={`${
+              isMobile ? "h-7 px-3 text-[10.5px]" : "h-8 px-3.5 text-[11.5px]"
+            } rounded-full font-semibold tracking-tight hover:opacity-90 transition-opacity whitespace-nowrap shrink-0`}
           >
             {headerCtaLabel}
           </button>
@@ -622,7 +635,7 @@ export const MinimalTopMorphNavigation = ({
             </div>
           </div>
         </div>
-      ) : (
+      ) : transparentBg ? null : (
         <div className="flex-1 flex flex-col items-center justify-center text-center px-6 py-12">
           <p style={{ color: inkMuted }} className="text-[11px] uppercase tracking-[0.18em] mb-1.5">
             Navbar-Only Canvas

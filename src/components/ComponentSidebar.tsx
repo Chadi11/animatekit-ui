@@ -2,7 +2,7 @@ import { NavLink } from "@/components/NavLink";
 import ProBadge from "@/components/ProBadge";
 import { isProPath, PRO_COMPONENTS } from "@/data/proCatalog";
 
-import { Type, Layers, Square, Loader, LoaderCircle, MousePointerClick, GalleryHorizontal, PanelTop, LayoutTemplate, Crown, ChevronDown, Menu } from "lucide-react";
+import { Type, Layers, Square, Loader, LoaderCircle, MousePointerClick, GalleryHorizontal, PanelTop, LayoutTemplate, ArrowUpDown, Crown, ChevronDown, Menu } from "lucide-react";
 import { useState, useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { cn } from "@/lib/utils";
@@ -76,7 +76,7 @@ const categories: Category[] = [
     name: "Preloaders",
     icon: Loader,
     items: [
-      { name: "Preloader 1", path: "/preloaders/preloader-1" },
+      { name: "Split Curtain Reveal", path: "/preloaders/split-curtain-reveal" },
       { name: "Preloader 2", path: "/preloaders/preloader-2" },
       { name: "Preloader 3", path: "/preloaders/preloader-3" },
       { name: "Preloader 4", path: "/preloaders/preloader-4" },
@@ -84,6 +84,7 @@ const categories: Category[] = [
       { name: "Preloader 6", path: "/preloaders/preloader-6" },
       { name: "Preloader 7", path: "/preloaders/preloader-7" },
       { name: "Preloader 8", path: "/preloaders/preloader-8" },
+      { name: "Split Portal Reveal", path: "/preloaders/split-portal-reveal" },
     ],
   },
   {
@@ -126,6 +127,8 @@ const categories: Category[] = [
       { name: "Arrow Reveal Button", path: "/buttons/arrow-reveal" },
       { name: "Dock Button", path: "/buttons/dock-button" },
       { name: "Circle Morph Button", path: "/buttons/circle-morph" },
+      { name: "Liquid Dome Button", path: "/buttons/liquid-dome" },
+      { name: "Circle Flood Button", path: "/buttons/circle-flood" },
     ],
   },
   {
@@ -150,6 +153,20 @@ const categories: Category[] = [
     icon: LayoutTemplate,
     items: [
       { name: "Audience Deck Showcase", path: "/sections/audience-deck-showcase" },
+      { name: "Liquid Rise Footer", path: "/sections/liquid-rise-footer" },
+      { name: "Liquid Glass Testimonials", path: "/sections/liquid-glass-testimonials" },
+      { name: "Liquid Toolkit Scroller", path: "/sections/liquid-toolkit-scroller" },
+    ],
+  },
+  {
+    name: "Section Transitions",
+    icon: ArrowUpDown,
+    items: [
+      { name: "Scroll Morph FAQ", path: "/section-transitions/scroll-morph-faq" },
+      { name: "Liquid Bubble Bloom", path: "/section-transitions/liquid-bubble-bloom" },
+      { name: "Dark Obsidian Wave", path: "/section-transitions/dark-obsidian-wave" },
+      { name: "Slanted Chapter Reveal", path: "/section-transitions/slanted-chapter-reveal" },
+      { name: "Center Bubble Bloom", path: "/section-transitions/center-bubble-bloom" },
     ],
   },
   {
@@ -164,6 +181,9 @@ const categories: Category[] = [
       { name: "Push-Down Drawer", path: "/navigations/push-down-drawer" },
       { name: "Page Drop Navigation", path: "/navigations/page-drop-navigation" },
       { name: "Minimal Top Morph", path: "/navigations/minimal-top-morph" },
+      { name: "Elastic Morph Navbar", path: "/navigations/elastic-morph-navbar" },
+      { name: "Detached Studio Navbar", path: "/navigations/detached-studio-navbar" },
+      { name: "Liquid Metaball Nav", path: "/navigations/liquid-metaball-nav" },
     ],
   },
 ];

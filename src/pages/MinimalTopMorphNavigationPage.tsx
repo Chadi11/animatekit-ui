@@ -8,6 +8,7 @@ import PreviewFrame from "@/components/PreviewFrame";
 import CodeBlock from "@/components/CodeBlock";
 import PropsTable from "@/components/PropsTable";
 import ProBadge from "@/components/ProBadge";
+import ProOverviewSection from "@/components/ProOverviewSection";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Slider } from "@/components/ui/slider";
@@ -54,7 +55,12 @@ export interface MinimalMorphLinkItem {
 export interface MinimalTopMorphNavigationProps {
   brandName?: string;
   logoUrl?: string;
-${includeHeroDefault ? `  heroTitle?: string;\n  heroSubtitle?: string;\n  heroDescription?: string;\n  primaryCtaLabel?: string;\n  secondaryCtaLabel?: string;\n` : ""}  headerCtaLabel?: string;
+  heroTitle?: string;
+  heroSubtitle?: string;
+  heroDescription?: string;
+  primaryCtaLabel?: string;
+  secondaryCtaLabel?: string;
+  headerCtaLabel?: string;
   menuLabel?: string;
   defaultTheme?: "light" | "dark";
   primaryLinks?: MinimalMorphLinkItem[];
@@ -62,7 +68,9 @@ ${includeHeroDefault ? `  heroTitle?: string;\n  heroSubtitle?: string;\n  heroD
   orbitImages?: string[];
   orbitImageSize?: number;
   includeHero?: boolean;
+  transparentBg?: boolean;
   forceMobile?: boolean;
+  compactMobileCta?: boolean;
   onNavigate?: (label: string, href: string) => void;
   className?: string;
 }
@@ -102,7 +110,12 @@ const GeometricCornerMark = ({ color }: { color: string }) => (
 export const MinimalTopMorphNavigation = ({
   brandName = ${JSON.stringify(opts.brandName)},
   logoUrl = ${serializeAssetRef(opts.logoUrl, "/images/brand-mark.png")},
-${includeHeroDefault ? `  heroTitle = ${JSON.stringify(opts.heroTitle)},\n  heroSubtitle = ${JSON.stringify(opts.heroSubtitle)},\n  heroDescription = ${JSON.stringify(opts.heroDescription)},\n  primaryCtaLabel = ${JSON.stringify(opts.primaryCtaLabel)},\n  secondaryCtaLabel = ${JSON.stringify(opts.secondaryCtaLabel)},\n` : ""}  headerCtaLabel = ${JSON.stringify(opts.headerCtaLabel)},
+  heroTitle = ${JSON.stringify(opts.heroTitle)},
+  heroSubtitle = ${JSON.stringify(opts.heroSubtitle)},
+  heroDescription = ${JSON.stringify(opts.heroDescription)},
+  primaryCtaLabel = ${JSON.stringify(opts.primaryCtaLabel)},
+  secondaryCtaLabel = ${JSON.stringify(opts.secondaryCtaLabel)},
+  headerCtaLabel = ${JSON.stringify(opts.headerCtaLabel)},
   menuLabel = ${JSON.stringify(opts.menuLabel)},
   defaultTheme = ${JSON.stringify(opts.defaultTheme)},
   primaryLinks = DEFAULT_PRIMARY_LINKS,
@@ -110,7 +123,9 @@ ${includeHeroDefault ? `  heroTitle = ${JSON.stringify(opts.heroTitle)},\n  hero
   orbitImages = DEFAULT_ORBIT_IMAGES,
   orbitImageSize = ${opts.orbitImageSize},
   includeHero = ${includeHeroDefault},
+  transparentBg = false,
   forceMobile = false,
+  compactMobileCta = false,
   onNavigate,
   className = "",
 }: MinimalTopMorphNavigationProps) => {
@@ -183,25 +198,44 @@ ${includeHeroDefault ? `  heroTitle = ${JSON.stringify(opts.heroTitle)},\n  hero
   return (
     <section
       ref={containerRef}
-      style={{ fontFamily: "'Plus Jakarta Sans', system-ui, -apple-system, sans-serif", backgroundColor: surfaceBg, color: inkPrimary }}
-      className={\`relative w-full overflow-hidden rounded-2xl \${includeHero ? (isMobile ? "min-h-[640px]" : "min-h-[600px] md:min-h-[640px]") : "min-h-[340px]"} flex flex-col justify-between transition-colors duration-300 \${className}\`}
+      style={{
+        fontFamily: "'Plus Jakarta Sans', system-ui, -apple-system, sans-serif",
+        backgroundColor: transparentBg ? "transparent" : surfaceBg,
+        color: transparentBg ? "#FFFFFF" : inkPrimary,
+        transition: "background-color 300ms ease, color 300ms ease",
+      }}
+      className={\`relative w-full \${transparentBg ? "overflow-visible" : "overflow-hidden rounded-2xl"} \${
+        transparentBg
+          ? ""
+          : includeHero
+            ? isMobile
+              ? "min-h-[640px]"
+              : "min-h-[600px] md:min-h-[640px]"
+            : isMobile
+              ? "min-h-[360px]"
+              : "min-h-[340px]"
+      } flex flex-col justify-between \${className}\`}
     >
-      <header className="relative z-40 w-full px-4 sm:px-7 pt-4 sm:pt-5 flex items-start justify-between">
-        <button type="button" onClick={() => onNavigate?.(brandName, "#home")} aria-label={brandName} className="h-[38px] flex items-center">
+      <header className="relative z-40 w-full px-4 sm:px-7 pt-4 sm:pt-5 flex items-center justify-between">
+        <button type="button" onClick={() => onNavigate?.(brandName, "#home")} aria-label={brandName} className="h-[38px] flex items-center shrink-0">
           {logoUrl ? <img src={logoUrl} alt={brandName} referrerPolicy="no-referrer" className="h-7 w-auto object-contain rounded" /> : <GeometricCornerMark color={inkPrimary} />}
         </button>
 
-        <div onMouseEnter={openMenu} onMouseLeave={scheduleClose} className="absolute left-1/2 -translate-x-1/2 top-4 sm:top-5 flex flex-col items-center z-40">
-          {/* Fixed-size center dark pill */}
-          <div className="relative z-20 h-[36px] rounded-full bg-[#141416] text-white px-2.5 flex items-center gap-2.5 border border-white/10 shadow-lg">
+        <div
+          onMouseEnter={openMenu}
+          onMouseLeave={scheduleClose}
+          className="absolute left-1/2 -translate-x-1/2 top-4 sm:top-5 flex flex-col items-center z-40"
+        >
+          {/* Fixed-size centered dark pill */}
+          <div className={\`relative z-20 \${isMobile ? "h-[34px] px-2 gap-1.5" : "h-[36px] px-2.5 gap-2.5"} rounded-full bg-[#141416] text-white flex items-center border border-white/10 shadow-lg\`}>
             <button
               type="button"
               onPointerDown={(e) => { lastPointerTypeRef.current = e.pointerType || "mouse"; }}
               onClick={() => { setMenuOpen((p) => { const next = !p; setPinned(next); return next; }); }}
               aria-expanded={menuOpen}
-              className="flex items-center gap-2 pl-1 pr-1.5 h-7 rounded-full hover:bg-white/10"
+              className="flex items-center gap-1.5 sm:gap-2 pl-1 pr-1.5 h-7 rounded-full hover:bg-white/10 touch-manipulation"
             >
-              <span className="text-[11.5px] font-medium">{menuOpen ? "×" : "≡"} {menuLabel}</span>
+              <span className="text-[11.5px] font-medium whitespace-nowrap">{menuOpen ? "×" : "≡"} {menuLabel}</span>
             </button>
 
             <div className="h-[24px] rounded-full bg-white/10 p-0.5 flex items-center gap-0.5">
@@ -213,12 +247,14 @@ ${includeHeroDefault ? `  heroTitle = ${JSON.stringify(opts.heroTitle)},\n  hero
           {/* Glassy gray morph sheet wrapping fixed pill */}
           <div
             style={{
-              width: menuOpen ? (isMobile ? "214px" : "234px") : "172px",
+              width: menuOpen ? (isMobile ? "220px" : "234px") : isMobile ? "158px" : "172px",
               opacity: menuOpen ? 1 : 0,
+              transform: menuOpen ? "translate3d(0,0,0) scale(1)" : "translate3d(0,-6px,0) scale(0.95)",
               maxHeight: menuOpen ? "360px" : "44px",
               backgroundColor: glassSheetBg,
               backdropFilter: "blur(22px)",
-              transition: "width 440ms cubic-bezier(0.22,1,0.36,1), max-height 480ms cubic-bezier(0.22,1,0.36,1), opacity 240ms ease",
+              WebkitBackdropFilter: "blur(22px)",
+              transition: "width 440ms cubic-bezier(0.22,1,0.36,1), max-height 480ms cubic-bezier(0.22,1,0.36,1), transform 420ms cubic-bezier(0.22,1,0.36,1), opacity 240ms ease",
             }}
             className={\`absolute top-[-5px] z-10 overflow-hidden rounded-[22px] border border-black/10 px-4 pb-4 pt-[52px] \${menuOpen ? "pointer-events-auto" : "pointer-events-none"}\`}
           >
@@ -271,37 +307,43 @@ ${includeHeroDefault ? `  heroTitle = ${JSON.stringify(opts.heroTitle)},\n  hero
           </div>
         </div>
 
-        <div className="h-[38px] flex items-center gap-2">
-          <button type="button" aria-label="Account" onClick={() => onNavigate?.("Account", "#account")} className="w-8 h-8 rounded-full bg-black/5 flex items-center justify-center"><User className="w-3.5 h-3.5" /></button>
-          <button type="button" onClick={() => onNavigate?.(headerCtaLabel, "#start")} style={{ backgroundColor: isLight ? "#141416" : "#FFFFFF", color: isLight ? "#FFFFFF" : "#111113" }} className="h-8 px-3.5 rounded-full text-[11.5px] font-semibold">{headerCtaLabel}</button>
+        <div className="relative z-30 h-[38px] flex items-center gap-2 shrink-0">
+          {!isMobile && (
+            <button type="button" aria-label="Account" onClick={() => onNavigate?.("Account", "#account")} className="w-8 h-8 rounded-full bg-black/5 flex items-center justify-center shrink-0"><User className="w-3.5 h-3.5" /></button>
+          )}
+          <button type="button" onClick={() => onNavigate?.(headerCtaLabel, "#start")} style={{ backgroundColor: isLight ? "#141416" : "#FFFFFF", color: isLight ? "#FFFFFF" : "#111113" }} className={\`\${isMobile ? "h-7 px-3 text-[10.5px]" : "h-8 px-3.5 text-[11.5px]"} rounded-full font-semibold whitespace-nowrap shrink-0\`}>{headerCtaLabel}</button>
         </div>
       </header>
 
-      ${includeHeroDefault ? `<div className="relative flex-1 flex flex-col justify-between px-5 sm:px-8 pt-6 pb-8">
-        <div style={{ minHeight: isMobile ? \`\${Math.max(290, ry * 2 + tileSize + 24)}px\` : \`\${Math.max(380, ry * 2 + tileSize + 28)}px\` }} className="relative flex-1 flex items-center justify-center">
-          <div className="relative flex items-center justify-center">
-            <div style={{ width: \`\${centerWidth}px\`, height: \`\${centerHeight}px\` }} className="rounded-xl overflow-hidden border border-black/10 shadow-md"><img src={orbitImages[activeOrbitIdx % orbitImages.length]} alt="Featured look" className="w-full h-full object-cover" /></div>
-            {coords.map((pos, idx) => (
-              <button key={idx} type="button" onMouseEnter={() => setActiveOrbitIdx(idx)} style={{ width: \`\${tileSize}px\`, height: \`\${tileSize}px\`, transform: \`translate3d(\${pos.x}px, \${pos.y}px, 0) rotate(\${pos.rot}deg)\` }} className={\`absolute \${isMobile ? "rounded-[12px]" : "rounded-[16px]"} overflow-hidden border border-black/10 shadow-md transition-transform duration-300\`}>
-                <img src={orbitImages[idx % orbitImages.length]} alt={\`Look \${idx + 1}\`} className="w-full h-full object-cover" />
-              </button>
-            ))}
+      {!transparentBg && (includeHero ? (
+        <div className="relative flex-1 flex flex-col justify-between px-5 sm:px-8 pt-6 pb-8">
+          <div style={{ minHeight: isMobile ? \`\${Math.max(290, ry * 2 + tileSize + 24)}px\` : \`\${Math.max(380, ry * 2 + tileSize + 28)}px\` }} className="relative flex-1 flex items-center justify-center">
+            <div className="relative flex items-center justify-center">
+              <div style={{ width: \`\${centerWidth}px\`, height: \`\${centerHeight}px\` }} className="rounded-xl overflow-hidden border border-black/10 shadow-md"><img src={orbitImages[activeOrbitIdx % orbitImages.length]} alt="Featured look" className="w-full h-full object-cover" /></div>
+              {coords.map((pos, idx) => (
+                <button key={idx} type="button" onMouseEnter={() => setActiveOrbitIdx(idx)} style={{ width: \`\${tileSize}px\`, height: \`\${tileSize}px\`, transform: \`translate3d(\${pos.x}px, \${pos.y}px, 0) rotate(\${pos.rot}deg)\` }} className={\`absolute \${isMobile ? "rounded-[12px]" : "rounded-[16px]"} overflow-hidden border border-black/10 shadow-md transition-transform duration-300\`}>
+                  <img src={orbitImages[idx % orbitImages.length]} alt={\`Look \${idx + 1}\`} className="w-full h-full object-cover" />
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <div>
+              <h1 className="text-[38px] sm:text-[46px] font-semibold tracking-[-0.03em] leading-[1.03]">
+                <span className="block">{heroTitle}</span>
+                <span style={{ color: inkMuted }} className="block font-medium">{heroSubtitle}</span>
+              </h1>
+              <p style={{ color: inkMuted }} className="mt-2.5 text-[14.5px] max-w-[460px] leading-[1.55]">{heroDescription}</p>
+            </div>
+            <div className="flex items-center gap-2.5">
+              <button type="button" onClick={() => onNavigate?.(primaryCtaLabel, "#catalog")} style={{ backgroundColor: isLight ? "#141416" : "#FFFFFF", color: isLight ? "#FFFFFF" : "#111113" }} className="min-h-[42px] px-5 py-2 rounded-full text-sm font-semibold">{primaryCtaLabel}</button>
+              <button type="button" onClick={() => onNavigate?.(secondaryCtaLabel, "#reel")} style={{ color: inkPrimary }} className="min-h-[42px] px-5 py-2 rounded-full border border-black/20 text-sm font-medium">{secondaryCtaLabel}</button>
+            </div>
           </div>
         </div>
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <div>
-            <h1 className="text-[38px] sm:text-[46px] font-semibold tracking-[-0.03em] leading-[1.03]">
-              <span className="block">{heroTitle}</span>
-              <span style={{ color: inkMuted }} className="block font-medium">{heroSubtitle}</span>
-            </h1>
-            <p style={{ color: inkMuted }} className="mt-2.5 text-[14.5px] max-w-[460px] leading-[1.55]">{heroDescription}</p>
-          </div>
-          <div className="flex items-center gap-2.5">
-            <button type="button" onClick={() => onNavigate?.(primaryCtaLabel, "#catalog")} style={{ backgroundColor: isLight ? "#141416" : "#FFFFFF", color: isLight ? "#FFFFFF" : "#111113" }} className="min-h-[42px] px-5 py-2 rounded-full text-sm font-semibold">{primaryCtaLabel}</button>
-            <button type="button" onClick={() => onNavigate?.(secondaryCtaLabel, "#reel")} style={{ color: inkPrimary }} className="min-h-[42px] px-5 py-2 rounded-full border border-black/20 text-sm font-medium">{secondaryCtaLabel}</button>
-          </div>
-        </div>
-      </div>` : `<div className="flex-1 flex items-center justify-center p-12 text-sm opacity-65">Hover the centered dark pill or toggle Light/Dark mode live.</div>`}
+      ) : (
+        <div className="flex-1 flex items-center justify-center p-12 text-sm opacity-65">Hover the centered dark pill or toggle Light/Dark mode live.</div>
+      ))}
     </section>
   );
 };
@@ -318,6 +360,37 @@ const propsData = [
   { name: "headerCtaLabel", type: "string", default: '"Get started"', description: "Action pill paired beside the right-corner profile button." },
   { name: "orbitImageSize", type: "number", default: "84", description: "Desktop pixel size (56–120 px) of the orbiting lookbook cards; proportionally scaled for center preview and mobile." },
   { name: "includeHero", type: "boolean", default: "true", description: "Synced toggle between Navbar Only and complete Hero + Navbar output." },
+  { name: "transparentBg", type: "boolean", default: "false", description: "Renders the header bar over transparent host backgrounds without the showcase hero canvas." },
+];
+
+const OVERVIEW_COMPATIBILITY = {
+  packages: "lucide-react for the User, Sun, and Moon icons inside the floating pill.",
+  tailwind: "Works out of the box with Tailwind CSS v3.4+ and v4 utility classes including backdrop-blur.",
+  fontsAndAliases: "Load Plus Jakarta Sans (Google Fonts). Standalone TSX file with zero workspace path-alias imports required.",
+  frameworks: "Built for React 18/19 + TypeScript. The ResizeObserver orbit placement and frosted sheet morph translate directly to Vue 3 or vanilla CSS transitions.",
+};
+
+const OVERVIEW_FAQS = [
+  {
+    question: "Can I customize this without editing code?",
+    answer:
+      "Yes. Open the Customize tab below to choose Code Export Scope (Navbar Only or Hero + Navbar), switch Default Polarity (Light or Dark), scale Orbit Lookbook Image Size (56–120 px), edit Brand Name, Menu Label, Header/Primary/Secondary CTAs, Hero Headline/Subtitle/Description, paste or upload a Corner Brand Logo, and edit all Primary Navigation Links and Legal Footer Links before copying your TSX code. External logo or lookbook image URLs remain saved directly inside the exported TSX; files uploaded from your device preview locally via data URLs, so host them or use /public/images/ paths in your app.",
+  },
+  {
+    question: "How does the centered pill keep clean spacing at 390px mobile?",
+    answer:
+      "Minimal Top Morph keeps its compact dark pill pinned dead-center on both desktop and mobile while scaling right-side controls cleanly (and supporting an optional compactMobileCta mode when paired with long custom action labels inside transitions).",
+  },
+  {
+    question: "Do I need extra animation libraries or specific framework versions?",
+    answer:
+      "Only React 18+, Tailwind CSS, and lucide-react are needed. All morphing frosted-glass expansions, solid square hover indicators, and orbit image tilts run purely with CSS transitions and ResizeObserver.",
+  },
+  {
+    question: "Is Minimal Top Morph free?",
+    answer:
+      "No — Minimal Top Morph is a Pro component. Access requires a Pro plan: $10/month (billed quarterly), $99/year, or $199 lifetime.",
+  },
 ];
 
 const MinimalTopMorphNavigationPage = () => {
@@ -560,26 +633,13 @@ const MinimalTopMorphNavigationPage = () => {
       </div>
 
       {lowerTab === "overview" ? (
-        <div className="px-4 sm:px-6 md:px-8 pb-8 grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="rounded-xl border border-border bg-card p-5 space-y-2">
-            <h3 className="text-sm font-semibold text-white">Fixed Pill + Glassy Frame</h3>
-            <p className="text-xs text-[#B5B5BD] leading-relaxed">
-              The dark center pill retains its exact rounded capsule dimensions while the frosted backdrop-blurred sheet stretches cleanly around and below it.
-            </p>
-          </div>
-          <div className="rounded-xl border border-border bg-card p-5 space-y-2">
-            <h3 className="text-sm font-semibold text-white">Solid Black Square Hover</h3>
-            <p className="text-xs text-[#B5B5BD] leading-relaxed">
-              Primary menu items stagger in sequentially; hovering grows a solid pure black square beside the first letter while gliding the text gently right.
-            </p>
-          </div>
-          <div className="rounded-xl border border-border bg-card p-5 space-y-2">
-            <h3 className="text-sm font-semibold text-white">Live Light / Dark Pill Switch</h3>
-            <p className="text-xs text-[#B5B5BD] leading-relaxed">
-              Embedded Sun/Moon icons inside the center pill flip the entire hero and glass panel polarity live without leaving the component.
-            </p>
-          </div>
-        </div>
+        <ProOverviewSection
+          kicker="Minimal Frosted Navigation"
+          title="Minimal Top Morph — React & Tailwind CSS Frosted Pill Header"
+          description="A compact obsidian pill header with an embedded Light/Dark polarity switch that smoothly expands into a frosted glass menu sheet, featuring staggered links with solid square hover markers and an orbiting lookbook hero stage."
+          compatibility={OVERVIEW_COMPATIBILITY}
+          faqs={OVERVIEW_FAQS}
+        />
       ) : (
         <div className="px-4 sm:px-6 md:px-8 pb-8">
           <div className="rounded-xl border border-border bg-card p-5 sm:p-6 space-y-6">
