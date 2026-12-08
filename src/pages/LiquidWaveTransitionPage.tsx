@@ -92,26 +92,34 @@ const computeBubbleBloomGeometry = (bloomT: number, aspect: number) => {
     const rise = smoothstep(u);
     const pinchT = smoothstep(clamp01((u - 0.14) / 0.86));
     const floorY = lerp(103.5, settledWaveY, smoothstep(clamp01(u / 0.62)));
-    const bulbRy = lerp(6.8, baseR, smoothstep(clamp01(u / 0.74)));
+    const bulbRy = lerp(7.2, baseR, smoothstep(clamp01(u / 0.72)));
     const bulbRx = bulbRy / safeAspect;
     const bulbCy = lerp(101.2, 63.0, rise);
 
-    const phiJoin = lerp(Math.PI * 0.28, Math.PI * 0.84, pinchT);
+    const phiJoin = lerp(Math.PI * 0.34, Math.PI * 0.84, pinchT);
     const sinJ = Math.sin(phiJoin); const cosJ = Math.cos(phiJoin);
     const joinX = 50 + sinJ * bulbRx; const joinY = bulbCy - cosJ * bulbRy;
     const tx = cosJ * bulbRx; const ty = sinJ * bulbRy;
 
+    const shoulderOffset = Math.min(46, lerp(24, 17, pinchT) / safeAspect);
     const targetMinNeckRx = 0.72 / safeAspect;
-    const wideSlopeRx = sinJ * bulbRx + Math.max(0, cosJ) * (5.8 / safeAspect);
     const negCosProgress = cosJ < 0 ? clamp01(-cosJ / Math.abs(Math.cos(Math.PI * 0.84))) : 0;
-    const waistOffsetX = cosJ >= 0 ? wideSlopeRx : lerp(sinJ * bulbRx, targetMinNeckRx, Math.pow(negCosProgress, 0.84));
-    const waistX = Math.max(50 + targetMinNeckRx, 50 + waistOffsetX);
-
-    const lowerSpan = Math.max(3.5, floorY - joinY);
-    const waistY = joinY + lowerSpan * lerp(0.42, 0.48, pinchT);
-    const shoulderOffset = Math.min(48, lerp(29, 17, pinchT) / safeAspect);
+    const waistX = Math.max(50 + targetMinNeckRx, 50 + lerp(sinJ * bulbRx, targetMinNeckRx, Math.pow(negCosProgress, 0.84)));
     const shoulderX = 50 + Math.max(shoulderOffset, waistX - 50 + 6 / safeAspect);
 
+    const txBell = Math.max(0, tx);
+    const tyBell = Math.max(0.5, ty);
+    const dyJF = Math.max(1.0, floorY - joinY);
+    const sBell = Math.min((dyJF * 0.44) / tyBell, txBell > 1e-4 ? ((shoulderX - joinX) * 0.4) / txBell : 999);
+    const bellP1: [number, number] = [joinX + txBell * sBell, joinY + tyBell * sBell];
+    const bellP2: [number, number] = [lerp(bellP1[0], shoulderX, 0.48), floorY];
+    const rightBellPts: Array<[number, number]> = [];
+    for (let i = 1; i <= 50; i++) {
+      rightBellPts.push(evalCubicPt([joinX, joinY], bellP1, bellP2, [shoulderX, floorY], i / 50));
+    }
+
+    const lowerSpan = Math.max(3.5, floorY - joinY);
+    const waistY = joinY + lowerSpan * lerp(0.44, 0.48, pinchT);
     const dyJW = Math.max(0.8, waistY - joinY);
     const tFromY = (dyJW * 0.42) / Math.max(0.6, ty);
     let maxTForX = tFromY;
@@ -122,25 +130,30 @@ const computeBubbleBloomGeometry = (bloomT: number, aspect: number) => {
     }
     const tHandle = Math.min(tFromY, maxTForX);
 
-    const rightNeckPts: Array<[number, number]> = [];
+    const rightPinchPts: Array<[number, number]> = [];
     for (let i = 1; i <= 24; i++) {
-      rightNeckPts.push(evalCubicPt([joinX, joinY], [joinX + tx * tHandle, joinY + ty * tHandle], [waistX, waistY - dyJW * 0.42], [waistX, waistY], i / 24));
+      rightPinchPts.push(evalCubicPt([joinX, joinY], [joinX + tx * tHandle, joinY + ty * tHandle], [waistX, waistY - dyJW * 0.42], [waistX, waistY], i / 24));
     }
     const dyWF = Math.max(2, floorY - waistY); const dxWS = Math.max(4, shoulderX - waistX);
-    const rightShoulderPts: Array<[number, number]> = [];
     for (let i = 1; i <= 26; i++) {
-      rightShoulderPts.push(evalCubicPt([waistX, waistY], [waistX, waistY + dyWF * 0.56], [waistX + dxWS * 0.42, floorY], [shoulderX, floorY], i / 26));
+      rightPinchPts.push(evalCubicPt([waistX, waistY], [waistX, waistY + dyWF * 0.56], [waistX + dxWS * 0.42, floorY], [shoulderX, floorY], i / 26));
     }
+
+    const pinchMix = smoothstep(clamp01(-cosJ / 0.24));
+    const rightFlankPts: Array<[number, number]> = rightBellPts.map(([bx, by], idx) => {
+      const [px, py] = rightPinchPts[idx];
+      return [lerp(bx, px, pinchMix), lerp(by, py, pinchMix)];
+    });
+
     const domePts: Array<[number, number]> = [];
     for (let i = 0; i <= 64; i++) {
       const phi = lerp(-phiJoin, phiJoin, i / 64);
       domePts.push([50 + Math.sin(phi) * bulbRx, bulbCy - Math.cos(phi) * bulbRy]);
     }
-    const leftShoulderPts = rightShoulderPts.slice(0, -1).reverse().map(([px, py]): [number, number] => [100 - px, py]);
-    const leftNeckPts = rightNeckPts.slice(0, -1).reverse().map(([px, py]): [number, number] => [100 - px, py]);
+    const leftFlankPts = rightFlankPts.slice(0, -1).reverse().map(([px, py]): [number, number] => [100 - px, py]);
     const topPts: Array<[number, number]> = [
       [0, floorY], [lerp(0, 100 - shoulderX, 0.5), floorY], [100 - shoulderX, floorY],
-      ...leftShoulderPts, [100 - waistX, waistY], ...leftNeckPts, ...domePts, ...rightNeckPts, ...rightShoulderPts,
+      ...leftFlankPts, ...domePts, ...rightFlankPts,
       [lerp(shoulderX, 100, 0.5), floorY], [100, floorY],
     ];
     waveRimPath = \`M \${topPts.map(([x, y]) => \`\${x.toFixed(2)} \${y.toFixed(2)}\`).join(" L ")}\`;

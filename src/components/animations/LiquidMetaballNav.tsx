@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect, useId, useCallback } from "react";
-import { Home, ArrowRight, Sparkles, Film, Menu, X } from "lucide-react";
+import { Home, ArrowRight, Plus, Menu, X } from "lucide-react";
 
 export interface LiquidMetaballLinkItem {
   label: string;
@@ -79,7 +79,7 @@ export const LiquidMetaballNav = ({
   ctaLabel = "Start creating",
   heroTitle = "Direct cinema from a single prompt.",
   heroDescription = "Turn concise script ideas into smooth AI video sequences with camera choreography, temporal lighting continuity, and instant storyboard previews.",
-  promptPlaceholder = "Describe your scene, camera move, and lighting...",
+  promptPlaceholder = "Start prompting your creation",
   generateButtonLabel = "Generate clip",
   canvasColor = "#F4F0EC",
   barColor = "#1A1918",
@@ -103,13 +103,9 @@ export const LiquidMetaballNav = ({
   const [spinTurns, setSpinTurns] = useState(0);
   const [reducedMotion, setReducedMotion] = useState(false);
 
-  const [promptText, setPromptText] = useState(PROMPT_PRESETS[0]);
-  const [aspectRatio, setAspectRatio] = useState<"16:9" | "9:16">("16:9");
-  const [renderedScene, setRenderedScene] = useState({
-    prompt: PROMPT_PRESETS[0],
-    aspect: "16:9" as "16:9" | "9:16",
-    presetIdx: 0,
-  });
+  const [promptText, setPromptText] = useState("");
+  const [presetIndex, setPresetIndex] = useState(-1);
+  const [promptFeedback, setPromptFeedback] = useState<string | null>(null);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -171,15 +167,20 @@ export const LiquidMetaballNav = ({
     [onNavigate]
   );
 
+  const handleCyclePreset = () => {
+    const nextIdx = (presetIndex + 1) % PROMPT_PRESETS.length;
+    setPresetIndex(nextIdx);
+    setPromptText(PROMPT_PRESETS[nextIdx]);
+    setPromptFeedback(`Preset ${nextIdx + 1} loaded — edit or press submit`);
+  };
+
   const handlePromptSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const clean = promptText.trim() || PROMPT_PRESETS[0];
-    setRenderedScene((prev) => ({
-      prompt: clean,
-      aspect: aspectRatio,
-      presetIdx: (prev.presetIdx + 1) % 3,
-    }));
-    onGeneratePrompt?.(clean, aspectRatio);
+    if (!promptText.trim()) setPromptText(clean);
+    const preview = clean.length > 54 ? `${clean.slice(0, 54)}...` : clean;
+    setPromptFeedback(`Queued in ${brandName} · "${preview}"`);
+    onGeneratePrompt?.(clean, "16:9");
   };
 
   // Shared geometry tokens keeping Layer 1 goo silhouette and Layer 2 foreground locked together across mobile & desktop
@@ -445,11 +446,11 @@ export const LiquidMetaballNav = ({
         </div>
       </div>
 
-      {/* Mobile Compact Hamburger Sheet */}
+      {/* Mobile Compact Hamburger Overlay (does NOT push hero content down) */}
       {isMobile && mobileMenuOpen && (
         <div
           style={{ backgroundColor: barColor }}
-          className="mt-2.5 w-[min(320px,calc(100%-16px))] rounded-2xl border border-white/10 shadow-[0_24px_48px_-14px_rgba(26,20,17,0.38)] p-2.5 flex flex-col gap-1 z-50"
+          className="absolute top-full left-1/2 -translate-x-1/2 mt-3 w-[min(320px,calc(100%-8px))] rounded-2xl border border-white/10 shadow-[0_24px_48px_-14px_rgba(26,20,17,0.42)] p-2.5 flex flex-col gap-1 z-50"
         >
           {links.map((item, idx) => {
             const isActive = idx === activeIndex;
@@ -462,18 +463,12 @@ export const LiquidMetaballNav = ({
                   backgroundColor: isActive ? "#FFFFFF" : "transparent",
                   color: isActive ? "#161514" : "#F5F2EE",
                 }}
-                className="w-full min-h-[42px] px-3.5 rounded-xl text-[13.5px] font-medium flex items-center justify-between text-left transition-colors hover:bg-white/10"
+                className="w-full min-h-[42px] px-3.5 rounded-xl text-[13.5px] font-medium flex items-center text-left transition-colors hover:bg-white/10 cursor-pointer"
               >
                 <span className="inline-flex items-center gap-2">
                   {item.hasHomeIcon && <Home className="w-3.5 h-3.5" />}
                   {item.label}
                 </span>
-                {isActive && (
-                  <span
-                    style={{ backgroundColor: accentColor }}
-                    className="w-2 h-2 rounded-full"
-                  />
-                )}
               </button>
             );
           })}
@@ -505,140 +500,98 @@ export const LiquidMetaballNav = ({
         fontFamily: "'Plus Jakarta Sans', system-ui, -apple-system, sans-serif",
       }}
       className={`relative w-full overflow-hidden rounded-2xl ${
-        isMobile ? "min-h-[660px] px-4 pt-5 pb-7" : "min-h-[630px] px-6 sm:px-10 pt-6 pb-10"
+        isMobile ? "min-h-[600px] px-4 pt-5 pb-8" : "min-h-[590px] px-6 sm:px-10 pt-6 pb-12"
       } flex flex-col justify-between text-[#1A1411] ${className}`}
     >
       {/* Floating Metaball Nav */}
       <header className="relative z-40 w-full">{metaballHeader}</header>
 
-      {/* AI Video Studio Hero Centerpiece */}
-      <div className="relative z-10 flex-1 flex flex-col items-center justify-center text-center max-w-[760px] mx-auto w-full pt-8 pb-4">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#786F68] mb-3">
+      {/* Mobile Menu Scrim & Hero Focus Blur */}
+      {isMobile && mobileMenuOpen && (
+        <div
+          onClick={() => setMobileMenuOpen(false)}
+          aria-hidden="true"
+          className="absolute inset-0 z-30 bg-[#F4F0EC]/45 backdrop-blur-md transition-opacity duration-200"
+        />
+      )}
+
+      {/* AI Video Studio Hero Centerpiece directly on #F4F0EC */}
+      <div
+        className={`relative z-10 flex-1 flex flex-col items-center justify-center text-center max-w-[740px] mx-auto w-full pt-8 pb-6 transition-all duration-200 ${
+          isMobile && mobileMenuOpen ? "blur-[4px] opacity-55 pointer-events-none select-none" : ""
+        }`}
+      >
+        <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#786F68] mb-3.5">
           {brandName} · Generative Video Workspace
         </p>
 
         <h1
           className={`${
-            isMobile ? "text-[32px] leading-[1.06]" : "text-[44px] sm:text-[52px] leading-[1.03]"
+            isMobile ? "text-[33px] leading-[1.06]" : "text-[46px] sm:text-[54px] leading-[1.03]"
           } font-bold tracking-[-0.035em] text-[#1A1411] [text-wrap:balance]`}
         >
           {heroTitle}
         </h1>
 
         <p
-          className={`mt-3.5 text-[#5E5751] ${
-            isMobile ? "text-[13.5px] max-w-[320px]" : "text-[15.5px] max-w-[560px]"
-          } leading-[1.58]`}
+          className={`mt-4 text-[#5E5751] ${
+            isMobile ? "text-[14px] max-w-[325px]" : "text-[16px] max-w-[540px]"
+          } leading-[1.6]`}
         >
           {heroDescription}
         </p>
 
-        {/* Interactive AI Video Prompt Composer */}
+        {/* Minimal Single-Row Prompt Bar directly on #F4F0EC */}
         <form
           onSubmit={handlePromptSubmit}
-          className="mt-7 w-full max-w-[660px] rounded-2xl bg-white border border-[#DED8D1] shadow-[0_18px_40px_-16px_rgba(26,20,17,0.12)] p-2.5 text-left"
+          className="mt-8 sm:mt-9 w-full max-w-[660px] rounded-[20px] bg-white border border-[#E5DFD8] shadow-[0_14px_34px_-12px_rgba(26,20,17,0.10)] p-1.5 sm:p-2 flex items-center gap-2 sm:gap-3"
         >
-          <div className="flex flex-col sm:flex-row sm:items-center gap-2">
-            <div className="flex-1 flex items-center gap-2.5 px-2.5 py-1.5 min-w-0">
-              <Sparkles className="w-4 h-4 text-[#9C6500] shrink-0" />
-              <input
-                type="text"
-                value={promptText}
-                onChange={(e) => setPromptText(e.target.value)}
-                placeholder={promptPlaceholder}
-                aria-label="AI video generation prompt"
-                className="w-full bg-transparent text-[13.5px] text-[#1A1411] placeholder:text-[#9A928B] focus:outline-none"
-              />
-            </div>
+          <button
+            type="button"
+            onClick={handleCyclePreset}
+            aria-label="Insert preset AI video prompt"
+            title="Cycle preset prompt"
+            className="w-10 h-10 rounded-[13px] border border-[#EBE6DF] bg-white hover:bg-[#FAF7F3] text-[#6E665F] hover:text-[#1A1411] flex items-center justify-center shrink-0 transition-colors cursor-pointer"
+          >
+            <Plus className="w-4 h-4 stroke-[2]" />
+          </button>
 
-            <div className="flex items-center justify-between sm:justify-end gap-2 px-1 sm:px-0">
-              <div
-                role="group"
-                aria-label="Aspect ratio"
-                className="inline-flex items-center rounded-xl bg-[#F4F0EC] p-0.5 text-[11px] font-medium shrink-0"
-              >
-                {(["16:9", "9:16"] as const).map((ratio) => (
-                  <button
-                    key={ratio}
-                    type="button"
-                    onClick={() => setAspectRatio(ratio)}
-                    className={`px-2.5 py-1 rounded-lg transition-colors whitespace-nowrap ${
-                      aspectRatio === ratio
-                        ? "bg-white text-[#1A1411] shadow-sm font-semibold"
-                        : "text-[#6D655E] hover:text-[#1A1411]"
-                    }`}
-                  >
-                    {ratio}
-                  </button>
-                ))}
-              </div>
+          <input
+            type="text"
+            value={promptText}
+            onChange={(e) => {
+              setPromptText(e.target.value);
+              if (promptFeedback) setPromptFeedback(null);
+            }}
+            placeholder={promptPlaceholder}
+            aria-label="Start prompting your creation"
+            className="flex-1 min-w-0 bg-transparent text-[14px] sm:text-[15px] text-[#1A1411] placeholder:text-[#8E867E] focus:outline-none px-1"
+          />
 
-              <button
-                type="submit"
-                style={{
-                  backgroundColor: accentColor,
-                  color: accentInkColor,
-                }}
-                className="min-h-[38px] px-4 py-1.5 rounded-xl text-[12px] font-semibold inline-flex items-center gap-1.5 hover:brightness-105 active:scale-[0.98] transition-all whitespace-nowrap shrink-0 cursor-pointer"
-              >
-                <Film className="w-3.5 h-3.5" />
-                {generateButtonLabel}
-              </button>
-            </div>
-          </div>
-
-          {/* Preset Prompt Chips + Live Storyboard Preview Strip */}
-          <div className="mt-2.5 pt-2.5 border-t border-[#EFEAE4] flex flex-wrap items-center justify-between gap-2 px-1.5">
-            <div className="flex flex-wrap items-center gap-1.5">
-              {PROMPT_PRESETS.map((preset, pIdx) => (
-                <button
-                  key={pIdx}
-                  type="button"
-                  onClick={() => {
-                    setPromptText(preset);
-                    setRenderedScene({ prompt: preset, aspect: aspectRatio, presetIdx: pIdx });
-                  }}
-                  className="text-[11px] text-[#6D655E] hover:text-[#1A1411] px-2 py-0.5 rounded-md bg-[#F7F4F0] hover:bg-[#EDE7DF] transition-colors truncate max-w-[180px]"
-                >
-                  Scene {pIdx + 1}: {preset.split(",")[0]}
-                </button>
-              ))}
-            </div>
-            <span className="text-[11px] font-mono tabular-nums text-[#837A72]">
-              {renderedScene.aspect} · Shot {renderedScene.presetIdx + 1}
-            </span>
-          </div>
+          <button
+            type="submit"
+            aria-label={generateButtonLabel || "Submit prompt"}
+            style={
+              promptText.trim()
+                ? { backgroundColor: accentColor, color: accentInkColor }
+                : undefined
+            }
+            className={`w-10 h-10 rounded-[13px] flex items-center justify-center shrink-0 transition-all cursor-pointer ${
+              promptText.trim()
+                ? "hover:brightness-105 active:scale-95"
+                : "bg-[#F8F6F3] hover:bg-[#EFEAE3] text-[#7D756E] hover:text-[#1A1411]"
+            }`}
+          >
+            <ArrowRight className="w-4 h-4 stroke-[2]" />
+          </button>
         </form>
 
-        {/* Active Storyboard Stage Card */}
-        <div
-          className="mt-5 w-full max-w-[660px] rounded-2xl border border-[#DFD8D0] overflow-hidden text-left text-white shadow-md"
-          style={{
-            background:
-              renderedScene.presetIdx === 0
-                ? "linear-gradient(135deg, #211D19 0%, #3E3020 55%, #82520B 100%)"
-                : renderedScene.presetIdx === 1
-                  ? "linear-gradient(135deg, #1B1917 0%, #442C12 60%, #B36E00 100%)"
-                  : "linear-gradient(135deg, #17181B 0%, #2F2821 55%, #6A4918 100%)",
-          }}
-        >
-          <div className="px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div className="space-y-1 min-w-0">
-              <p className="text-[10.5px] font-mono uppercase tracking-[0.14em] text-[#FFBE4D]">
-                Storyboard Frame · {renderedScene.aspect}
-              </p>
-              <p className="text-[13px] sm:text-[13.5px] font-medium text-white/95 truncate">
-                {renderedScene.prompt}
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={() => onNavigate?.(ctaLabel, "#create")}
-              className="px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white text-[11px] font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer"
-            >
-              Open timeline
-            </button>
-          </div>
+        <div className="mt-3 min-h-[20px] flex items-center justify-center">
+          {promptFeedback && (
+            <p className="text-[12px] font-medium text-[#5E5751] tracking-[-0.01em] truncate max-w-[640px]">
+              {promptFeedback}
+            </p>
+          )}
         </div>
       </div>
     </section>

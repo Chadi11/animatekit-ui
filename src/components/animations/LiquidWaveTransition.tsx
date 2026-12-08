@@ -117,7 +117,7 @@ const computeBubbleBloomGeometry = (bloomT: number, aspect: number) => {
   let bubbleRimPath = "";
 
   // Phase 1 (0.00 -> 0.528 of bloomT, i.e. first 38% of scroll):
-  // Unified G1 contour evolving gradually from bottom crest mound into a pinching droplet with aspect-locked handles that never cross center
+  // Pure single-arch bell crest rising cleanly with zero side shoulders, then pinching smoothly into an orb
   if (bloomT > 0.002 && bloomT < pinchEndBloomT) {
     waveVisible = true;
     const u = clamp01(bloomT / pinchEndBloomT);
@@ -125,12 +125,12 @@ const computeBubbleBloomGeometry = (bloomT: number, aspect: number) => {
     const pinchT = smoothstep(clamp01((u - 0.14) / 0.86));
 
     const floorY = lerp(103.5, settledWaveY, smoothstep(clamp01(u / 0.62)));
-    const bulbRy = lerp(6.8, baseR, smoothstep(clamp01(u / 0.74)));
+    const bulbRy = lerp(7.2, baseR, smoothstep(clamp01(u / 0.72)));
     const bulbRx = bulbRy / safeAspect;
     const bulbCy = lerp(101.2, 63.0, rise);
 
-    // Smooth angle around orb: starts near top cap (0.28*PI = wide crest) -> sweeps cleanly to 0.84*PI (generous tear-free droplet neck)
-    const phiJoin = lerp(Math.PI * 0.28, Math.PI * 0.84, pinchT);
+    // Sweeps from broad convex crest (0.34*PI) past equator (0.50*PI) into droplet neck pinch (0.84*PI)
+    const phiJoin = lerp(Math.PI * 0.34, Math.PI * 0.84, pinchT);
     const sinJ = Math.sin(phiJoin);
     const cosJ = Math.cos(phiJoin);
 
@@ -141,25 +141,37 @@ const computeBubbleBloomGeometry = (bloomT: number, aspect: number) => {
     const tx = cosJ * bulbRx;
     const ty = sinJ * bulbRy;
 
-    // Waist narrows monotonically in aspect-true visual units synced strictly to sign of cosJ
+    // Horizontal flare along bottom horizon scaled inversely with aspect
+    const shoulderOffset = Math.min(46, lerp(24, 17, pinchT) / safeAspect);
     const targetMinNeckRx = 0.72 / safeAspect;
-    const wideSlopeRx = sinJ * bulbRx + Math.max(0, cosJ) * (5.8 / safeAspect);
     const negCosProgress = cosJ < 0 ? clamp01(-cosJ / Math.abs(Math.cos(Math.PI * 0.84))) : 0;
-    const waistOffsetX = cosJ >= 0
-      ? wideSlopeRx
-      : lerp(sinJ * bulbRx, targetMinNeckRx, Math.pow(negCosProgress, 0.84));
-    const waistX = Math.max(50 + targetMinNeckRx, 50 + waistOffsetX);
-
-    const lowerSpan = Math.max(3.5, floorY - joinY);
-    const waistY = clamp01(pinchT) < 0.01
-      ? joinY + lowerSpan * 0.42
-      : joinY + lowerSpan * lerp(0.42, 0.48, pinchT);
-
-    // Horizontal flare along bottom horizon scaled inversely with aspect so shoulder fillets match on mobile & desktop
-    const shoulderOffset = Math.min(48, lerp(29, 17, pinchT) / safeAspect);
+    const waistX = Math.max(
+      50 + targetMinNeckRx,
+      50 + lerp(sinJ * bulbRx, targetMinNeckRx, Math.pow(negCosProgress, 0.84))
+    );
     const shoulderX = 50 + Math.max(shoulderOffset, waistX - 50 + 6 / safeAspect);
 
-    // G1 tangent handle: strictly prevented from crossing waistX/centerline on any viewport width
+    // Pure monotonic single-arch bell flank (used while cosJ >= 0 so zero side bumps ever occur)
+    const txBell = Math.max(0, tx);
+    const tyBell = Math.max(0.5, ty);
+    const dyJF = Math.max(1.0, floorY - joinY);
+    const sBell = Math.min(
+      (dyJF * 0.44) / tyBell,
+      txBell > 1e-4 ? ((shoulderX - joinX) * 0.4) / txBell : 999
+    );
+    const bellP1: [number, number] = [joinX + txBell * sBell, joinY + tyBell * sBell];
+    const bellP2: [number, number] = [lerp(bellP1[0], shoulderX, 0.48), floorY];
+    const rightBellPts: Array<[number, number]> = [];
+    const flankSteps = 50;
+    for (let i = 1; i <= flankSteps; i++) {
+      rightBellPts.push(
+        evalCubicPt([joinX, joinY], bellP1, bellP2, [shoulderX, floorY], i / flankSteps)
+      );
+    }
+
+    // Pinching droplet flank (neck + shoulder, 50 points total to blend seamlessly past equator)
+    const lowerSpan = Math.max(3.5, floorY - joinY);
+    const waistY = joinY + lowerSpan * lerp(0.44, 0.48, pinchT);
     const dyJW = Math.max(0.8, waistY - joinY);
     const tFromY = (dyJW * 0.42) / Math.max(0.6, ty);
     let maxTForX = tFromY;
@@ -172,10 +184,10 @@ const computeBubbleBloomGeometry = (bloomT: number, aspect: number) => {
     }
     const tHandle = Math.min(tFromY, maxTForX);
 
-    const rightNeckPts: Array<[number, number]> = [];
+    const rightPinchPts: Array<[number, number]> = [];
     const neckSteps = 24;
     for (let i = 1; i <= neckSteps; i++) {
-      rightNeckPts.push(
+      rightPinchPts.push(
         evalCubicPt(
           [joinX, joinY],
           [joinX + tx * tHandle, joinY + ty * tHandle],
@@ -185,13 +197,11 @@ const computeBubbleBloomGeometry = (bloomT: number, aspect: number) => {
         )
       );
     }
-
     const dyWF = Math.max(2, floorY - waistY);
     const dxWS = Math.max(4, shoulderX - waistX);
-    const rightShoulderPts: Array<[number, number]> = [];
     const shoulderSteps = 26;
     for (let i = 1; i <= shoulderSteps; i++) {
-      rightShoulderPts.push(
+      rightPinchPts.push(
         evalCubicPt(
           [waistX, waistY],
           [waistX, waistY + dyWF * 0.56],
@@ -202,6 +212,13 @@ const computeBubbleBloomGeometry = (bloomT: number, aspect: number) => {
       );
     }
 
+    // Smoothly cross-fade from pure bell flank (cosJ >= 0) to droplet pinch past equator
+    const pinchMix = smoothstep(clamp01(-cosJ / 0.24));
+    const rightFlankPts: Array<[number, number]> = rightBellPts.map(([bx, by], idx) => {
+      const [px, py] = rightPinchPts[idx];
+      return [lerp(bx, px, pinchMix), lerp(by, py, pinchMix)];
+    });
+
     const domePts: Array<[number, number]> = [];
     const domeSteps = 64;
     for (let i = 0; i <= domeSteps; i++) {
@@ -209,11 +226,7 @@ const computeBubbleBloomGeometry = (bloomT: number, aspect: number) => {
       domePts.push([50 + Math.sin(phi) * bulbRx, bulbCy - Math.cos(phi) * bulbRy]);
     }
 
-    const leftShoulderPts = rightShoulderPts
-      .slice(0, -1)
-      .reverse()
-      .map(([px, py]): [number, number] => [100 - px, py]);
-    const leftNeckPts = rightNeckPts
+    const leftFlankPts = rightFlankPts
       .slice(0, -1)
       .reverse()
       .map(([px, py]): [number, number] => [100 - px, py]);
@@ -222,12 +235,9 @@ const computeBubbleBloomGeometry = (bloomT: number, aspect: number) => {
       [0, floorY],
       [lerp(0, 100 - shoulderX, 0.5), floorY],
       [100 - shoulderX, floorY],
-      ...leftShoulderPts,
-      [100 - waistX, waistY],
-      ...leftNeckPts,
+      ...leftFlankPts,
       ...domePts,
-      ...rightNeckPts,
-      ...rightShoulderPts,
+      ...rightFlankPts,
       [lerp(shoulderX, 100, 0.5), floorY],
       [100, floorY],
     ];

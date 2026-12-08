@@ -45,7 +45,7 @@ const generateLiquidMetaballCode = (opts: {
     .join(",\n");
 
   return `import { useState, useRef, useEffect, useId, useCallback } from "react";
-import { Home, ArrowRight, Sparkles, Film, Menu, X } from "lucide-react";
+import { Home, ArrowRight, Plus, Menu, X } from "lucide-react";
 
 export interface LiquidMetaballLinkItem {
   label: string;
@@ -122,9 +122,9 @@ export const LiquidMetaballNav = ({
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [spinTurns, setSpinTurns] = useState(0);
   const [reducedMotion, setReducedMotion] = useState(false);
-  const [promptText, setPromptText] = useState(PROMPT_PRESETS[0]);
-  const [aspectRatio, setAspectRatio] = useState<"16:9" | "9:16">("16:9");
-  const [renderedScene, setRenderedScene] = useState({ prompt: PROMPT_PRESETS[0], aspect: "16:9" as "16:9" | "9:16", presetIdx: 0 });
+  const [promptText, setPromptText] = useState("");
+  const [presetIndex, setPresetIndex] = useState(-1);
+  const [promptFeedback, setPromptFeedback] = useState<string | null>(null);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -161,11 +161,20 @@ export const LiquidMetaballNav = ({
     onNavigate?.(item.label, item.href);
   }, [onNavigate]);
 
+  const handleCyclePreset = () => {
+    const nextIdx = (presetIndex + 1) % PROMPT_PRESETS.length;
+    setPresetIndex(nextIdx);
+    setPromptText(PROMPT_PRESETS[nextIdx]);
+    setPromptFeedback(\`Preset \${nextIdx + 1} loaded — edit or press submit\`);
+  };
+
   const handlePromptSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const clean = promptText.trim() || PROMPT_PRESETS[0];
-    setRenderedScene((prev) => ({ prompt: clean, aspect: aspectRatio, presetIdx: (prev.presetIdx + 1) % 3 }));
-    onGeneratePrompt?.(clean, aspectRatio);
+    if (!promptText.trim()) setPromptText(clean);
+    const preview = clean.length > 54 ? \`\${clean.slice(0, 54)}...\` : clean;
+    setPromptFeedback(\`Queued in \${brandName} · "\${preview}"\`);
+    onGeneratePrompt?.(clean, "16:9");
   };
 
   const podSizePx = isMobile ? 46 : 52;
@@ -255,11 +264,11 @@ export const LiquidMetaballNav = ({
       </div>
 
       {isMobile && mobileMenuOpen && (
-        <div style={{ backgroundColor: barColor }} className="mt-2.5 w-[min(320px,calc(100%-16px))] rounded-2xl border border-white/10 shadow-2xl p-2.5 flex flex-col gap-1 z-50">
+        <div style={{ backgroundColor: barColor }} className="absolute top-full left-1/2 -translate-x-1/2 mt-3 w-[min(320px,calc(100%-8px))] rounded-2xl border border-white/10 shadow-2xl p-2.5 flex flex-col gap-1 z-50">
           {links.map((item, idx) => {
             const isActive = idx === activeIndex;
             return (
-              <button key={item.label} type="button" onClick={() => handleLinkClick(idx, item)} style={{ backgroundColor: isActive ? "#FFFFFF" : "transparent", color: isActive ? "#161514" : "#F5F2EE" }} className="w-full min-h-[42px] px-3.5 rounded-xl text-[13.5px] font-medium flex items-center justify-between text-left hover:bg-white/10">
+              <button key={item.label} type="button" onClick={() => handleLinkClick(idx, item)} style={{ backgroundColor: isActive ? "#FFFFFF" : "transparent", color: isActive ? "#161514" : "#F5F2EE" }} className="w-full min-h-[42px] px-3.5 rounded-xl text-[13.5px] font-medium flex items-center text-left hover:bg-white/10">
                 <span className="inline-flex items-center gap-2">{item.hasHomeIcon && <Home className="w-3.5 h-3.5" />}{item.label}</span>
               </button>
             );
@@ -278,38 +287,27 @@ export const LiquidMetaballNav = ({
   }
 
   return (
-    <section ref={containerRef} style={{ backgroundColor: canvasColor, fontFamily: "'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" }} className={\`relative w-full overflow-hidden rounded-2xl \${isMobile ? "min-h-[660px] px-4 pt-5 pb-7" : "min-h-[630px] px-6 sm:px-10 pt-6 pb-10"} flex flex-col justify-between text-[#1A1411] \${className}\`}>
+    <section ref={containerRef} style={{ backgroundColor: canvasColor, fontFamily: "'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" }} className={\`relative w-full overflow-hidden rounded-2xl \${isMobile ? "min-h-[600px] px-4 pt-5 pb-8" : "min-h-[590px] px-6 sm:px-10 pt-6 pb-12"} flex flex-col justify-between text-[#1A1411] \${className}\`}>
       <header className="relative z-40 w-full">{metaballHeader}</header>
-      <div className="relative z-10 flex-1 flex flex-col items-center justify-center text-center max-w-[760px] mx-auto w-full pt-8 pb-4">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#786F68] mb-3">{brandName} · Generative Video Workspace</p>
-        <h1 className={\`\${isMobile ? "text-[32px] leading-[1.06]" : "text-[44px] sm:text-[52px] leading-[1.03]"} font-bold tracking-[-0.035em] [text-wrap:balance]\`}>{heroTitle}</h1>
-        <p className="mt-3.5 text-[#5E5751] text-[15px] max-w-[560px] leading-[1.58]">{heroDescription}</p>
-        <form onSubmit={handlePromptSubmit} className="mt-7 w-full max-w-[660px] rounded-2xl bg-white border border-[#DED8D1] shadow-md p-2.5 text-left">
-          <div className="flex flex-col sm:flex-row sm:items-center gap-2">
-            <div className="flex-1 flex items-center gap-2.5 px-2.5 py-1.5 min-w-0">
-              <Sparkles className="w-4 h-4 text-[#9C6500] shrink-0" />
-              <input type="text" value={promptText} onChange={(e) => setPromptText(e.target.value)} placeholder={promptPlaceholder} aria-label="AI video prompt" className="w-full bg-transparent text-[13.5px] focus:outline-none" />
-            </div>
-            <div className="flex items-center justify-between sm:justify-end gap-2">
-              <div className="inline-flex rounded-xl bg-[#F4F0EC] p-0.5 text-[11px] font-medium">
-                {(["16:9", "9:16"] as const).map((r) => (
-                  <button key={r} type="button" onClick={() => setAspectRatio(r)} className={\`px-2.5 py-1 rounded-lg \${aspectRatio === r ? "bg-white text-[#1A1411] shadow-sm font-semibold" : "text-[#6D655E]"}\`}>{r}</button>
-                ))}
-              </div>
-              <button type="submit" style={{ backgroundColor: accentColor, color: accentInkColor }} className="min-h-[38px] px-4 py-1.5 rounded-xl text-[12px] font-semibold inline-flex items-center gap-1.5 cursor-pointer">
-                <Film className="w-3.5 h-3.5" />{generateButtonLabel}
-              </button>
-            </div>
-          </div>
-          <div className="mt-2.5 pt-2.5 border-t border-[#EFEAE4] flex flex-wrap items-center justify-between gap-2 px-1.5">
-            <div className="flex flex-wrap items-center gap-1.5">
-              {PROMPT_PRESETS.map((preset, pIdx) => (
-                <button key={pIdx} type="button" onClick={() => { setPromptText(preset); setRenderedScene({ prompt: preset, aspect: aspectRatio, presetIdx: pIdx }); }} className="text-[11px] text-[#6D655E] px-2 py-0.5 rounded-md bg-[#F7F4F0] hover:bg-[#EDE7DF] truncate max-w-[180px]">Scene {pIdx + 1}: {preset.split(",")[0]}</button>
-              ))}
-            </div>
-            <span className="text-[11px] font-mono tabular-nums text-[#837A72]">{renderedScene.aspect} · Shot {renderedScene.presetIdx + 1}</span>
-          </div>
+      {isMobile && mobileMenuOpen && (
+        <div onClick={() => setMobileMenuOpen(false)} aria-hidden="true" className="absolute inset-0 z-30 bg-[#F4F0EC]/45 backdrop-blur-md transition-opacity duration-200" />
+      )}
+      <div className={\`relative z-10 flex-1 flex flex-col items-center justify-center text-center max-w-[740px] mx-auto w-full pt-8 pb-6 transition-all duration-200 \${isMobile && mobileMenuOpen ? "blur-[4px] opacity-55 pointer-events-none select-none" : ""}\`}>
+        <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#786F68] mb-3.5">{brandName} · Generative Video Workspace</p>
+        <h1 className={\`\${isMobile ? "text-[33px] leading-[1.06]" : "text-[46px] sm:text-[54px] leading-[1.03]"} font-bold tracking-[-0.035em] [text-wrap:balance]\`}>{heroTitle}</h1>
+        <p className="mt-4 text-[#5E5751] text-[15px] max-w-[540px] leading-[1.6]">{heroDescription}</p>
+        <form onSubmit={handlePromptSubmit} className="mt-8 sm:mt-9 w-full max-w-[660px] rounded-[20px] bg-white border border-[#E5DFD8] shadow-[0_14px_34px_-12px_rgba(26,20,17,0.10)] p-1.5 sm:p-2 flex items-center gap-2 sm:gap-3">
+          <button type="button" onClick={handleCyclePreset} aria-label="Insert preset prompt" className="w-10 h-10 rounded-[13px] border border-[#EBE6DF] bg-white hover:bg-[#FAF7F3] text-[#6E665F] hover:text-[#1A1411] flex items-center justify-center shrink-0 transition-colors cursor-pointer">
+            <Plus className="w-4 h-4 stroke-[2]" />
+          </button>
+          <input type="text" value={promptText} onChange={(e) => { setPromptText(e.target.value); if (promptFeedback) setPromptFeedback(null); }} placeholder={promptPlaceholder} aria-label="Start prompting your creation" className="flex-1 min-w-0 bg-transparent text-[14px] sm:text-[15px] text-[#1A1411] placeholder:text-[#8E867E] focus:outline-none px-1" />
+          <button type="submit" aria-label={generateButtonLabel || "Submit prompt"} style={promptText.trim() ? { backgroundColor: accentColor, color: accentInkColor } : undefined} className={\`w-10 h-10 rounded-[13px] flex items-center justify-center shrink-0 transition-all cursor-pointer \${promptText.trim() ? "hover:brightness-105" : "bg-[#F8F6F3] hover:bg-[#EFEAE3] text-[#7D756E] hover:text-[#1A1411]"}\`}>
+            <ArrowRight className="w-4 h-4 stroke-[2]" />
+          </button>
         </form>
+        <div className="mt-3 min-h-[20px] flex items-center justify-center">
+          {promptFeedback && <p className="text-[12px] font-medium text-[#5E5751] truncate max-w-[640px]">{promptFeedback}</p>}
+        </div>
       </div>
     </section>
   );
@@ -323,8 +321,8 @@ const propsData = [
   { name: "ctaLabel", type: "string", default: '"Start creating"', description: "Label inside the Warm Amber primary action capsule beside the arrow circle" },
   { name: "heroTitle", type: "string", default: '"Direct cinema..."', description: "Primary display headline over the warm linen #F4F0EC studio canvas" },
   { name: "heroDescription", type: "string", default: '"Turn concise script ideas..."', description: "Descriptive subcopy introducing the AI video generation prompt bar" },
-  { name: "promptPlaceholder", type: "string", default: '"Describe your scene..."', description: "Input placeholder inside the interactive prompt composer bar" },
-  { name: "generateButtonLabel", type: "string", default: '"Generate clip"', description: "Submit button label inside the prompt composer toolbar" },
+  { name: "promptPlaceholder", type: "string", default: '"Start prompting your creation"', description: "Input placeholder inside the clean minimal white prompt bar" },
+  { name: "generateButtonLabel", type: "string", default: '"Generate clip"', description: "Accessible label for the right submit arrow action" },
   { name: "canvasColor", type: "string", default: '"#F4F0EC"', description: "Warm architectural linen canvas background behind the floating bar and hero" },
   { name: "barColor", type: "string", default: '"#1A1918"', description: "Deep charcoal espresso color of the SVG-bridged metaball pods" },
   { name: "accentColor", type: "string", default: '"#FF9E00"', description: "Warm Amber accent fill for the primary navbar CTA and prompt submit action" },
@@ -333,7 +331,7 @@ const propsData = [
 ];
 
 const OVERVIEW_COMPATIBILITY = {
-  packages: "lucide-react for Home, ArrowRight, Sparkles, Film, Menu, and X icons; zero external animation libraries.",
+  packages: "lucide-react for Home, ArrowRight, Plus, Menu, and X icons; zero external animation libraries.",
   tailwind: "Works out of the box with Tailwind CSS v3.4+ and v4 utility classes.",
   fontsAndAliases: "Load Plus Jakarta Sans (Google Fonts). Standalone TSX file with zero workspace path-alias imports required.",
   frameworks: "Built for React 18/19 + TypeScript. The dual-layer SVG feGaussianBlur + feColorMatrix gooey bridge adapts cleanly to Next.js or Vue 3.",
@@ -378,7 +376,7 @@ const LiquidMetaballNavPage = () => {
   const [heroDescription, setHeroDescription] = useState(
     "Turn concise script ideas into smooth AI video sequences with camera choreography, temporal lighting continuity, and instant storyboard previews."
   );
-  const [promptPlaceholder, setPromptPlaceholder] = useState("Describe your scene, camera move, and lighting...");
+  const [promptPlaceholder, setPromptPlaceholder] = useState("Start prompting your creation");
   const [generateButtonLabel, setGenerateButtonLabel] = useState("Generate clip");
   const [canvasColor, setCanvasColor] = useState("#F4F0EC");
   const [barColor, setBarColor] = useState("#1A1918");
@@ -423,7 +421,7 @@ const LiquidMetaballNavPage = () => {
     setHeroDescription(
       "Turn concise script ideas into smooth AI video sequences with camera choreography, temporal lighting continuity, and instant storyboard previews."
     );
-    setPromptPlaceholder("Describe your scene, camera move, and lighting...");
+    setPromptPlaceholder("Start prompting your creation");
     setGenerateButtonLabel("Generate clip");
     setCanvasColor("#F4F0EC");
     setBarColor("#1A1918");

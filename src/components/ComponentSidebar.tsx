@@ -154,6 +154,7 @@ const categories: Category[] = [
     items: [
       { name: "Audience Deck Showcase", path: "/sections/audience-deck-showcase" },
       { name: "Liquid Rise Footer", path: "/sections/liquid-rise-footer" },
+      { name: "Dot Matrix Wave Footer", path: "/sections/dot-matrix-wave-footer" },
       { name: "Liquid Glass Testimonials", path: "/sections/liquid-glass-testimonials" },
       { name: "Liquid Toolkit Scroller", path: "/sections/liquid-toolkit-scroller" },
     ],

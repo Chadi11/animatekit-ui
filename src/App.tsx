@@ -110,6 +110,7 @@ const CircleMorphButtonPage = lazy(() => import("./pages/CircleMorphButtonPage")
 const LiquidDomeButtonPage = lazy(() => import("./pages/LiquidDomeButtonPage"));
 const CircleFloodButtonPage = lazy(() => import("./pages/CircleFloodButtonPage"));
 const LiquidRiseFooterPage = lazy(() => import("./pages/LiquidRiseFooterPage"));
+const DotMatrixWaveFooterPage = lazy(() => import("./pages/DotMatrixWaveFooterPage"));
 const LiquidGlassTestimonialsPage = lazy(() => import("./pages/LiquidGlassTestimonialsPage"));
 const LiquidToolkitScrollerPage = lazy(() => import("./pages/LiquidToolkitScrollerPage"));
 const ClipsoMorphPreloaderPage = lazy(() => import("./pages/ClipsoMorphPreloaderPage"));
@@ -241,6 +242,7 @@ const App = () => (
             <Route path="/interactive/audience-deck-showcase" element={<Navigate to="/sections/audience-deck-showcase" replace />} />
             <Route path="/sections/audience-deck-showcase" element={<AudienceDeckShowcasePage />} />
             <Route path="/sections/liquid-rise-footer" element={<LiquidRiseFooterPage />} />
+            <Route path="/sections/dot-matrix-wave-footer" element={<DotMatrixWaveFooterPage />} />
             <Route path="/sections/liquid-glass-testimonials" element={<LiquidGlassTestimonialsPage />} />
             <Route path="/sections/liquid-toolkit-scroller" element={<LiquidToolkitScrollerPage />} />
             <Route path="/sections/scroll-morph-faq" element={<Navigate to="/section-transitions/scroll-morph-faq" replace />} />

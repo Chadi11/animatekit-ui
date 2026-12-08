@@ -288,6 +288,18 @@ export const PRO_COMPONENTS: ProComponentMeta[] = [
     highlights: ["Scroll-triggered PRO UI rise", "Fluffy stretch & squash bounce", "Continuous SVG ribbon"],
   },
   {
+    id: "dot-matrix-wave-footer",
+    name: "Dot Matrix Wave Footer",
+    category: "Sections",
+    path: "/sections/dot-matrix-wave-footer",
+    tier: "pro",
+    unlockedForFree: true,
+    tagline: "Obsidian black & #F4F0EC gridded footer with ocean-ripple Warm Amber dot typography",
+    description:
+      "Black editorial studio footer with #F4F0EC architectural grid lines, Liquid Rise Footer studio copy, and an interactive full-width dot-matrix wordmark displaced by smooth ocean ripples and Warm Amber wave light.",
+    highlights: ["Ocean-ripple dot physics", "#FF9E00 wave light glow", "#F4F0EC black hairline grid"],
+  },
+  {
     id: "liquid-glass-testimonials",
     name: "Liquid Glass Testimonials",
     category: "Sections",

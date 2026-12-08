@@ -24,6 +24,7 @@ import LiquidMetaballNav from "@/components/animations/LiquidMetaballNav";
 import LiquidDomeButton from "@/components/animations/LiquidDomeButton";
 import CircleFloodButton from "@/components/animations/CircleFloodButton";
 import LiquidRiseFooter from "@/components/animations/LiquidRiseFooter";
+import DotMatrixWaveFooter from "@/components/animations/DotMatrixWaveFooter";
 import LiquidGlassTestimonials from "@/components/animations/LiquidGlassTestimonials";
 import LiquidToolkitScroller from "@/components/animations/LiquidToolkitScroller";
 import ClipsoMorphPreloader from "@/components/animations/ClipsoMorphPreloader";
@@ -265,6 +266,14 @@ const ProComponentsPage = () => {
       return (
         <div className="w-full overflow-hidden rounded-xl border border-border bg-white">
           <LiquidRiseFooter />
+        </div>
+      );
+    }
+
+    if (id === "dot-matrix-wave-footer") {
+      return (
+        <div className="w-full overflow-hidden rounded-xl border border-border bg-[#0A0A0B]">
+          <DotMatrixWaveFooter showScrollLeadIn={false} />
         </div>
       );
     }
