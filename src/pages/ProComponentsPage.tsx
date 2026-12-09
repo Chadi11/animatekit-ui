@@ -41,6 +41,18 @@ import KineticPortraitDock from "@/components/animations/KineticPortraitDock";
 import SwipePeekDeck from "@/components/animations/SwipePeekDeck";
 import ClipPathScrollReveal from "@/components/animations/ClipPathScrollReveal";
 import StackedClipReveal from "@/components/animations/StackedClipReveal";
+import CurvedCardWheel from "@/components/animations/CurvedCardWheel";
+import FocusBlurCarousel from "@/components/animations/FocusBlurCarousel";
+import ZigzagFlipCards from "@/components/animations/ZigzagFlipCards";
+import AlternatingStackReveal from "@/components/animations/AlternatingStackReveal";
+import ScrollTimelineSteps from "@/components/animations/ScrollTimelineSteps";
+import WindingScrollPath from "@/components/animations/WindingScrollPath";
+import ElasticStepList from "@/components/animations/ElasticStepList";
+import ElasticCurtainPreloader from "@/components/animations/ElasticCurtainPreloader";
+import ArcWavePreloader from "@/components/animations/ArcWavePreloader";
+import DualWipeText from "@/components/animations/DualWipeText";
+import CurveTraceSteps from "@/components/animations/CurveTraceSteps";
+import StackedSectionDeck from "@/components/animations/StackedSectionDeck";
 import botanicalBackdropImg from "@/assets/images/botanical_glass_backdrop_1796471739017.jpg";
 
 const ProComponentsPage = () => {
@@ -413,6 +425,102 @@ const ProComponentsPage = () => {
       return (
         <div className="w-full overflow-hidden rounded-xl border border-border bg-[#F4F0EC]">
           <StackedClipReveal />
+        </div>
+      );
+    }
+
+    if (id === "curved-card-wheel") {
+      return (
+        <div className="w-full overflow-hidden rounded-xl border border-border bg-white">
+          <CurvedCardWheel />
+        </div>
+      );
+    }
+
+    if (id === "focus-blur-carousel") {
+      return (
+        <div className="w-full overflow-hidden rounded-xl border border-border bg-[#0D0D0F]">
+          <FocusBlurCarousel />
+        </div>
+      );
+    }
+
+    if (id === "zigzag-flip-cards") {
+      return (
+        <div className="w-full overflow-hidden rounded-xl border border-border bg-[#09090B]">
+          <ZigzagFlipCards />
+        </div>
+      );
+    }
+
+    if (id === "alternating-stack-reveal") {
+      return (
+        <div className="w-full overflow-hidden rounded-xl border border-border bg-[#09090B]">
+          <AlternatingStackReveal />
+        </div>
+      );
+    }
+
+    if (id === "scroll-timeline-steps") {
+      return (
+        <div className="w-full overflow-hidden rounded-xl border border-border bg-[#F4F4F2]">
+          <ScrollTimelineSteps />
+        </div>
+      );
+    }
+
+    if (id === "winding-scroll-path") {
+      return (
+        <div className="w-full overflow-hidden rounded-xl border border-border bg-[#F4F4F2]">
+          <WindingScrollPath />
+        </div>
+      );
+    }
+
+    if (id === "elastic-step-list") {
+      return (
+        <div className="w-full overflow-hidden rounded-xl border border-border bg-[#F4F0EC]">
+          <ElasticStepList />
+        </div>
+      );
+    }
+
+    if (id === "elastic-curtain-preloader") {
+      return (
+        <div className="w-full overflow-hidden rounded-xl border border-border bg-[#F4F0EC]">
+          <ElasticCurtainPreloader contained />
+        </div>
+      );
+    }
+
+    if (id === "arc-wave-preloader") {
+      return (
+        <div className="w-full overflow-hidden rounded-xl border border-border bg-[#EFEBE6]">
+          <ArcWavePreloader contained />
+        </div>
+      );
+    }
+
+    if (id === "dual-wipe-text") {
+      return (
+        <div className="w-full overflow-hidden rounded-xl border border-border bg-[#F4F0EC]">
+          <DualWipeText />
+        </div>
+      );
+    }
+
+    if (id === "curve-trace-steps") {
+      return (
+        <div className="w-full overflow-hidden rounded-xl border border-border bg-[#09090B]">
+          <CurveTraceSteps />
+        </div>
+      );
+    }
+
+    if (id === "stacked-section-deck") {
+      return (
+        <div className="w-full overflow-hidden rounded-xl border border-border bg-[#09090B]">
+          <StackedSectionDeck />
         </div>
       );
     }

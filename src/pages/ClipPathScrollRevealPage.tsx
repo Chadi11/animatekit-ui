@@ -203,8 +203,8 @@ export const ClipPathScrollReveal = ({
 
         <div className={\`relative max-w-[820px] w-full \${isMobile ? "h-[310px]" : "h-[410px]"} mx-auto\`}>
           {items.map((item, idx) => (
-            <div key={item.id} ref={(el) => { outerRefs.current[idx] = el; }} style={{ backfaceVisibility: "hidden", willChange: "transform, opacity" }} className="absolute inset-0 shadow-2xl">
-              <div ref={(el) => { clipRefs.current[idx] = el; }} style={{ willChange: "clip-path", backfaceVisibility: "hidden" }} className="relative w-full h-full overflow-hidden bg-black/35">
+            <div key={item.id} ref={(el) => { outerRefs.current[idx] = el; }} style={{ backfaceVisibility: "hidden", willChange: "transform, opacity" }} className="absolute inset-0">
+              <div ref={(el) => { clipRefs.current[idx] = el; }} style={{ willChange: "clip-path", backfaceVisibility: "hidden" }} className="relative w-full h-full">
                 <img src={item.image} alt={item.title} className="w-full h-full object-cover" />
                 <div ref={(el) => { dimRefs.current[idx] = el; }} className="pointer-events-none absolute inset-0 bg-black" />
               </div>

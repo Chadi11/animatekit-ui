@@ -67,6 +67,7 @@ const RotatingTextPage = lazy(() => import("./pages/RotatingTextPage"));
 const RotatingText2Page = lazy(() => import("./pages/RotatingText2Page"));
 const RollingTextPage = lazy(() => import("./pages/RollingTextPage"));
 const HighlightTextPage = lazy(() => import("./pages/HighlightTextPage"));
+const DualWipeTextPage = lazy(() => import("./pages/DualWipeTextPage"));
 const HighlightTextDrawPage = lazy(() => import("./pages/HighlightTextDrawPage"));
 const UnderlineDrawPage = lazy(() => import("./pages/UnderlineDrawPage"));
 const CircleDrawPage = lazy(() => import("./pages/CircleDrawPage"));
@@ -132,6 +133,8 @@ const KineticPortraitDockPage = lazy(() => import("./pages/KineticPortraitDockPa
 const SwipePeekDeckPage = lazy(() => import("./pages/SwipePeekDeckPage"));
 const ClipPathScrollRevealPage = lazy(() => import("./pages/ClipPathScrollRevealPage"));
 const StackedClipRevealPage = lazy(() => import("./pages/StackedClipRevealPage"));
+const CurvedCardWheelPage = lazy(() => import("./pages/CurvedCardWheelPage"));
+const FocusBlurCarouselPage = lazy(() => import("./pages/FocusBlurCarouselPage"));
 const AudienceDeckShowcasePage = lazy(() => import("./pages/AudienceDeckShowcasePage"));
 const MegaMenuNavbarPage = lazy(() => import("./pages/MegaMenuNavbarPage"));
 const MorphingNavigationPage = lazy(() => import("./pages/MorphingNavigationPage"));
@@ -156,7 +159,16 @@ const LiquidRiseFooterPage = lazy(() => import("./pages/LiquidRiseFooterPage"));
 const DotMatrixWaveFooterPage = lazy(() => import("./pages/DotMatrixWaveFooterPage"));
 const LiquidGlassTestimonialsPage = lazy(() => import("./pages/LiquidGlassTestimonialsPage"));
 const LiquidToolkitScrollerPage = lazy(() => import("./pages/LiquidToolkitScrollerPage"));
+const ZigzagFlipCardsPage = lazy(() => import("./pages/ZigzagFlipCardsPage"));
+const AlternatingStackRevealPage = lazy(() => import("./pages/AlternatingStackRevealPage"));
+const ScrollTimelineStepsPage = lazy(() => import("./pages/ScrollTimelineStepsPage"));
+const WindingScrollPathPage = lazy(() => import("./pages/WindingScrollPathPage"));
+const ElasticStepListPage = lazy(() => import("./pages/ElasticStepListPage"));
+const CurveTraceStepsPage = lazy(() => import("./pages/CurveTraceStepsPage"));
+const StackedSectionDeckPage = lazy(() => import("./pages/StackedSectionDeckPage"));
 const ClipsoMorphPreloaderPage = lazy(() => import("./pages/ClipsoMorphPreloaderPage"));
+const ElasticCurtainPreloaderPage = lazy(() => import("./pages/ElasticCurtainPreloaderPage"));
+const ArcWavePreloaderPage = lazy(() => import("./pages/ArcWavePreloaderPage"));
 const ScrollMorphFaqPage = lazy(() => import("./pages/ScrollMorphFaqPage"));
 const LiquidWaveTransitionPage = lazy(() => import("./pages/LiquidWaveTransitionPage"));
 const DarkObsidianWaveTransitionPage = lazy(() => import("./pages/DarkObsidianWaveTransitionPage"));
@@ -253,6 +265,7 @@ const App = () => (
             <Route path="/text-animations/rotating-text-2" element={<RotatingText2Page />} />
             <Route path="/text-animations/rolling-text" element={<RollingTextPage />} />
             <Route path="/text-animations/highlight-text" element={<HighlightTextPage />} />
+            <Route path="/text-animations/dual-wipe-text" element={<DualWipeTextPage />} />
             <Route path="/text-animations/highlight-text-draw" element={<HighlightTextDrawPage />} />
             <Route path="/text-animations/underline-draw" element={<UnderlineDrawPage />} />
             <Route path="/text-animations/circle-draw" element={<CircleDrawPage />} />
@@ -284,6 +297,8 @@ const App = () => (
             <Route path="/preloaders/preloader-7" element={<Preloader7Page />} />
             <Route path="/preloaders/preloader-8" element={<Preloader8Page />} />
             <Route path="/preloaders/split-portal-reveal" element={<ClipsoMorphPreloaderPage />} />
+            <Route path="/preloaders/elastic-curtain-preloader" element={<ElasticCurtainPreloaderPage />} />
+            <Route path="/preloaders/arc-wave-preloader" element={<ArcWavePreloaderPage />} />
             <Route path="/preloaders/clipso-morph" element={<Navigate to="/preloaders/split-portal-reveal" replace />} />
             <Route path="/loaders/loader-1" element={<Loader1Page />} />
             <Route path="/loaders/loader-2" element={<Loader2Page />} />
@@ -332,12 +347,21 @@ const App = () => (
             <Route path="/interactive/swipe-peek-deck" element={<SwipePeekDeckPage />} />
             <Route path="/interactive/clip-path-scroll-reveal" element={<ClipPathScrollRevealPage />} />
             <Route path="/interactive/stacked-clip-reveal" element={<StackedClipRevealPage />} />
+            <Route path="/interactive/curved-card-wheel" element={<CurvedCardWheelPage />} />
+            <Route path="/interactive/focus-blur-carousel" element={<FocusBlurCarouselPage />} />
             <Route path="/interactive/audience-deck-showcase" element={<Navigate to="/sections/audience-deck-showcase" replace />} />
             <Route path="/sections/audience-deck-showcase" element={<AudienceDeckShowcasePage />} />
             <Route path="/sections/liquid-rise-footer" element={<LiquidRiseFooterPage />} />
             <Route path="/sections/dot-matrix-wave-footer" element={<DotMatrixWaveFooterPage />} />
             <Route path="/sections/liquid-glass-testimonials" element={<LiquidGlassTestimonialsPage />} />
             <Route path="/sections/liquid-toolkit-scroller" element={<LiquidToolkitScrollerPage />} />
+            <Route path="/sections/zigzag-flip-cards" element={<ZigzagFlipCardsPage />} />
+            <Route path="/sections/alternating-stack-reveal" element={<AlternatingStackRevealPage />} />
+            <Route path="/sections/scroll-timeline-steps" element={<ScrollTimelineStepsPage />} />
+            <Route path="/sections/winding-scroll-path" element={<WindingScrollPathPage />} />
+            <Route path="/sections/elastic-step-list" element={<ElasticStepListPage />} />
+            <Route path="/sections/curve-trace-steps" element={<CurveTraceStepsPage />} />
+            <Route path="/sections/stacked-section-deck" element={<StackedSectionDeckPage />} />
             <Route path="/sections/scroll-morph-faq" element={<Navigate to="/section-transitions/scroll-morph-faq" replace />} />
             <Route path="/section-transitions/scroll-morph-faq" element={<ScrollMorphFaqPage />} />
             <Route path="/section-transitions/liquid-bubble-bloom" element={<LiquidWaveTransitionPage />} />

@@ -378,7 +378,7 @@ const ClipPathScrollReveal = ({
               transformOrigin: "center center",
               willChange: "transform, opacity",
             }}
-            className="absolute inset-0 shadow-2xl"
+            className="absolute inset-0"
           >
             <div
               ref={(el) => {
@@ -388,7 +388,7 @@ const ClipPathScrollReveal = ({
                 willChange: "clip-path",
                 backfaceVisibility: "hidden",
               }}
-              className="relative w-full h-full overflow-hidden bg-black/35"
+              className="relative w-full h-full"
             >
               <img
                 src={item.image}

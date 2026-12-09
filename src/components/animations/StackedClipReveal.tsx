@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from "react";
+import { ArrowDown, ArrowUp } from "lucide-react";
 
 import lookbookOneImg from "@/assets/images/minimal_lookbook_one_1796492047544.jpg";
 import lookbookTwoImg from "@/assets/images/minimal_lookbook_two_1796492046059.jpg";
@@ -18,6 +19,8 @@ export interface StackedClipRevealProps {
   recedeScale?: number;
   cardRadius?: number;
   runwayHeight?: number;
+  swipeDownText?: string;
+  swipeUpText?: string;
   useViewportScroll?: boolean;
   forceMobile?: boolean;
   className?: string;
@@ -42,10 +45,8 @@ const computeStackedFrame = (
   recedeScale: number,
   cardRadius: number
 ) => {
-  // delta < 0: incoming front card gradually unmasking from bottom upward over previous receding card
-  // delta == 0: centered full unclipped card
-  // delta > 0: completed card smoothly moving backward behind incoming card
-  if (delta < -0.96 || delta > 1.05) {
+  // Starts completely invisible at delta <= -0.96 so stage begins pure #F4F0EC before Image 1 emerges
+  if (delta <= -0.96 || delta > 1.05) {
     return {
       visible: false,
       clipPath: `inset(100% 0% 0% 0% round ${cardRadius}px)`,
@@ -58,7 +59,7 @@ const computeStackedFrame = (
   }
 
   if (delta <= 0) {
-    const enterT = smoothstep(clamp01(1 + delta / 0.94));
+    const enterT = smoothstep(clamp01((delta + 0.96) / 0.96));
     const topClipPct = (1 - enterT) * 100;
     const translateY = (1 - enterT) * 44;
     const scale = 0.96 + 0.04 * enterT;
@@ -74,11 +75,11 @@ const computeStackedFrame = (
     };
   }
 
-  // delta > 0: card recedes gracefully behind while next card wipes smoothly upward in front
+  // delta > 0: card smoothly recedes behind while next card wipes smoothly upward in front
   const exitT = smoothstep(clamp01(delta / 0.92));
   const scale = 1 - (1 - recedeScale) * exitT;
   const translateY = -46 * exitT;
-  const dimOpacity = 0.22 * exitT;
+  const dimOpacity = 0.2 * exitT;
   const opacity = 1 - smoothstep(clamp01((delta - 0.65) / 0.36));
 
   return {
@@ -96,8 +97,10 @@ const StackedClipReveal = ({
   items = DEFAULT_STACKED_CLIP_ITEMS,
   bgColor = "#F4F0EC",
   recedeScale = 0.8,
-  cardRadius = 0,
+  cardRadius = 32,
   runwayHeight = 2500,
+  swipeDownText = "Swipe down",
+  swipeUpText = "Swipe up",
   useViewportScroll = false,
   forceMobile = false,
   className = "",
@@ -117,7 +120,7 @@ const StackedClipReveal = ({
   const smoothRef = useRef(0);
 
   const count = items.length;
-  const startOffset = -0.32;
+  const startOffset = -0.96; // Completely empty canvas on entering reveal stage
   const endOffset = Math.max(0, count - 1);
 
   const applyStackedVisuals = useCallback(
@@ -246,6 +249,7 @@ const StackedClipReveal = ({
   const frameWidthPx = isMobile ? Math.min(300, Math.round(stageWidth * 0.82)) : 430;
   const frameHeightPx = isMobile ? frameWidthPx : 430;
 
+  // Borderless mask directly onto section background (zero box-shadow / wrapper rectangle outside clip-path)
   const stageContent = (
     <div
       ref={stageRef}
@@ -272,7 +276,7 @@ const StackedClipReveal = ({
               transformOrigin: "center top",
               willChange: "transform, opacity",
             }}
-            className="absolute inset-0 shadow-[0_24px_48px_-14px_rgba(32,16,8,0.22)]"
+            className="absolute inset-0"
           >
             <div
               ref={(el) => {
@@ -282,7 +286,7 @@ const StackedClipReveal = ({
                 willChange: "clip-path",
                 backfaceVisibility: "hidden",
               }}
-              className="relative w-full h-full overflow-hidden bg-neutral-900"
+              className="relative w-full h-full"
             >
               <img
                 src={item.image}
@@ -305,14 +309,46 @@ const StackedClipReveal = ({
     </div>
   );
 
+  const swipeDownSection = (
+    <div
+      style={{ backgroundColor: bgColor }}
+      className={`w-full ${
+        useViewportScroll ? "h-[72vh]" : "h-[440px] sm:h-[490px]"
+      } flex flex-col items-center justify-center gap-3 select-none`}
+    >
+      <span className="font-mono text-xs uppercase tracking-[0.22em] text-[#38190B]/70">
+        {swipeDownText}
+      </span>
+      <ArrowDown className="w-4 h-4 text-[#38190B]/55 animate-bounce" />
+    </div>
+  );
+
+  const swipeUpSection = (
+    <div
+      style={{ backgroundColor: bgColor }}
+      className={`w-full ${
+        useViewportScroll ? "h-[72vh]" : "h-[440px] sm:h-[490px]"
+      } flex flex-col items-center justify-center gap-3 select-none`}
+    >
+      <ArrowUp className="w-4 h-4 text-[#38190B]/55" />
+      <span className="font-mono text-xs uppercase tracking-[0.22em] text-[#38190B]/70">
+        {swipeUpText}
+      </span>
+    </div>
+  );
+
   if (useViewportScroll) {
     return (
-      <div
-        ref={runwayRef}
-        style={{ height: `${runwayHeight}px`, backgroundColor: bgColor }}
-        className={`relative w-full ${className}`}
-      >
-        {stageContent}
+      <div style={{ backgroundColor: bgColor }} className={`w-full ${className}`}>
+        {swipeDownSection}
+        <div
+          ref={runwayRef}
+          style={{ height: `${runwayHeight}px`, backgroundColor: bgColor }}
+          className="relative w-full"
+        >
+          {stageContent}
+        </div>
+        {swipeUpSection}
       </div>
     );
   }
@@ -323,6 +359,7 @@ const StackedClipReveal = ({
       style={{ backgroundColor: bgColor }}
       className={`relative w-full h-[560px] sm:h-[620px] overflow-y-auto rounded-2xl border border-black/10 ${className}`}
     >
+      {swipeDownSection}
       <div
         ref={runwayRef}
         style={{ height: `${runwayHeight}px`, backgroundColor: bgColor }}
@@ -330,6 +367,7 @@ const StackedClipReveal = ({
       >
         {stageContent}
       </div>
+      {swipeUpSection}
     </div>
   );
 };

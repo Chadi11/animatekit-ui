@@ -47,6 +47,7 @@ const categories: Category[] = [
       { name: "Sparkles Text", path: "/text-animations/sparkles-text" },
       { name: "Sparkles Text 2", path: "/text-animations/sparkles-text-2" },
       { name: "Sparkles Text 3", path: "/text-animations/sparkles-text-3" },
+      { name: "Dual Wipe Text", path: "/text-animations/dual-wipe-text" },
     ],
   },
   {
@@ -85,6 +86,8 @@ const categories: Category[] = [
       { name: "Preloader 7", path: "/preloaders/preloader-7" },
       { name: "Preloader 8", path: "/preloaders/preloader-8" },
       { name: "Split Portal Reveal", path: "/preloaders/split-portal-reveal" },
+      { name: "Elastic Curtain Preloader", path: "/preloaders/elastic-curtain-preloader" },
+      { name: "Arc Wave Preloader", path: "/preloaders/arc-wave-preloader" },
     ],
   },
   {
@@ -150,6 +153,8 @@ const categories: Category[] = [
       { name: "Swipe Peek Deck", path: "/interactive/swipe-peek-deck" },
       { name: "Clip Path Scroll Reveal", path: "/interactive/clip-path-scroll-reveal" },
       { name: "Stacked Clip Reveal", path: "/interactive/stacked-clip-reveal" },
+      { name: "Curved Card Wheel", path: "/interactive/curved-card-wheel" },
+      { name: "Focus Blur Carousel", path: "/interactive/focus-blur-carousel" },
     ],
   },
   {
@@ -161,6 +166,13 @@ const categories: Category[] = [
       { name: "Dot Matrix Wave Footer", path: "/sections/dot-matrix-wave-footer" },
       { name: "Liquid Glass Testimonials", path: "/sections/liquid-glass-testimonials" },
       { name: "Liquid Toolkit Scroller", path: "/sections/liquid-toolkit-scroller" },
+      { name: "Zigzag Flip Cards", path: "/sections/zigzag-flip-cards" },
+      { name: "Alternating Stack Reveal", path: "/sections/alternating-stack-reveal" },
+      { name: "Scroll Timeline Steps", path: "/sections/scroll-timeline-steps" },
+      { name: "Winding Scroll Path", path: "/sections/winding-scroll-path" },
+      { name: "Elastic Step List", path: "/sections/elastic-step-list" },
+      { name: "Curve Trace Steps", path: "/sections/curve-trace-steps" },
+      { name: "Stacked Section Deck", path: "/sections/stacked-section-deck" },
     ],
   },
   {

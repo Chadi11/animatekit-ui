@@ -5,9 +5,10 @@ import { Button } from "@/components/ui/button";
 interface PreviewFrameProps {
   children: ReactNode;
   onReload?: () => void;
+  flush?: boolean;
 }
 
-const PreviewFrame = ({ children, onReload }: PreviewFrameProps) => {
+const PreviewFrame = ({ children, onReload, flush = false }: PreviewFrameProps) => {
   const [internalKey, setInternalKey] = useState(0);
 
   const handleReload = useCallback(() => {
@@ -48,7 +49,9 @@ const PreviewFrame = ({ children, onReload }: PreviewFrameProps) => {
       {/* Content area */}
       <div
         key={internalKey}
-        className="relative isolate overflow-hidden flex items-center justify-center min-h-[220px] sm:min-h-[320px] p-4 sm:p-8 md:p-12"
+        className={`relative isolate overflow-hidden flex items-center justify-center min-h-[220px] sm:min-h-[320px] ${
+          flush ? "p-0" : "p-4 sm:p-8 md:p-12"
+        }`}
         style={{ background: "hsl(var(--preview-bg))" }}
       >
         {children}

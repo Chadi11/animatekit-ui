@@ -34,6 +34,7 @@ const generateStackedClipRevealCode = (params: {
   runwayHeight: number;
   items: StackedClipImageItem[];
 }) => `import { useState, useEffect, useRef, useCallback } from "react";
+import { ArrowDown, ArrowUp } from "lucide-react";
 
 export interface StackedClipImageItem {
   id: string;
@@ -47,6 +48,8 @@ export interface StackedClipRevealProps {
   recedeScale?: number;
   cardRadius?: number;
   runwayHeight?: number;
+  swipeDownText?: string;
+  swipeUpText?: string;
   useViewportScroll?: boolean;
   className?: string;
 }
@@ -73,6 +76,8 @@ export const StackedClipReveal = ({
   recedeScale = ${params.recedeScale},
   cardRadius = ${params.cardRadius},
   runwayHeight = ${params.runwayHeight},
+  swipeDownText = "Swipe down",
+  swipeUpText = "Swipe up",
   useViewportScroll = true,
   className = "",
 }: StackedClipRevealProps) => {
@@ -87,7 +92,7 @@ export const StackedClipReveal = ({
   const smoothRef = useRef(0);
 
   const count = items.length;
-  const startOffset = -0.32;
+  const startOffset = -0.96;
   const endOffset = Math.max(0, count - 1);
 
   const applyVisuals = useCallback((pVal: number) => {
@@ -98,15 +103,15 @@ export const StackedClipReveal = ({
       const dim = dimRefs.current[idx];
       if (!outer || !clip || !dim) continue;
       const delta = vIdx - idx;
-      if (delta < -0.96 || delta > 1.05) { outer.style.visibility = "hidden"; outer.style.opacity = "0"; continue; }
+      if (delta <= -0.96 || delta > 1.05) { outer.style.visibility = "hidden"; outer.style.opacity = "0"; continue; }
       let clipPath = \`inset(0% 0% 0% 0% round \${cardRadius}px)\`, scale = 1, ty = 0, dimOp = 0, opacity = 1, zIndex = 25;
       if (delta <= 0) {
-        const t = smoothstep(clamp01(1 + delta / 0.94));
+        const t = smoothstep(clamp01((delta + 0.96) / 0.96));
         clipPath = \`inset(\${((1 - t) * 100).toFixed(3)}% 0% 0% 0% round \${cardRadius}px)\`;
         scale = 0.96 + 0.04 * t; ty = (1 - t) * 44; opacity = t > 0.01 ? 1 : 0; zIndex = 25;
       } else {
         const t = smoothstep(clamp01(delta / 0.92));
-        scale = 1 - (1 - recedeScale) * t; ty = -46 * t; dimOp = 0.22 * t;
+        scale = 1 - (1 - recedeScale) * t; ty = -46 * t; dimOp = 0.2 * t;
         opacity = 1 - smoothstep(clamp01((delta - 0.65) / 0.36)); zIndex = Math.max(4, 18 - Math.round(t * 10));
       }
       outer.style.visibility = opacity > 0.01 ? "visible" : "hidden";
@@ -160,18 +165,30 @@ export const StackedClipReveal = ({
   const framePx = stageWidth < 680 ? Math.min(300, Math.round(stageWidth * 0.82)) : 430;
 
   return (
-    <div ref={runwayRef} style={{ height: \`\${runwayHeight}px\`, backgroundColor: bgColor }} className={\`relative w-full \${className}\`}>
-      <div ref={stageRef} style={{ backgroundColor: bgColor }} className="sticky top-0 h-screen w-full flex items-center justify-center overflow-hidden select-none">
-        <div style={{ width: \`\${framePx}px\`, height: \`\${framePx}px\` }} className="relative">
-          {items.map((item, idx) => (
-            <div key={item.id} ref={(el) => { outerRefs.current[idx] = el; }} style={{ backfaceVisibility: "hidden", transformOrigin: "center top", willChange: "transform, opacity" }} className="absolute inset-0 shadow-2xl">
-              <div ref={(el) => { clipRefs.current[idx] = el; }} style={{ willChange: "clip-path", backfaceVisibility: "hidden" }} className="relative w-full h-full overflow-hidden bg-neutral-900">
-                <img src={item.image} alt={item.title} className="w-full h-full object-cover" />
-                <div ref={(el) => { dimRefs.current[idx] = el; }} className="pointer-events-none absolute inset-0 bg-black" />
+    <div style={{ backgroundColor: bgColor }} className={\`w-full \${className}\`}>
+      <div className="h-[72vh] flex flex-col items-center justify-center gap-3 select-none">
+        <span className="font-mono text-xs uppercase tracking-[0.22em] text-[#38190B]/70">{swipeDownText}</span>
+        <ArrowDown className="w-4 h-4 text-[#38190B]/55 animate-bounce" />
+      </div>
+
+      <div ref={runwayRef} style={{ height: \`\${runwayHeight}px\`, backgroundColor: bgColor }} className="relative w-full">
+        <div ref={stageRef} style={{ backgroundColor: bgColor }} className="sticky top-0 h-screen w-full flex items-center justify-center overflow-hidden select-none">
+          <div style={{ width: \`\${framePx}px\`, height: \`\${framePx}px\` }} className="relative">
+            {items.map((item, idx) => (
+              <div key={item.id} ref={(el) => { outerRefs.current[idx] = el; }} style={{ backfaceVisibility: "hidden", transformOrigin: "center top", willChange: "transform, opacity" }} className="absolute inset-0">
+                <div ref={(el) => { clipRefs.current[idx] = el; }} style={{ willChange: "clip-path", backfaceVisibility: "hidden" }} className="relative w-full h-full">
+                  <img src={item.image} alt={item.title} className="w-full h-full object-cover" />
+                  <div ref={(el) => { dimRefs.current[idx] = el; }} className="pointer-events-none absolute inset-0 bg-black" />
+                </div>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
+      </div>
+
+      <div className="h-[72vh] flex flex-col items-center justify-center gap-3 select-none">
+        <ArrowUp className="w-4 h-4 text-[#38190B]/55" />
+        <span className="font-mono text-xs uppercase tracking-[0.22em] text-[#38190B]/70">{swipeUpText}</span>
       </div>
     </div>
   );
@@ -180,35 +197,37 @@ export const StackedClipReveal = ({
 export default StackedClipReveal;`;
 
 const propsData = [
-  { name: "items", type: "StackedClipImageItem[]", default: "5 photos", description: "Sequential editorial frames rising forward in front while previous images recede behind" },
-  { name: "bgColor", type: "string", default: '"#F4F0EC"', description: "Warm linen architectural backdrop with zero overlay chrome" },
+  { name: "items", type: "StackedClipImageItem[]", default: "5 photos", description: "Sequential editorial frames emerging smoothly in center while previous images recede behind" },
+  { name: "bgColor", type: "string", default: '"#F4F0EC"', description: "Warm linen architectural backdrop with zero card container border" },
   { name: "recedeScale", type: "number", default: "0.8", description: "Depth scale applied smoothly as a revealed frame yields to the next photo" },
-  { name: "cardRadius", type: "number", default: "0", description: "Frame corner rounding inside clip-path unmasking (0 for sharp editorial edges)" },
+  { name: "cardRadius", type: "number", default: "32", description: "Frame corner rounding inside clip-path unmasking (default 32px)" },
   { name: "runwayHeight", type: "number", default: "2500", description: "Total scroll runway distance in pixels driving bidirectional reveal transitions" },
+  { name: "swipeDownText", type: "string", default: '"Swipe down"', description: "Lead-in bookend label displayed prior to the reveal runway" },
+  { name: "swipeUpText", type: "string", default: '"Swipe up"', description: "Exit bookend label displayed after all images have revealed" },
 ];
 
 const OVERVIEW_COMPATIBILITY = {
-  packages: "Zero third-party dependencies — built with React hooks, ResizeObserver, and direct-DOM RAF transforms.",
+  packages: "lucide-react for Swipe Down/Up arrows; direct-DOM RAF clip-path unmasking.",
   tailwind: "Works cleanly with Tailwind CSS v3.4+ and v4 utility classes.",
-  fontsAndAliases: "Pure media-first stage with zero text dependencies; standalone TSX export.",
+  fontsAndAliases: "Minimal monospace bookends with pure borderless media reveals; standalone TSX export.",
   frameworks: "Supports both contained scrollable preview containers and full-viewport sticky runways.",
 };
 
 const OVERVIEW_FAQS = [
   {
-    question: "How does each image reveal and recede while scrolling?",
+    question: "Why doesn't any card outline or white box appear while images unclip?",
     answer:
-      "Each incoming image sits on the front plane and unmasks smoothly upward via clip-path: inset(...) while the completed card scales smoothly backward and upward behind it. Scrolling back reverses every transition seamlessly.",
+      "Outer shadow boxes and opaque wrapper backgrounds were removed completely, so only the clipped photograph renders pixels directly onto the #F4F0EC section backdrop with 32px corners.",
   },
   {
-    question: "Why is there no loading bar or text on the stage?",
+    question: "How does the Swipe Down and Swipe Up flow work?",
     answer:
-      "Stacked Clip Reveal is designed as an unobstructed architectural photography gallery on a pure #F4F0EC linen canvas so imagery remains the sole focus.",
+      "Visitors open on the minimal Swipe Down bookend, scroll into a completely empty #F4F0EC reveal canvas where Image 1 gradually blooms into center, cycle through the reversible depth stack, and finish cleanly at the Swipe Up section.",
   },
   {
     question: "Can I upload my own photography or paste image URLs?",
     answer:
-      "Yes. Open the Customize tab to upload photos from your device or paste image links per frame; your pasted URLs are reflected directly inside the copied Code tab.",
+      "Yes. Open the Customize tab to upload photos from your device or paste image links per frame; pasted URLs update directly in the copied Code tab.",
   },
   {
     question: "Is Stacked Clip Reveal free?",
@@ -220,7 +239,7 @@ const OVERVIEW_FAQS = [
 const StackedClipRevealPage = () => {
   const [bgColor, setBgColor] = useState("#F4F0EC");
   const [recedeScale, setRecedeScale] = useState(0.8);
-  const [cardRadius, setCardRadius] = useState(0);
+  const [cardRadius, setCardRadius] = useState(32);
   const [runwayHeight, setRunwayHeight] = useState(2500);
   const [items, setItems] = useState<StackedClipImageItem[]>(DEFAULT_STACKED_CLIP_ITEMS);
 
@@ -250,7 +269,7 @@ const StackedClipRevealPage = () => {
   const resetDefaults = () => {
     setBgColor("#F4F0EC");
     setRecedeScale(0.8);
-    setCardRadius(0);
+    setCardRadius(32);
     setRunwayHeight(2500);
     setItems(DEFAULT_STACKED_CLIP_ITEMS);
     setKey((k) => k + 1);
@@ -265,7 +284,7 @@ const StackedClipRevealPage = () => {
           <ProBadge size="sm" />
         </div>
         <p className="text-sm text-[#B5B5BD] mt-1 max-w-2xl leading-relaxed">
-          Unobstructed #F4F0EC architectural image sequence with zero text or progress chrome: centered photos gradually unmask upward in front while earlier frames recede backward into depth and reverse smoothly on scroll up.
+          Swipe Down bookend opening onto a pure #F4F0EC canvas where 32px-rounded editorial photos emerge smoothly in the center with zero outer container borders, cycle into depth, and conclude at Swipe Up.
         </p>
       </div>
 
@@ -352,7 +371,7 @@ const StackedClipRevealPage = () => {
         <ProOverviewSection
           kicker="Minimal Editorial Stack"
           title="Stacked Clip Reveal — Reversible Depth & Clip-Path Gallery"
-          description="Set on pure #F4F0EC warm linen with zero overlay text or progress UI, Stacked Clip Reveal gradually wipes incoming frames upward from the bottom edge while receding finished photographs smoothly behind them."
+          description="Set on pure #F4F0EC warm linen with Swipe Down / Swipe Up bookends and zero waiting container shadows, Stacked Clip Reveal gradually wipes incoming 32px-rounded frames upward from the bottom edge while receding finished photographs smoothly behind them."
           compatibility={OVERVIEW_COMPATIBILITY}
           faqs={OVERVIEW_FAQS}
         />
@@ -384,7 +403,7 @@ const StackedClipRevealPage = () => {
                 <Label className="text-xs text-muted-foreground">
                   Corner Radius <span className="text-primary ml-1 tabular-nums">{cardRadius}px</span>
                 </Label>
-                <Slider value={[cardRadius]} onValueChange={([v]) => setCardRadius(v)} min={0} max={32} step={2} />
+                <Slider value={[cardRadius]} onValueChange={([v]) => setCardRadius(v)} min={0} max={40} step={2} />
               </div>
               <div className="space-y-2">
                 <Label className="text-xs text-muted-foreground">
