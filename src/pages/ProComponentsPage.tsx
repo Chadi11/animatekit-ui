@@ -53,6 +53,11 @@ import ArcWavePreloader from "@/components/animations/ArcWavePreloader";
 import DualWipeText from "@/components/animations/DualWipeText";
 import CurveTraceSteps from "@/components/animations/CurveTraceSteps";
 import StackedSectionDeck from "@/components/animations/StackedSectionDeck";
+import ScribbleWipeTransition from "@/components/animations/ScribbleWipeTransition";
+import KineticLetterScroll from "@/components/animations/KineticLetterScroll";
+import LiquidProcessCards from "@/components/animations/LiquidProcessCards";
+import KineticLetterPop from "@/components/animations/KineticLetterPop";
+import RibbonScribbleTransition from "@/components/animations/RibbonScribbleTransition";
 import botanicalBackdropImg from "@/assets/images/botanical_glass_backdrop_1796471739017.jpg";
 
 const ProComponentsPage = () => {
@@ -521,6 +526,46 @@ const ProComponentsPage = () => {
       return (
         <div className="w-full overflow-hidden rounded-xl border border-border bg-[#09090B]">
           <StackedSectionDeck />
+        </div>
+      );
+    }
+
+    if (id === "scribble-wipe-transition") {
+      return (
+        <div className="w-full overflow-hidden rounded-xl border border-border bg-[#0A0A0B]">
+          <ScribbleWipeTransition />
+        </div>
+      );
+    }
+
+    if (id === "kinetic-letter-scroll") {
+      return (
+        <div className="w-full overflow-hidden rounded-xl border border-border bg-[#FBF2EB]">
+          <KineticLetterScroll />
+        </div>
+      );
+    }
+
+    if (id === "liquid-process-cards") {
+      return (
+        <div className="w-full overflow-hidden rounded-xl border border-border bg-[#0B0B0D]">
+          <LiquidProcessCards />
+        </div>
+      );
+    }
+
+    if (id === "kinetic-letter-pop") {
+      return (
+        <div className="w-full overflow-hidden rounded-xl border border-border bg-[#FBF2EB]">
+          <KineticLetterPop />
+        </div>
+      );
+    }
+
+    if (id === "ribbon-scribble-transition") {
+      return (
+        <div className="w-full overflow-hidden rounded-xl border border-border bg-[#09090B]">
+          <RibbonScribbleTransition />
         </div>
       );
     }

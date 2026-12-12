@@ -635,6 +635,66 @@ export const PRO_COMPONENTS: ProComponentMeta[] = [
       "Sticky multi-section showcase keeping Section 01 fixed underneath with Explore more arrow navigation while #EFEBE6, #38190B, and #FF9E00 rounded full-size sections rise sequentially with stepped peeking top rims.",
     highlights: ["Pinned card-free base chapter", "3 full-size rounded layers", "Stepped top-edge rim stack"],
   },
+  {
+    id: "scribble-wipe-transition",
+    name: "Scribble Wipe Transition",
+    category: "Section Transitions",
+    path: "/section-transitions/scribble-wipe-transition",
+    tier: "pro",
+    unlockedForFree: true,
+    tagline: "Scroll-scrubbed orange scribble sweeping an obsidian dot-matrix hero into warm cream",
+    description:
+      "Scroll-driven obsidian-to-cream transition featuring a persistent floating pill navbar, interactive ocean-ripple dot-matrix hero typography with Circle Morph CTA, a full-viewport sweeping #FF5A00 SVG scribble wipe, and a warm cream feature card housing Arrow Reveal Button.",
+    highlights: ["Dot-matrix ripple hero", "Full-screen SVG scribble", "Circle Morph & Arrow Reveal"],
+  },
+  {
+    id: "kinetic-letter-scroll",
+    name: "Kinetic Letter Scroll",
+    category: "Sections",
+    path: "/sections/kinetic-letter-scroll",
+    tier: "pro",
+    unlockedForFree: true,
+    tagline: "Letter-by-letter orange pop-up wave settling smoothly back into obsidian ink on scroll",
+    description:
+      "Warm cream editorial manifesto in Bricolage Grotesque where scrolling lifts characters upward one by one in vivid #FF5500 orange before settling them crisply back into solid #0D0D0F black toward a reversible Scroll up finale.",
+    highlights: ["3-stage RGB character wave", "GPU letter pop-up & settle", "Reversible Scroll up end"],
+  },
+  {
+    id: "liquid-process-cards",
+    name: "Liquid Process Cards",
+    category: "Sections",
+    path: "/sections/liquid-process-cards",
+    tier: "pro",
+    unlockedForFree: true,
+    tagline: "Developer portfolio split with 5 SVG metaball liquid-expanding cards (01–05)",
+    description:
+      "Split obsidian portfolio section pairing a sticky left narrative with five rounded process cards (01 Discover through 05 Scale & Optimize) that use an SVG gooey metaball filter to melt open smoothly on hover or tap and reveal full descriptions.",
+    highlights: ["SVG metaball liquid expand", "5 editable 01–05 steps", "Desktop hover & mobile tap"],
+  },
+  {
+    id: "kinetic-letter-pop",
+    name: "Kinetic Letter Pop",
+    category: "Sections",
+    path: "/sections/kinetic-letter-pop",
+    tier: "pro",
+    unlockedForFree: true,
+    tagline: "Single-letter tight-crowding orange scale wave settling cleanly back into black ink",
+    description:
+      "Warm cream manifesto in Bricolage Grotesque where soft peach letters rise and swell letter-by-letter close enough to graze neighbors inside a moving 2-word orange crest before dropping back to black resting geometry above an equal-height Scroll up band.",
+    highlights: ["2-word moving orange crest", "Letter-by-letter crowd pop", "Equal-size Scroll up end"],
+  },
+  {
+    id: "ribbon-scribble-transition",
+    name: "Ribbon Scribble Transition",
+    category: "Section Transitions",
+    path: "/section-transitions/ribbon-scribble-transition",
+    tier: "pro",
+    unlockedForFree: true,
+    tagline: "Thin-to-wide SVG ribbon wipe pairing Alternating Stack palette with 8px-corner floating header",
+    description:
+      "Scroll-driven variant sweeping a sleek Warm Amber line from top-right that widens into full coverage, swapping an Obsidian dot-matrix hero (with 8px floating architectural bar & Circle Morph CTA) to a Deep Espresso feature card on Warm Linen with Arrow Reveal Button.",
+    highlights: ["Alternating Stack palette", "8px non-round navbar", "Thin-to-wide SVG ribbon"],
+  },
 ];
 
 export const PRO_COMPONENT_PATHS = new Set(PRO_COMPONENTS.map((item) => item.path));

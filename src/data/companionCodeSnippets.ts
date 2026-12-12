@@ -731,3 +731,232 @@ export const TopMorphingNavigation = ({
 };
 
 export default TopMorphingNavigation;`;
+
+export const CIRCLE_MORPH_BUTTON_COMPANION_CODE = `// Save as: src/components/animations/CircleMorphButton.tsx
+import { useState, useEffect, useRef } from "react";
+import { cn } from "@/lib/utils";
+
+export interface CircleMorphButtonProps {
+  label?: string;
+  buttonColor?: string;
+  textColor?: string;
+  circleColor?: string;
+  size?: "sm" | "md" | "lg";
+  durationMs?: number;
+  onClick?: () => void;
+  className?: string;
+}
+
+const SIZE_CONFIG = {
+  sm: { height: 48, radius: 12, fontSize: 15, circleSize: 32, padOuter: 20, padCircle: 8, gap: 16, chevronSize: 14 },
+  md: { height: 58, radius: 14, fontSize: 17, circleSize: 40, padOuter: 24, padCircle: 9, gap: 20, chevronSize: 16 },
+  lg: { height: 68, radius: 16, fontSize: 19, circleSize: 46, padOuter: 28, padCircle: 11, gap: 24, chevronSize: 18 },
+};
+
+const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+const easeInOutCubic = (t: number) => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3);
+
+export const CircleMorphButton = ({
+  label = "Our work",
+  buttonColor = "#FF6E57",
+  textColor = "#111113",
+  circleColor = "#FFFFFF",
+  size = "md",
+  durationMs = 460,
+  onClick,
+  className = "",
+}: CircleMorphButtonProps) => {
+  const cfg = SIZE_CONFIG[size];
+  const labelMeasureRef = useRef<HTMLSpanElement | null>(null);
+  const [textWidth, setTextWidth] = useState(74);
+  const [hovered, setHovered] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const [reducedMotion, setReducedMotion] = useState(false);
+  const progressRef = useRef(0);
+  const targetRef = useRef(0);
+  const rafRef = useRef<number | null>(null);
+  const lastTimeRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setReducedMotion(mq.matches);
+    const onChange = (e: MediaQueryListEvent) => setReducedMotion(e.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+
+  useEffect(() => {
+    const el = labelMeasureRef.current;
+    if (!el) return;
+    const measure = () => { const next = Math.ceil(el.getBoundingClientRect().width); if (next > 0) setTextWidth(next); };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [label, size]);
+
+  useEffect(() => {
+    targetRef.current = hovered ? 1 : 0;
+    if (reducedMotion) { progressRef.current = targetRef.current; setProgress(targetRef.current); return; }
+    if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+    lastTimeRef.current = null;
+    const tick = (now: number) => {
+      if (lastTimeRef.current === null) lastTimeRef.current = now;
+      const dt = Math.min(48, now - lastTimeRef.current);
+      lastTimeRef.current = now;
+      const target = targetRef.current;
+      const step = dt / Math.max(160, durationMs);
+      const next = target > progressRef.current ? Math.min(1, progressRef.current + step) : Math.max(0, progressRef.current - step);
+      progressRef.current = next;
+      setProgress(next);
+      if (Math.abs(target - next) > 0.0005) rafRef.current = requestAnimationFrame(tick);
+      else rafRef.current = null;
+    };
+    rafRef.current = requestAnimationFrame(tick);
+    return () => { if (rafRef.current !== null) cancelAnimationFrame(rafRef.current); };
+  }, [hovered, durationMs, reducedMotion]);
+
+  const totalWidth = cfg.padOuter + textWidth + cfg.gap + cfg.circleSize + cfg.padCircle;
+  const currentTextX = lerp(cfg.padOuter, cfg.padCircle + cfg.circleSize + cfg.gap, easeInOutCubic(progress));
+  const rightScale = easeInOutCubic(Math.max(0, 1 - progress / 0.58));
+  const leftScale = easeOutCubic(Math.max(0, Math.min(1, (progress - 0.34) / 0.66)));
+
+  return (
+    <button
+      type="button"
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      onClick={onClick}
+      className={cn("relative inline-flex items-center cursor-pointer border-0 p-0 outline-none select-none overflow-hidden shadow-lg", className)}
+      style={{ width: totalWidth, height: cfg.height, borderRadius: cfg.radius, backgroundColor: buttonColor }}
+    >
+      <span ref={labelMeasureRef} aria-hidden="true" className="absolute opacity-0 pointer-events-none whitespace-nowrap font-medium" style={{ fontSize: cfg.fontSize }}>{label}</span>
+      <span aria-hidden="true" className="absolute top-1/2 rounded-full flex items-center justify-center pointer-events-none" style={{ left: cfg.padCircle, width: cfg.circleSize, height: cfg.circleSize, backgroundColor: circleColor, color: textColor, opacity: Math.min(1, leftScale * 1.5), transform: \`translate3d(0, -50%, 0) scale(\${leftScale})\` }}>
+        <svg width={cfg.chevronSize} height={cfg.chevronSize} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><polyline points="9 6 15 12 9 18" /></svg>
+      </span>
+      <span aria-hidden="true" className="absolute top-1/2 left-0 whitespace-nowrap font-medium pointer-events-none" style={{ fontSize: cfg.fontSize, color: textColor, transform: \`translate3d(\${currentTextX}px, -50%, 0)\` }}>{label}</span>
+      <span aria-hidden="true" className="absolute top-1/2 rounded-full flex items-center justify-center pointer-events-none" style={{ left: totalWidth - cfg.padCircle - cfg.circleSize, width: cfg.circleSize, height: cfg.circleSize, backgroundColor: circleColor, color: textColor, opacity: Math.min(1, rightScale * 1.5), transform: \`translate3d(0, -50%, 0) scale(\${rightScale})\` }}>
+        <svg width={cfg.chevronSize} height={cfg.chevronSize} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><polyline points="9 6 15 12 9 18" /></svg>
+      </span>
+    </button>
+  );
+};
+
+export default CircleMorphButton;`;
+
+export const ARROW_REVEAL_BUTTON_COMPANION_CODE = `// Save as: src/components/animations/ArrowRevealButton.tsx
+import { useState, useEffect, useRef, useId } from "react";
+import { cn } from "@/lib/utils";
+
+export interface ArrowRevealButtonProps {
+  label?: string;
+  buttonColor?: string;
+  textColor?: string;
+  size?: "sm" | "md" | "lg";
+  durationMs?: number;
+  onClick?: () => void;
+  className?: string;
+}
+
+const SIZE_CONFIG = {
+  sm: { restHeight: 48, hoverHeight: 40, restPadX: 28, hoverPadX: 18, fontSize: 13.5, hoverFontSize: 13, gap: 5, arrowSize: 14, blur: 5 },
+  md: { restHeight: 58, hoverHeight: 48, restPadX: 36, hoverPadX: 22, fontSize: 15.5, hoverFontSize: 14.5, gap: 6, arrowSize: 16, blur: 5.5 },
+  lg: { restHeight: 66, hoverHeight: 54, restPadX: 42, hoverPadX: 26, fontSize: 17, hoverFontSize: 15.5, gap: 6, arrowSize: 18, blur: 6 },
+};
+
+const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+const easeInOutQuart = (t: number) => t < 0.5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2;
+const easeOutBack = (t: number) => { const c1 = 1.45, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); };
+
+export const ArrowRevealButton = ({
+  label = "Discover now",
+  buttonColor = "#0D0D0F",
+  textColor = "#FFFFFF",
+  size = "md",
+  durationMs = 560,
+  onClick,
+  className = "",
+}: ArrowRevealButtonProps) => {
+  const rawId = useId();
+  const filterId = \`arrow-reveal-goo-\${rawId.replace(/:/g, "")}\`;
+  const cfg = SIZE_CONFIG[size];
+  const textMeasureRef = useRef<HTMLSpanElement | null>(null);
+  const [textWidth, setTextWidth] = useState(96);
+  const [hovered, setHovered] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const progressRef = useRef(0);
+  const targetRef = useRef(0);
+  const rafRef = useRef<number | null>(null);
+  const lastTimeRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    const el = textMeasureRef.current;
+    if (!el) return;
+    const measure = () => { const w = Math.ceil(el.getBoundingClientRect().width); if (w > 0) setTextWidth(w); };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [label, size]);
+
+  useEffect(() => {
+    targetRef.current = hovered ? 1 : 0;
+    if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+    lastTimeRef.current = null;
+    const tick = (now: number) => {
+      if (lastTimeRef.current === null) lastTimeRef.current = now;
+      const dt = Math.min(48, now - lastTimeRef.current);
+      lastTimeRef.current = now;
+      const target = targetRef.current;
+      const step = dt / Math.max(200, durationMs);
+      const next = target > progressRef.current ? Math.min(1, progressRef.current + step) : Math.max(0, progressRef.current - step);
+      progressRef.current = next;
+      setProgress(next);
+      if (Math.abs(target - next) > 0.0005) rafRef.current = requestAnimationFrame(tick);
+      else rafRef.current = null;
+    };
+    rafRef.current = requestAnimationFrame(tick);
+    return () => { if (rafRef.current !== null) cancelAnimationFrame(rafRef.current); };
+  }, [hovered, durationMs]);
+
+  const tShape = easeInOutQuart(progress);
+  const tBud = Math.min(1.06, easeOutBack(progress));
+  const restWidth = textWidth + cfg.restPadX * 2;
+  const hoverPillWidth = textWidth + cfg.hoverPadX * 2;
+  const currentPillWidth = lerp(restWidth, hoverPillWidth, tShape);
+  const currentPillHeight = lerp(cfg.restHeight, cfg.hoverHeight, tShape);
+  const circleDiameter = lerp(cfg.hoverHeight * 0.56, cfg.hoverHeight, Math.min(1, tBud * 1.05));
+  const circleRadius = circleDiameter / 2;
+  const circleCenterX = lerp(currentPillWidth - circleRadius * 1.15, currentPillWidth + cfg.gap + cfg.hoverHeight / 2, Math.max(0, tBud));
+  const totalHoverWidth = hoverPillWidth + cfg.gap + cfg.hoverHeight;
+  const maxFootprintWidth = Math.max(restWidth, totalHoverWidth);
+  const shiftLeftForCenter = lerp((maxFootprintWidth - restWidth) / 2, (maxFootprintWidth - totalHoverWidth) / 2, tShape);
+  const arrowProgress = Math.max(0, Math.min(1, (progress - 0.54) / 0.42));
+
+  return (
+    <button
+      type="button"
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      onClick={onClick}
+      className={cn("relative inline-flex items-center cursor-pointer border-0 bg-transparent p-0 outline-none select-none rounded-full", className)}
+      style={{ width: maxFootprintWidth, height: cfg.restHeight }}
+    >
+      <span ref={textMeasureRef} aria-hidden="true" className="absolute opacity-0 pointer-events-none whitespace-nowrap font-medium" style={{ fontSize: cfg.fontSize }}>{label}</span>
+      <svg className="absolute w-0 h-0 pointer-events-none" aria-hidden="true"><defs><filter id={filterId} x="-30%" y="-60%" width="180%" height="220%"><feGaussianBlur in="SourceGraphic" stdDeviation={cfg.blur} result="blur" /><feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -11" result="goo" /></filter></defs></svg>
+      <span aria-hidden="true" className="relative block" style={{ width: maxFootprintWidth, height: cfg.restHeight, transform: \`translate3d(\${shiftLeftForCenter}px, 0, 0)\` }}>
+        <span className="absolute left-0 top-1/2 -translate-y-1/2 block" style={{ width: maxFootprintWidth, height: cfg.restHeight, filter: progress > 0.02 && progress < 0.94 ? \`url(#\${filterId})\` : "none" }}>
+          <span className="absolute left-0 top-1/2 -translate-y-1/2 rounded-full" style={{ width: currentPillWidth, height: currentPillHeight, backgroundColor: buttonColor }} />
+          {progress > 0.01 && <span className="absolute top-1/2 rounded-full" style={{ width: circleDiameter, height: circleDiameter, left: 0, backgroundColor: buttonColor, transform: \`translate3d(\${circleCenterX - circleRadius}px, -50%, 0)\` }} />}
+        </span>
+        <span className="absolute left-0 top-1/2 -translate-y-1/2 flex items-center justify-center whitespace-nowrap font-medium pointer-events-none" style={{ width: currentPillWidth, height: currentPillHeight, fontSize: lerp(cfg.fontSize, cfg.hoverFontSize, tShape), color: textColor }}>{label}</span>
+        <span className="absolute top-1/2 left-0 flex items-center justify-center pointer-events-none" style={{ width: circleDiameter, height: circleDiameter, color: textColor, opacity: arrowProgress, transform: \`translate3d(\${circleCenterX - circleRadius}px, -50%, 0) scale(\${0.45 + 0.55 * arrowProgress})\` }}>
+          <svg width={cfg.arrowSize} height={cfg.arrowSize} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="13 6 19 12 13 18" /></svg>
+        </span>
+      </span>
+    </button>
+  );
+};
+
+export default ArrowRevealButton;`;

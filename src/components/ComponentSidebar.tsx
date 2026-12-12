@@ -173,6 +173,9 @@ const categories: Category[] = [
       { name: "Elastic Step List", path: "/sections/elastic-step-list" },
       { name: "Curve Trace Steps", path: "/sections/curve-trace-steps" },
       { name: "Stacked Section Deck", path: "/sections/stacked-section-deck" },
+      { name: "Kinetic Letter Scroll", path: "/sections/kinetic-letter-scroll" },
+      { name: "Kinetic Letter Pop", path: "/sections/kinetic-letter-pop" },
+      { name: "Liquid Process Cards", path: "/sections/liquid-process-cards" },
     ],
   },
   {
@@ -184,6 +187,8 @@ const categories: Category[] = [
       { name: "Dark Obsidian Wave", path: "/section-transitions/dark-obsidian-wave" },
       { name: "Slanted Chapter Reveal", path: "/section-transitions/slanted-chapter-reveal" },
       { name: "Center Bubble Bloom", path: "/section-transitions/center-bubble-bloom" },
+      { name: "Scribble Wipe Transition", path: "/section-transitions/scribble-wipe-transition" },
+      { name: "Ribbon Scribble Transition", path: "/section-transitions/ribbon-scribble-transition" },
     ],
   },
   {

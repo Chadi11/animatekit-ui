@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "generate-sitemap": "tsx scripts/generate-sitemap.ts",
-    "dev": "vite --host 0.0.0.0 --port 3000",
+    "dev": "vite",
     "prebuild": "tsx scripts/generate-sitemap.ts",
     "build": "vite build",
     "build:dev": "vite build --mode development",

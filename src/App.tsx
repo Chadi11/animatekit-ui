@@ -166,6 +166,9 @@ const WindingScrollPathPage = lazy(() => import("./pages/WindingScrollPathPage")
 const ElasticStepListPage = lazy(() => import("./pages/ElasticStepListPage"));
 const CurveTraceStepsPage = lazy(() => import("./pages/CurveTraceStepsPage"));
 const StackedSectionDeckPage = lazy(() => import("./pages/StackedSectionDeckPage"));
+const KineticLetterScrollPage = lazy(() => import("./pages/KineticLetterScrollPage"));
+const KineticLetterPopPage = lazy(() => import("./pages/KineticLetterPopPage"));
+const LiquidProcessCardsPage = lazy(() => import("./pages/LiquidProcessCardsPage"));
 const ClipsoMorphPreloaderPage = lazy(() => import("./pages/ClipsoMorphPreloaderPage"));
 const ElasticCurtainPreloaderPage = lazy(() => import("./pages/ElasticCurtainPreloaderPage"));
 const ArcWavePreloaderPage = lazy(() => import("./pages/ArcWavePreloaderPage"));
@@ -174,6 +177,8 @@ const LiquidWaveTransitionPage = lazy(() => import("./pages/LiquidWaveTransition
 const DarkObsidianWaveTransitionPage = lazy(() => import("./pages/DarkObsidianWaveTransitionPage"));
 const SlantedChapterRevealPage = lazy(() => import("./pages/SlantedChapterRevealPage"));
 const CenterBubbleBloomPage = lazy(() => import("./pages/CenterBubbleBloomPage"));
+const ScribbleWipeTransitionPage = lazy(() => import("./pages/ScribbleWipeTransitionPage"));
+const RibbonScribbleTransitionPage = lazy(() => import("./pages/RibbonScribbleTransitionPage"));
 const ProComponentsPage = lazy(() => import("./pages/ProComponentsPage"));
 
 import NotFound from "./pages/NotFound";
@@ -362,6 +367,9 @@ const App = () => (
             <Route path="/sections/elastic-step-list" element={<ElasticStepListPage />} />
             <Route path="/sections/curve-trace-steps" element={<CurveTraceStepsPage />} />
             <Route path="/sections/stacked-section-deck" element={<StackedSectionDeckPage />} />
+            <Route path="/sections/kinetic-letter-scroll" element={<KineticLetterScrollPage />} />
+            <Route path="/sections/kinetic-letter-pop" element={<KineticLetterPopPage />} />
+            <Route path="/sections/liquid-process-cards" element={<LiquidProcessCardsPage />} />
             <Route path="/sections/scroll-morph-faq" element={<Navigate to="/section-transitions/scroll-morph-faq" replace />} />
             <Route path="/section-transitions/scroll-morph-faq" element={<ScrollMorphFaqPage />} />
             <Route path="/section-transitions/liquid-bubble-bloom" element={<LiquidWaveTransitionPage />} />
@@ -369,6 +377,8 @@ const App = () => (
             <Route path="/section-transitions/dark-obsidian-wave" element={<DarkObsidianWaveTransitionPage />} />
             <Route path="/section-transitions/slanted-chapter-reveal" element={<SlantedChapterRevealPage />} />
             <Route path="/section-transitions/center-bubble-bloom" element={<CenterBubbleBloomPage />} />
+            <Route path="/section-transitions/scribble-wipe-transition" element={<ScribbleWipeTransitionPage />} />
+            <Route path="/section-transitions/ribbon-scribble-transition" element={<RibbonScribbleTransitionPage />} />
             <Route path="/sections/elastic-footer" element={<Navigate to="/sections/liquid-rise-footer" replace />} />
             <Route path="/navigations/mega-menu-navbar" element={<MegaMenuNavbarPage />} />
             <Route path="/navigations/morphing-navigation" element={<MorphingNavigationPage />} />
